@@ -20,7 +20,7 @@
 >
 > Наша відмінність — не в механіці, а в принципі й поєднанні: вибір на вимогу, без нагадувань, бейджів і норм; власні дії й варіанти, групи «перевірене» і «хочу спробувати», необов'язкові теги, швидкий запис, офлайн, українською.
 
-### Someday — Organize Fun! (iOS, Sasquatch Studio Inc., Канада)
+### Someday — Track Fun, Not Work (iOS, Sasquatch Studio Inc., Канада; раніше «Organize Fun!»)
 - **Група:** хард. Головний контраст.
 - **Аудиторія й платформа:** iOS 16+, англійською.
 - **Чому тут:** найближча модель даних. Людина створює список занять, усередині кожного лежать підпункти (виноробні, книги). Щосереди застосунок пропонує **3 заняття з твого списку**. Заняття можна заархівувати й повернути, підпункт після виконання лишається в списку або йде в архів, як налаштуєш.
@@ -322,7 +322,7 @@
 - Instagram, Notion і нотатки описано з загальних знань про продукти. Деталі перевірити під час розбору.
 
 ## Джерела
-- [Someday — App Store](https://apps.apple.com/ba/app/someday-organize-fun/id1554413260) · [Someday — Sasquatch Studio](https://sasq.ca/apps/someday) · [Someday — App Store (Данія), пуш і бейджі](https://apps.apple.com/dk/app/someday/id1554413260?l=da)
+- [Someday — App Store](https://apps.apple.com/ba/app/someday-track-fun-not-work/id1554413260) · [Someday — Sasquatch Studio](https://sasq.ca/apps/someday) · [Someday — App Store (Данія), пуш і бейджі](https://apps.apple.com/dk/app/someday/id1554413260?l=da)
 - [FritterPop — App Store](https://apps.apple.com/us/app/fritterpop/id6523413539)
 - [Imbored. — App Store](https://apps.apple.com/us/app/imbored/id1065138569)
 - [Pick the Hobby! — Chrome Web Store](https://chromewebstore.google.com/detail/pick-the-hobby/fdpbcilfhpddaialnodgajcdihgimkje)

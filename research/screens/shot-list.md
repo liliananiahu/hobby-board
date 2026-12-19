@@ -31,7 +31,7 @@
 
 ## 1. Хард
 
-### Someday — Organize Fun! (iOS)
+### Someday — Track Fun, Not Work (iOS, раніше «Organize Fun!»)
 
 Знято 18–19.12.2026 двома записами екрана, кадри в `someday/`, опис — у `research/notes/03-competitors.md`.
 
