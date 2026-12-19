@@ -14,4 +14,5 @@
 | [_nav/nav.js](_nav/nav.js) · [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового навігатора |
 | [research/](research/) | Дослідження |
 | [research/notes/03-competitors.md](research/notes/03-competitors.md) | Список конкурентів: хард, софт, аспіраційні, антипатерни |
-| [research/screens/](research/screens/) | Скриншоти й розбори екранів (поки порожньо) |
+| [research/screens/](research/screens/) | Скриншоти й розбори екранів |
+| [research/screens/shot-list.md](research/screens/shot-list.md) | Список фловів конкурентів, які треба зняти руками, з пріоритетами |
