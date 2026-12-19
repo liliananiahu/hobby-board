@@ -29,3 +29,4 @@
 | `ingredients-01` | Sofa-4 0:03 | Меню «···»: Settings, Categories, Ingredients, Trash |
 | `ingredients-02` | Sofa-4 0:09 | Ingredients: Rate Items, Add Tags, Track Recommendations, Create Your Own |
 | `ingredients-03` | Sofa-4 0:18 | «Add Ingredient» відкриває paywall |
+| `appstore-01` | App Store, 19.12.2026 | Сторінка в App Store: назва, розробник, скриншоти з опису |

@@ -210,6 +210,8 @@
 
 ## Без логіну (може зняти Claude через браузер)
 
-- [ ] EatAWhale — публічні сторінки сайту, «Help» і «What's new».
-- [ ] Notion — галерея шаблонів хобі, watchlist і bucket list.
-- [ ] Сторінки в App Store усіх iOS-застосунків зі списку — скриншоти з опису.
+Знято 19.12.2026 через браузер.
+
+- [x] EatAWhale — публічні сторінки сайту, «Help» і «What's new». → `eatawhale/web-home-01…05`, `web-help-01…03`, `web-whatsnew-01`
+- [x] Notion — галерея шаблонів хобі, watchlist і bucket list. → `notion/web-templates-01…04`
+- [x] Сторінки в App Store усіх iOS-застосунків зі списку — скриншоти з опису. → `<продукт>/appstore-01` для 11 застосунків. Someday тепер називається «Someday - Track Fun, Not Work», Choice Maker — «Name Picker - Choice Maker» (той самий розробник, Charaka Karawita).

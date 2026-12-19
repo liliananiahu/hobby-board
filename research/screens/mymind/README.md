@@ -24,3 +24,4 @@
 | `after-01` | 2, 3:20 | Картки з автоназвами |
 | `privacy-01` | 3, 0:03 | Налаштування: Privacy, Mind Trash, Danger Zone |
 | `privacy-02` | 3, 0:09 | Privacy: YouTube tracking, Advanced AI, On-Device Fetching |
+| `appstore-01` | App Store, 19.12.2026 | Сторінка в App Store: назва, розробник, скриншоти з опису |
