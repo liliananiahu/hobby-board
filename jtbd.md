@@ -88,7 +88,7 @@
 
 - **Персона:** П4.
 - **Звідки:**
-  - Люди самі ділять збережене на «спробувати» і «повторити»: «à tester ou à refaire», тег «To Try». [Л9](research/notes/people.md#L78). У people.md позначено «сильна», але всі голоси — з одного продукту, Mapstr, тож фактично середня.
+  - Люди самі ділять збережене на «спробувати» і «повторити»: «à tester ou à refaire», тег «To Try». [Л9](research/notes/people.md#L78), середня: усі голоси з одного продукту, Mapstr.
   - Хочуть вийти з рутини: «No more going to the same restaurants». [Л8](research/notes/people.md#L73), середня.
     > «use the app to pick random 3 choices for me to play because I was tending to replay the same few games over and over»
     > — `Choice Maker · us · 2021-03-02 · ★2 · id7058752135`
