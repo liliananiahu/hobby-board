@@ -44,14 +44,15 @@
 - **Вибір.** Коли є вільний час, хочу побачити своє збережене, а не згадувати його, щоб нарешті скористатись тим, що відкладала.
 
 **Джерело:**
-- Планка запису — 2 тапи й ~3 секунди, як у Нотатках: [R:59](research/research.md#L59), скріни [notes/quick-01](research/screens/notes/quick-01.png)…[quick-03](research/screens/notes/quick-03.png).
+- Планка запису — 2 тапи й ~3 секунди, як у Нотатках: [R:59](research/research.md#L59), скріни [notes/quick-01](research/screens/notes/quick-01.png)…[quick-03](research/screens/notes/quick-03.png). Доресерч П-3: це планка всередині застосунку. Для ідеї з Instagram чи Safari планка ринку — «Поділитись» або віджет, а наш шлях довший. Чи вкладається запис у секунди: [?].
 - «Нічого не спадає на думку» — проблема пригадування, а не браку ідей; трійка перетворює пригадування на впізнавання: [R:152](research/research.md#L152). Це 📄 бриф і аналіз, а не факт про людей, тому job «вибір» — **гіпотеза**.
 - Поза research.md: мотив «не забути пораду» — найсильніший у відгуках (Л5); без контексту забувають, навіщо зберегли (Л21).
 
 ### Болі теперішніх способів
 - **Instagram.** Збережене не веде до заняття: вибору немає, лише сітка й 803 пости ([R:52](research/research.md#L52), скрін [instagram/saved-01](research/screens/instagram/saved-01.png)). Відкритий reel показує «Suggested for you», і людина опиняється у стрічці, звідки хотіла піти ([R:54](research/research.md#L54), [R:69](research/research.md#L69), скрін [instagram/saved-03](research/screens/instagram/saved-03.png)). Щоб перенести пост в інше місце, «Copy link» дає голий URL з параметром відстеження (скрін [instagram/link-02](research/screens/instagram/link-02.png)).
 - **Нотатки.** Записати швидко, але вибору немає, людина гортає сама ([R:52](research/research.md#L52), скрін [notes/list-01](research/screens/notes/list-01.png)). Порожні нотатки лишаються сміттям, над списком «60 Notes» ([R:53](research/research.md#L53), скрін [notes/list-02](research/screens/notes/list-02.png)).
-- **mymind.** Головний шлях запису — «Поділитись» ([R:51](research/research.md#L51), скрін [mymind/onboarding-06](research/screens/mymind/onboarding-06.png)), а перед стартом — вхід, онбординг і paywall ([R:50](research/research.md#L50), скрін [mymind/paywall-02](research/screens/mymind/paywall-02.png)).
+- **mymind.** Перед стартом — вхід, онбординг і paywall ([R:50](research/research.md#L50), скрін [mymind/paywall-02](research/screens/mymind/paywall-02.png)). Головний шлях запису — «Поділитись» ([R:51](research/research.md#L51), скрін [mymind/onboarding-06](research/screens/mymind/onboarding-06.png)).
+  - **Змінено після доресерчу П-3** ([research.md, розділ 5](research/research.md)). Раніше «Поділитись» стояло серед болів. Насправді люди його хвалять: «the share extension is very nice and makes saving fun». Біль — лише вхід, онбординг і paywall. Для HobbyBoard «Поділитись» — планка, до якої iOS PWA не дотягує. Без нього люди називають ручний запис тертям і частину ідей не записують: «I sometimes get too lazy and omit jotting something down» (`mymind · id11387854892`).
 - **Notion:** [?] — у research.md його не розбирали ([R:44](research/research.md#L44)). Гіпотеза: дошка в Notion вимагає структури, яку людина не підтримує.
 
 ### Тригери довіри (тиск і власний темп)
