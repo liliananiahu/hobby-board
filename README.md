@@ -13,6 +13,8 @@
 | [_nav/tree.js](_nav/tree.js) | Дерево сторінок — реєстр сторінок для навігатора |
 | [_nav/nav.js](_nav/nav.js) · [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового навігатора |
 | [research/](research/) | Дослідження |
+| [research/research.md](research/research.md) | Висновки ресерчу: конкуренти, бенчмарк, патерни, висновки (кроки 03–06) |
+| [research/research.html](research/research.html) · [на сайті](https://liliananiahu.github.io/hobby-board/research/research.html) | Те саме однією сторінкою: таблиці порівняння й скріни |
 | [research/notes/03-competitors.md](research/notes/03-competitors.md) | Список конкурентів: хард, софт, аспіраційні, антипатерни |
 | [research/screens/](research/screens/) | Скриншоти й розбори екранів |
 | [research/screens/shot-list.md](research/screens/shot-list.md) | Список фловів конкурентів, які треба зняти руками, з пріоритетами |
