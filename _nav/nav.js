@@ -58,7 +58,22 @@
     var title = document.createElement("a");
     title.className = "hbnav-title";
     title.href = href("index.html");
-    title.textContent = "HobbyBoard · репо";
+    title.setAttribute("aria-label", "HobbyBoard · репо, на старт");
+    var mark = document.createElement("span");
+    mark.className = "hbnav-mark";
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = "HB";
+    var brand = document.createElement("span");
+    var brandT = document.createElement("span");
+    brandT.className = "hbnav-brand-t";
+    brandT.textContent = "HobbyBoard";
+    var brandS = document.createElement("span");
+    brandS.className = "hbnav-brand-s";
+    brandS.textContent = "репо";
+    brand.appendChild(brandT);
+    brand.appendChild(brandS);
+    title.appendChild(mark);
+    title.appendChild(brand);
     nav.appendChild(title);
 
     tree.forEach(function (item) {
