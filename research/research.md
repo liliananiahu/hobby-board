@@ -124,7 +124,7 @@
 
 Без джерела — **дані не підтверджені** ([05, «Що не перевірено»](notes/05-benchmark.md)):
 - ціни Pro у Game Shelf і вигляд картки гри після вибору (тому К7 = 3 умовно);
-- випадкове сортування To-Read у StoryGraph: про нього пише лише один користувач у вересні 2026;
+- ~~випадкове сортування To-Read у StoryGraph: про нього пише лише один користувач у вересні 2026;~~ **Спростовано доресерчем (розділ 5, П-2):** запит має +34 голоси й коментарі з 2021 по 2026 рік;
 - довжина черги Steam і чи можна отримати нову чергу на вимогу (тому К1 = 3 умовно);
 - «Play Something Else» у Netflix — лише з оглядів [S12]; Fast Company і Tom's Guide не відкрились;
 - стаття Spotify Engineering 2014 року «How to shuffle songs?» повертає 404.
@@ -220,11 +220,15 @@
 
 Дата: 21.12.2026. Розділ стоїть наприкінці документа, щоб не зсунути посилання `R:NNN` в інших файлах.
 
-**Питання** — П-1 з [notes/personas-review.md](notes/personas-review.md): *чи записують люди «на потім» саме заняття й хобі, а не лише фільми, книжки й місця, і чи групують їх як «заняття → конкретні варіанти», чи плоским списком?*
+Розділ відповідає на питання з [notes/personas-review.md](notes/personas-review.md).
+
+### П-1. Чи зберігають люди заняття й хобі
+
+**Питання** — П-1: *чи записують люди «на потім» саме заняття й хобі, а не лише фільми, книжки й місця, і чи групують їх як «заняття → конкретні варіанти», чи плоским списком?*
 
 **Чому саме воно.** Усі підтверджені твердження про людей у персонах спираються на відгуки про медіа й місця (Sofa, Mapstr, mymind). Якщо люди не зберігають заняття, ламаються модель «дія → варіанти» і вибір primary-персони.
 
-### Де шукали
+#### Де шукали
 
 Шукали лише там, куди радить критика. Усе — 🌐 публічне, без входу.
 
@@ -244,7 +248,7 @@
 
 **Застереження.** Усі 88 відгуків з App Store, які повернули RSS-стрічки, вже є в CSV: нових голосів доресерч не додав. Нове тут — те, що ці відгуки вперше прочитано під кутом питання П-1. Google Play для Someday, FritterPop і bucket-list застосунків не перевіряли.
 
-### Що знайшли
+#### Що знайшли
 
 **А. Чи зберігають люди заняття й хобі.** *Підтверджено частково, сила середня:* близько 10 голосів у 5 продуктах.
 
@@ -278,7 +282,7 @@
 - FritterPop — плаский список з папками; приклади «finishing a painting, knitting a cozy scarf, or practicing your favorite piano piece» ([App Store](https://apps.apple.com/us/app/fritterpop/id6523413539)).
 - Pick the Hobby! — плаский «saved hobby shortlist» з діями «Tried» і «Not for me» ([Chrome Web Store](https://chromewebstore.google.com/detail/pick-the-hobby/fdpbcilfhpddaialnodgajcdihgimkje)).
 
-### Висновок для персон і моделі
+#### Висновок для персон і моделі
 
 | Твердження | Було | Стало |
 |---|---|---|
@@ -287,3 +291,93 @@
 | Українська аудиторія зберігає заняття | [?] | **[?].** Українські голоси є лише про ідеї всередині вже наявного хобі (рукоділля на Pinterest) |
 
 **Спростувань немає.** Primary-персону не переглядаємо: умова з [personas.md](../personas.md) («люди майже не зберігають заняття») не справдилась, але й не знята. Для нашої аудиторії питання лишається для інтерв'ю: попросити показати телефон.
+
+### П-2. Як люди вибирають зі свого списку: одне, кілька чи весь список
+
+**Питання** — П-2: *коли людина відкриває власний список, щоб вибрати, що робити, чи допомагає їй мала випадкова добірка (2–5 пунктів) більше, ніж один випадковий пункт чи гортання всього списку? І що вона робить, коли добірка не підходить?*
+
+**Чому саме воно.** На трійці, кнопці «Інші три» й пам'яті показів стоїть головна механіка вибору й наша відмінність від Someday. Даних про неї не було ([R:152](#L152), [R:170](#L170)).
+
+#### Де шукали
+
+Шукали лише там, куди радить критика. Усе — 🌐 публічне, без входу.
+
+| Джерело | Що відкрили | Результат |
+|---|---|---|
+| App Store: Someday, FritterPop, Choice Maker | Усі відгуки з CSV (ті самі, що повертають RSS-стрічки в П-1), за словами pick, random, three, again, shuffle, same, week | 3 + 1 + 30 відгуків прочитано |
+| Google Play: Someday, FritterPop, Choice Maker | пошук у магазині | FritterPop — «No results»; Someday і Choice Maker від тих самих розробників не знайдено |
+| StoryGraph roadmap | [Randomize TBR Pile sort](https://roadmap.thestorygraph.com/requests-ideas/posts/randomize-tbr-pile-sort) [S6] і 3 злиті з ним запити; [Up Next](https://roadmap.thestorygraph.com/features/posts/an-up-next-section-for-the-to-read-pile) [S5]; [changelog](https://roadmap.thestorygraph.com/changelog/up-next-and-suggestions) [S4] | +34 голоси й 7 коментарів людей; +112 голосів за Up Next |
+| Steam Community, Discovery Queue | пошук по форуму й Steam News Hub, 3 гілки | 2 гілки без відповідей, 15 коментарів з 445 в одній |
+| Spotify Community, shuffle | пошук і дошка ідей | **не відкрилось**: 403 і 404 |
+| Reddit: r/boardgames, r/letterboxd, теми про Netflix | — | **не шукали**: Reddit відмовляє автоматичному доступу (див. П-1) |
+| Netflix «Surprise Me» / «Shuffle Play», не Reddit | [The Streamable](https://thestreamable.com/netflix-removes-surprise-me-button-despite-content-discovery-becoming-increasingly-difficult), [TechCrunch](https://techcrunch.com/2020/08/18/netflix-test-puts-a-shuffle-play-button-right-on-your-home-screen/) (вбудовані твіти), Hacker News: 3 гілки через пошук Algolia | коментарів під статтями немає; 4 твіти; ~20 коментарів HN. The Verge не відкрився |
+
+#### Що знайшли
+
+**А. Одне, кілька чи весь список.** *Прямого порівняння немає ніде: [?].* Є непрямі сигнали.
+
+- **Випадкова добірка повертає забуте.** У StoryGraph на головній показують «about ten random books from your tbr»:
+  > «I see books that I even forgot are on my list.»
+  > — trejondunkley, StoryGraph roadmap [S6], 5.05.2021
+
+  > «so that I can choose my next book based on like the first ten of the random list.»
+  > — tortello_alla_zucca, StoryGraph roadmap, 12.12.2023
+
+  Це підтримує ідею «пригадування → впізнавання» ([R:152](#L152)): людина впізнає своє, а не згадує. Але це добірка з ~10, а не з 3, і час вибору ніхто не міряв.
+- **Гортання довгого списку набридає.** Люди хочуть випадковий порядок, бо згори завжди ті самі книжки:
+  > «that way I'm not seeing the same books at the top of the pile every time»
+  > — forestthieves, StoryGraph roadmap [S6], 4.05.2021
+
+  > «Right now it always comes back in the same order.»
+  > — sracinez, StoryGraph roadmap [S6], 20.09.2026
+
+  Запит має **+34 голоси**, коментарі з 2021 по 2026 рік, і до нього злито ще 3 запити. Твердження [R:127](#L127) «пише лише один користувач» — хибне.
+- **Скільки пунктів — люди хочуть задавати самі.**
+  - «i like that you can choose if how many results you want to be chosen from your list» — `Choice Maker · us · 2020-08-06 · ★4 · id6287689672`;
+  - «use the app to pick random 3 choices for me to play» — `Choice Maker · us · 2021-03-02 · ★2 · id7058752135`;
+  - «being able to get an answer from several pools simultaneously is very nifty» — `Choice Maker · us · 2019-09-26 · ★5 · id4842276999`.
+- **Один випадковий з усього — радше ні, випадковий усередині вибраного — так.** Netflix зняв «Surprise Me»: за словами Netflix у переказі The Streamable, люди «came to the service with a specific show or movie in mind» ([S11]). Користувачі:
+  > «Rather than picking anything at random, I'd prefer to be able to have it randomly pick an episode of a particular show.»
+  > — toddsiegel, Hacker News, 28.04.2021
+
+  > «In my head shuffle only makes sense for things of small duration (like songs).»
+  > — LandR, Hacker News, 18.08.2020
+
+  Протилежний голос: «It's amazing and helpful for my indecisive self» — @mnathannn, X, 18.08.2020. Скептичних твітів під тією самою статтею більше («Who would ever use this and why?»).
+
+  Схема «спершу вибрати, з чого, потім випадково всередині» — це наш крок «дія → варіанти». Але це 1 голос.
+- **Список з кнопкою «випадково».** «I think I would prefer to see a static list of recommendations with a "random" button» — bscphil, Hacker News, 28.11.2021. Рекомендації не з власного списку, тож сигнал слабкий.
+
+**Б. Що роблять, коли добірка не підходить.** *Частково.*
+
+- **Спершу фільтрують, потім випадково.** Сигнал найчастіший — 4 користувачі StoryGraph і 1 на HN:
+  > «I would LOVE a random option in the TBR sort. The home page does randomize, but you aren't able to use filters first.»
+  > — amber_brookins, StoryGraph roadmap [S6], 25.08.2022
+
+  > «I want to look for a romance, for example, but want my list of romance TBRs to come up in a random order»
+  > — sracinez, StoryGraph roadmap [S6], 20.09.2026
+
+  Ще gemstonejasper і miamollekin (фільтр «Next in Series», за тегом) і LandR на HN («filter based on duration»).
+- **Гортають далі вручну.** «I use the Netflix app on mute and do this silly dance around between titles while I'm considering them» — OJFord, Hacker News, 28.11.2021.
+- **Перетягують добірку знову.** Ніхто цього не описує: [?]. Сигналів на користь «Інші три» немає, але й проти немає.
+- **Повтори дратують, хочуть режим без повторів.** «Pulls up the same item multiple times in the same "session"» — `Choice Maker · id9882600514` (уже в Л23). Новий голос: прохання повернути лічильник «items remaining» у «unique mode» — `Choice Maker · us · 2026-08-19 · ★5 · id14447625765`. Режимом без повторів користуються.
+- **Перестають користуватись чергою, коли добірка не влучає.** «I hardly use it anymore because I can't remember a time when it suggested something that I wanted to buy» — axiomatic, Steam Community, грудень. Але це чужі рекомендації, а не власний список.
+
+**В. Someday: трійка раз на тиждень.** Відгуків усього 3. Один прямо про обмеження тижня:
+> «it seems to prevent you from labelling tasks to be competed as frequently as weekly and also from completing tasks when the app hasn't featured them in the current week. Those updates means the app is now less applicable for my own needs, whereas I regularly used it before.»
+> — `Someday · gb · 2023-11-22 · ★3 · id10613977110`
+
+Інший користувач цінує, що Someday нагадує про давнє: «it's a good reminder to do the thing again» (`id9778937052`, уже в Л3).
+
+#### Висновок для персон і моделі
+
+| Твердження | Було | Стало |
+|---|---|---|
+| 3 випадкові варіанти допомагають вибрати швидше, ніж список чи один випадковий (Г4, [R:152](#L152), [R:170](#L170)) | дані не підтверджені | **[?] — прямого порівняння немає.** Частково підтримано: випадкова добірка повертає забуте (StoryGraph, 2 голоси + 34 голоси за випадковий порядок), людям набридає гортати довгий список, а одного випадкового з усього сервісу не хочуть (Netflix). Чому саме 3, а не 1 чи 10, — [?]. Перевіряємо на прототипі |
+| Випадковий вибір разом з фільтром люди роками просять у StoryGraph ([R:111](#L111)) | спростовано критикою як «1 голос» ([R:127](#L127)) | **Підтверджено.** +34 голоси, коментарі 2021–2026, 3 злиті запити. Хибною була критика, а не [R:111](#L111) |
+| Фільтр під момент — за станом («мало сил») чи «з ким» | [?] | **[?].** Фільтрують за жанром, серією, тегом, тривалістю. За станом чи компанією — ніхто |
+| «Інші три»: людина перетягує добірку, коли вона не підходить | 📄 бриф | **[?].** Ніхто не описує повторного випадкового вибору. Описують фільтр і ручне гортання |
+| Someday: нової трійки до середи не отримати, і це болить | 🔒 факт про продукт | **Частково підтверджено:** 1 голос (`id10613977110`) — обмеження тижня зробило застосунок «less applicable», хоча людина «regularly used it before» |
+| Повтори у випадковому виборі дратують (Л23) | 1–2 голоси | **Без змін по суті:** + 1 голос, що користується режимом без повторів у Choice Maker |
+
+**Що це змінює.** Механіка трійки лишається гіпотезою, бо її ніщо не спростувало. Найсильніший новий сигнал — **фільтр перед випадковим вибором**: його просять частіше, ніж будь-що інше в цьому питанні. Це підсилює R4 і власні теги, але не саме «мало сил» чи «з ким».

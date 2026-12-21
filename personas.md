@@ -86,12 +86,12 @@
 - Коли трійка не підходить під мій стан, хочу звузити вибір («мало сил», «вдома»), не відповідаючи на опитування.
 
 **Джерело:**
-- Випадковий вибір разом з фільтром під момент просить користувач StoryGraph: [R:111](research/research.md#L111), [S6]. Це один голос ([R:127](research/research.md#L127)). Поза research.md те саме просять у Choice Maker (Л10, середня).
+- Випадковий вибір разом з фільтром під момент люди роками просять у StoryGraph: [R:111](research/research.md#L111), [S6]. **Доресерч, П-2** ([research.md, розділ 5](research/research.md)): запит має +34 голоси й коментарі з 2021 по 2026 рік. Попереднє виправлення на «один голос» було хибним. Фільтрують за жанром, тегом, серією, а не за станом. Поза research.md те саме просять у Choice Maker (Л10, сильна).
 - Контекст моменту прямо на екрані вибору (Game Shelf): [R:109–110](research/research.md#L109).
-- Чи справді людина в цьому стані вибирає з трьох швидше: [?], **гіпотеза** ([R:152](research/research.md#L152), [R:170](research/research.md#L170)).
+- Чи справді людина в цьому стані вибирає з трьох швидше: [?], **гіпотеза** ([R:152](research/research.md#L152), [R:170](research/research.md#L170)). Доресерч П-2 прямого порівняння не знайшов. Частково: випадкова добірка зі списку повертає забуте («I see books that I even forgot are on my list», StoryGraph).
 
 ### Болі теперішніх способів
-- **Someday.** Трійку вибирає застосунок, нова лише щосереди. Якщо трійка цього тижня не підходить, нову до середи не отримати ([R:52](research/research.md#L52), [R:67](research/research.md#L67), скрін [someday/choice-01](research/screens/someday/choice-01.png)).
+- **Someday.** Трійку вибирає застосунок, нова лише щосереди. Якщо трійка цього тижня не підходить, нову до середи не отримати ([R:52](research/research.md#L52), [R:67](research/research.md#L67), скрін [someday/choice-01](research/screens/someday/choice-01.png)). Доресерч П-2: один відгук підтверджує, що обмеження тижня болить, — «less applicable for my own needs, whereas I regularly used it before» (`Someday · gb · id10613977110`).
 - **FritterPop.** Лише 1 випадковий пункт, кнопки «ще раз» і пам'яті немає, той самий пункт випадає двічі поспіль ([R:52](research/research.md#L52), скріни [fritterpop/choice-01](research/screens/fritterpop/choice-01.png)…[choice-07](research/screens/fritterpop/choice-07.png)). Повтори ламають відчуття випадковості ([R:105](research/research.md#L105), [S1]).
 - **Нотатки й Instagram.** Вибору немає, лише гортання списку чи сітки ([R:52](research/research.md#L52)). Для людини без ресурсу гортати — те саме рішення, від якого вона втомилась (гіпотеза).
 
