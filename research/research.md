@@ -1,6 +1,6 @@
 # HobbyBoard — дослідження
 
-Дата: 21.12.2026. Документ збирає результати кроків 03–06 з `research/notes/`. Нового пошуку й нових перевірок не було: кожен факт узято з нотаток і кадрів, які вже є в репо.
+Дата: 21.12.2026. Документ збирає результати кроків 03–06 з `research/notes/`. Нового пошуку й нових перевірок не було: кожен факт узято з нотаток і кадрів, які вже є в репо. Виняток — розділ 5 «Доресерч після персон» наприкінці документа: його зібрано 21.12.2026 після критики персон.
 
 - Крок 03 — [notes/03-competitors.md](notes/03-competitors.md): список конкурентів і розбір.
 - Крок 04 — [notes/04-matrix.md](notes/04-matrix.md): матриця.
@@ -213,3 +213,77 @@
 ### 📄 Бриф і рішення PM
 - `CLAUDE.md` — бриф HobbyBoard.
 - Рішення PM від 21.12.2026: кінець вибору, нейтральні кількості, порожній стан — [04, «Відкриті питання до PM»](notes/04-matrix.md); пам'ять без повного скидання — [05, «Переносимо в MVP»](notes/05-benchmark.md).
+
+---
+
+## 5. ДОРЕСЕРЧ ПІСЛЯ ПЕРСОН
+
+Дата: 21.12.2026. Розділ стоїть наприкінці документа, щоб не зсунути посилання `R:NNN` в інших файлах.
+
+**Питання** — П-1 з [notes/personas-review.md](notes/personas-review.md): *чи записують люди «на потім» саме заняття й хобі, а не лише фільми, книжки й місця, і чи групують їх як «заняття → конкретні варіанти», чи плоским списком?*
+
+**Чому саме воно.** Усі підтверджені твердження про людей у персонах спираються на відгуки про медіа й місця (Sofa, Mapstr, mymind). Якщо люди не зберігають заняття, ламаються модель «дія → варіанти» і вибір primary-персони.
+
+### Де шукали
+
+Шукали лише там, куди радить критика. Усе — 🌐 публічне, без входу.
+
+| Джерело | Що відкрили | Результат |
+|---|---|---|
+| App Store, Someday | RSS-відгуки: us, gb, ca, au, de, nz, ie, ua | 3 відгуки |
+| App Store, FritterPop | RSS-відгуки: us, gb, ca, au; сторінка застосунку | 1 відгук |
+| App Store, Choice Maker | RSS-відгуки: us, gb, ca, au | 30 відгуків |
+| App Store, Check Marks, Bucket, Buckist, Imbored | RSS-відгуки: us, gb, ca, au, ua, de | 40 + 4 + 1 + 9 відгуків |
+| Chrome Web Store, Pick the Hobby! | сторінка й відгуки | 0 відгуків |
+| Сторінка розробника Someday | [sasq.ca/apps/someday](https://sasq.ca/apps/someday) | відгуків немає, лише текст розробника |
+| Product Hunt | Someday, FritterPop | сторінок цих продуктів немає (`/products/fritterpop` — 404; `/products/someday-2` — інший застосунок, про місця) |
+| Notion Template Gallery | категорія «Hobbies», пошук «hobby tracker» | 100+ шаблонів, 1 текстовий відгук — про графіку |
+| Reddit: r/ADHD, r/hobbies, r/Notion | пошук по сабредітах | **не відкрився**: сайт відмовляє автоматичному доступу |
+| Threads українською | — | **не шукали**: потрібен вхід в акаунт |
+| Уже зібрані CSV | [appstore](reviews/appstore-2026-12-21.csv) (1843), [googleplay-ua](reviews/googleplay-ua-2026-12-21.csv) (5715) | пошук за словами hobby, craft, things to do, хобі, рукоділля, в'язання |
+
+**Застереження.** Усі 88 відгуків з App Store, які повернули RSS-стрічки, вже є в CSV: нових голосів доресерч не додав. Нове тут — те, що ці відгуки вперше прочитано під кутом питання П-1. Google Play для Someday, FritterPop і bucket-list застосунків не перевіряли.
+
+### Що знайшли
+
+**А. Чи зберігають люди заняття й хобі.** *Підтверджено частково, сила середня:* близько 10 голосів у 5 продуктах.
+
+- **Хочуть місце для хобі, а поки тримають їх на папері.** 3 голоси, Sofa — застосунок для медіа, де хобі додати не можна:
+  > «I would love to make lists for my hobbies (projects I want to do/make)»
+  > — `Sofa · us · 2020-02-02 · ★3 · id5480078097`
+
+  > «I randomly write ADHD lists of things I want to do. I'd love to write them on this app, where I can find the lists, then on random pieces of paper… it's not the same as "learn how to build a website" or "draw a cat."»
+  > — `Sofa · us · 2023-11-28 · ★3 · id10636214233`
+
+  > «add places to go like eatery's, stores and activity oriented spaces… the ability to create a custom list»
+  > — `Sofa · us · 2024-02-22 · ★5 · id10968775800`
+- **Ідеї занять тримають поруч з місцями.** «I used to have a list of places to try / ideas of things to do» — `Mapstr · us · 2017-10-08 · ★5 · id1835695200`.
+- **У bucket-list застосунках заняття — основний вміст.** Але це здебільшого **готові добірки застосунку**, а не записане людиною:
+  - «it lets you keep a bucket list of things that you want to do!» — `Check Marks · us · 2021-07-16 · ★5 · id7582969293`;
+  - «track bucket list items for your interests, for example if you are interested in golf or if you are a world traveler» — `Check Marks · us · 2021-09-05 · ★5 · id7776292792`;
+  - «Yesterday we did yoga for the first time, and last week we visited a new park and played mini golf» — пара проходить готові сезонні чеклісти, `Check Marks · us · 2021-03-23 · ★5 · id7134827221`;
+  - «There are so many great ideas preloaded if you aren't so creative» — `Check Marks · us · 2022-10-18 · ★5 · id9198278800`.
+- **Заняття, які вже є в житті людини.** «a great way to focus on what I do that makes me happy» — `Someday · us · 2023-04-02 · ★5 · id9778937052`. Вправи з композиції як список для випадкового вибору — `Choice Maker · us · 2019-11-17 · ★4 · id5156989939`.
+- **Українською (Google Play, Pinterest).** Про хобі пишуть як про пошук ідей усередині **вже наявного** захоплення, а не як про список занять: «люблю рукоділля, займаюсь рукоділлям, беру ідеї», «Багато взірців для в'язання», «можна знайти ідеї з усіх видів рукоділля… Заходу на ресурс часто як тільки виникають питання або коли є час». Близько 8 голосів, частина вже є в [09:У9](notes/09-ukrainian-audience.md).
+- **Пропорція.** У 1843 відгуках App Store прямо про хобі чи заняття як пункти списку — близько 10. Решта — про фільми, серіали, книжки, ігри, їжу й місця.
+- **Пропозиція є, голосів немає.** У Notion 100+ шаблонів «hobby tracker», але оцінок мало (до 10 на шаблон), а коментарів про вміст немає. Pick the Hobby! має 0 відгуків.
+
+**Б. Чи групують як «заняття → варіанти».** *Не підтверджено: [?].* Ніхто з людей не описує заняття з конкретними варіантами всередині. Натомість видно два інші патерни:
+
+1. **Кілька списків за темою, у кожному — конкретні пункти.** «I have my normal bucket list for life in general but I also wanted to make a bucket list of Christmas movies» і прохання «view by category» — `Check Marks · us · 2021-07-15 · ★5 · id7580735366`. Окремі списки фільмів, книжок, страв, персонажів гри в Choice Maker (`id8648324991`, `id7306268915`, `id14447625765`). Вибір «one or more from each category simultaneously» — `Choice Maker · us · 2023-11-30 · ★4 · id10643753145`. За формою це близько до «дія → варіанти», якщо назва списку — заняття («фільм на вечір» → конкретні фільми). Але люди називають це списками й категоріями, а не заняттями.
+2. **Один змішаний список «що хочу зробити».** «from checking out that latest film to climbing Mount Everest», «personalized buckets», «sub todo list» — `Check Marks · us · 2021-08-09 · ★5 · id7673732069`. Список з паперу в Sofa (`id10636214233`) теж плаский: «learn how to build a website», «draw a cat».
+
+**Як це роблять розробники** (не голос людей):
+- Someday — заняття з ідеями всередині: «Add ideas to your activities to give them more details», приклади «Vineyards to try out», «Ski resorts you haven't been to», «Books to read» ([sasq.ca](https://sasq.ca/apps/someday)).
+- FritterPop — плаский список з папками; приклади «finishing a painting, knitting a cozy scarf, or practicing your favorite piano piece» ([App Store](https://apps.apple.com/us/app/fritterpop/id6523413539)).
+- Pick the Hobby! — плаский «saved hobby shortlist» з діями «Tried» і «Not for me» ([Chrome Web Store](https://chromewebstore.google.com/detail/pick-the-hobby/fdpbcilfhpddaialnodgajcdihgimkje)).
+
+### Висновок для персон і моделі
+
+| Твердження | Було | Стало |
+|---|---|---|
+| Люди зберігають заняття й хобі, а не лише медіа й місця | [?] | **Частково підтверджено, сила середня.** Бажання є, але голосів мало, і вони тонуть серед медіа й місць. Свої заняття люди часто тримають на папері, бо застосунки медіа їх не приймають. У bucket-list застосунках заняття беруть з готових добірок |
+| Люди групують «заняття → варіанти» | [?] | **[?], не підтверджено.** Видно два патерни: тематичні списки з конкретними пунктами й один змішаний список «що хочу зробити». Модель HobbyBoard покриває обидва: дія з варіантами — тематичний список, дія без варіантів — пункт змішаного списку (бриф §1). Але чи люди так це побачать, перевіряємо на прототипі |
+| Українська аудиторія зберігає заняття | [?] | **[?].** Українські голоси є лише про ідеї всередині вже наявного хобі (рукоділля на Pinterest) |
+
+**Спростувань немає.** Primary-персону не переглядаємо: умова з [personas.md](../personas.md) («люди майже не зберігають заняття») не справдилась, але й не знята. Для нашої аудиторії питання лишається для інтерв'ю: попросити показати телефон.
