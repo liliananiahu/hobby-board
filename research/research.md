@@ -402,7 +402,7 @@
 | Product Hunt, mymind | [/products/my-mind/reviews](https://www.producthunt.com/products/my-mind/reviews), 2 запуски | 13 відгуків, коментарів до запусків не видно |
 | Product Hunt, FritterPop | пошук, 3 сторінки | сторінки немає |
 | DOU-форум | пошук, головна форуму, тег Product | **пошук не працює**: 404 або результати лише через JavaScript; у заголовках гілок немає теми запису |
-| Reddit: r/Instagram, r/productivity, r/PWA, r/iOSProgramming | — | **не шукали**: Reddit відмовляє автоматичному доступу (див. П-1) |
+| Reddit: r/Instagram, r/productivity, r/PWA, r/iOSProgramming | — | автоматично **не прочиталось**: Reddit відмовляє автоматичному доступу (див. П-1). Пізніше авторка зберегла вручну 12 гілок з r/productivity і r/ADHD, див. «Доповнення: Reddit» нижче |
 
 #### Що знайшли
 
@@ -449,18 +449,85 @@
 
 **Е. Скільки кроків прийнятно.** Числа ніхто не називає: [?]. Відомо лише, що «знайти застосунок → відкрити → тапнути поле → набрати» — це 4 кроки, які в mymind уже названо «too much friction». Те саме з «context switch and do a search» у Sofa.
 
+#### Доповнення: Reddit, 21.12.2026
+
+**Як зібрали.** Авторка вручну відкрила гілки й зберегла їх як JSON (`гілка/.json`). Це 12 гілок: 10 з r/productivity, 2 з r/ADHD, разом 278 коментарів, усе 🌐 публічне. Сирі файли лежать локально в `research/forums/raw/` і в репозиторій не входять. Цитати звірено з JSON дослівно. Як голоси не рахували:
+- рекламу продуктів від їхніх авторів (Dewey, Stashwise, findy.so та інші);
+- авторів двох гілок, які досліджують власний продукт (Ok-Landscape-951, Routine-Astronaut-7).
+
+| Гілка | ▲ | Коментарів |
+|---|---|---|
+| [What do you do when you find something online that you want to remember later?](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/) | 70 | 117 |
+| [how do you guys actually save stuff to come back to later?](https://www.reddit.com/r/productivity/comments/1sdzhb4/how_do_you_guys_actually_save_stuff_to_come_back/) | 6 | 18 |
+| [Where do you save stuff you want to come back to, and do you ever actually find it again and use it?](https://www.reddit.com/r/productivity/comments/1yg559f/where_do_you_save_stuff_you_want_to_come_back_to/) | 7 | 19 |
+| [How do you capture thoughts before you forget them?](https://www.reddit.com/r/productivity/comments/1tucihz/how_do_you_capture_thoughts_before_you_forget_them/) | 30 | 71 |
+| [How do you capture ideas before they disappear?](https://www.reddit.com/r/productivity/comments/1v6cfg8/how_do_you_capture_ideas_before_they_disappear/) | 8 | 24 |
+| [How do you organize all the random things you learn?](https://www.reddit.com/r/productivity/comments/1ukohda/how_do_you_organize_all_the_random_things_you/) | 16 | 18 |
+| [How do you organize hundreds of saved posts across Instagram and TT?](https://www.reddit.com/r/productivity/comments/1uy5wcc/how_do_you_organize_hundreds_of_saved_posts/) | 3 | 14 |
+| [Forgetting entire movies/series/books](https://www.reddit.com/r/ADHD/comments/1tsznje/forgetting_entire_moviesseriesbooks/) (r/ADHD) | 202 | 73 |
+| ще 4 гілки (r/productivity, r/ADHD) | — | без прямих цитат нижче |
+
+**Ж. Якщо треба відкрити інший застосунок і набрати, люди не записують.** Сигнал **А** підтверджено незалежними голосами поза відгуками:
+> «I'll think "oh I should come back to this later" and then I just… don't save it because the process is kind of annoying?? like I have to stop, open another app, type something»
+> — Jell01, [пост гілки](https://www.reddit.com/r/productivity/comments/1sdzhb4/how_do_you_guys_actually_save_stuff_to_come_back/), 2026-04-06
+
+> «love Google Notes, but opening the app, typing, and all that feels too much work»
+> — CommunicationAny6628, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0mmy60/), 2026-07-30
+
+> «If a thought takes more than a few seconds to capture, I know I won't stick with it.»
+> — Interesting_Iron235, [коментар](https://www.reddit.com/r/productivity/comments/1tucihz/how_do_you_capture_thoughts_before_you_forget_them/opaz8j6/), 2026-06-02
+
+Те саме кажуть liftcookrepeat («If it feels like work, it won't stick», [коментар](https://www.reddit.com/r/productivity/comments/1sdzhb4/how_do_you_guys_actually_save_stuff_to_come_back/oem7fib/)) і Idea_Guyz (папки, пошук застосунку, зайва кнопка, [коментар](https://www.reddit.com/r/productivity/comments/1tucihz/how_do_you_capture_thoughts_before_you_forget_them/ophfd51/)).
+
+**З. Обхідні шляхи.** Пишуть собі в месенджер, на пошту чи SMS. Це найчастіша відповідь. Ще роблять скріни й лишають вкладки відкритими: «so i currently have 473 open tabs on my phone» — BellaNya, ▲61, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0kjkiw/).
+
+**И. Прийнятний шлях без «Поділитись» описано прямо.** Один голос, Android, віджет швидкого додавання в Trello:
+> «Now I can copy something like a url, hit Home, click that icon, paste, enter. Done.»
+> — paulio10, [коментар](https://www.reddit.com/r/productivity/comments/1sdzhb4/how_do_you_guys_actually_save_stuff_to_come_back/oeqzfsx/), 2026-04-07
+
+Тут 5 дій, але без пошуку застосунку і без навігації в ньому: після тапу поле вже готове до вставлення. Це майже наш шлях у PWA, якщо застосунок відкривається одразу в поле запису.
+
+**І. «Поділитись» знову хвалять.**
+- Yutenji2020 про Stash, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0k36zy/);
+- «Fastest capture wins in the moment: share sheet into one inbox» — TheProductiveMagpie, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p1frvnc/);
+- jillianmd про Later, [коментар](https://www.reddit.com/r/productivity/comments/1yg559f/where_do_you_save_stuff_you_want_to_come_back_to/19u4h32jbtmat/).
+
+**Побічні знахідки (поза П-3):**
+- **До збереженого рідко повертаються.** Сигнал сильний:
+  - «Save it to notes and never see it again.» — Think_Application373, ▲95, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0itiyz/);
+  - «I screenshot it then never look at it again.» — Bubbly-Manufacturer, ▲33, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0kuorn/);
+  - «if its the second one [someday inspiration], almost nobody ever goes back to look at that stuff» — Individual-Card4437, [коментар](https://www.reddit.com/r/productivity/comments/1yg559f/where_do_you_save_stuff_you_want_to_come_back_to/19tvoliawv3ts/).
+
+  Контрсигнал: списки «куди поїхати» й «що почитати» дають варіанти, коли є час. «now if I want to read something or travel somewhere I basically have options available» — Immediate_Rise4410, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0nehxi/). Тобто людям потрібні списки, біль у тому, що збережене мертве.
+- **Рядок «навіщо зберегла»** (R2, Л21). 6 незалежних голосів:
+  - mkmindone, [коментар](https://www.reddit.com/r/productivity/comments/1yg559f/where_do_you_save_stuff_you_want_to_come_back_to/19txwje3qqwit/);
+  - Ianov5, [коментар](https://www.reddit.com/r/productivity/comments/1yg559f/where_do_you_save_stuff_you_want_to_come_back_to/19ttshknjb1us/);
+  - taisei_ide: «The idea alone doesn't survive but the reason usually does.», [коментар](https://www.reddit.com/r/productivity/comments/1v6cfg8/how_do_you_capture_ideas_before_they_disappear/ozrn76h/);
+  - zheniavasiliev, [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0lgwe6/);
+  - Rad-Tech2020, [коментар](https://www.reddit.com/r/productivity/comments/1ukohda/how_do_you_organize_all_the_random_things_you/ouys2gd/);
+  - tchastain26 (ще й «хто порадив»), [коментар](https://www.reddit.com/r/productivity/comments/1va1iew/what_do_you_do_when_you_find_something_online/p0jokp0/).
+- **Не впорядковувати під час запису.**
+  - «Nothing gets organized when I capture it.» — DrummerAdditional330, [коментар](https://www.reddit.com/r/productivity/comments/1ukohda/how_do_you_organize_all_the_random_things_you/ov38zxw/);
+  - athensinapril скидає все в одну колекцію, бо вибирати папку довго, [пост гілки](https://www.reddit.com/r/productivity/comments/1uy5wcc/how_do_you_organize_hundreds_of_saved_posts/);
+  - Aqalix: ускладнення запису змушує вагатися, [коментар](https://www.reddit.com/r/productivity/comments/1v6cfg8/how_do_you_capture_ideas_before_they_disappear/ozpuj0q/).
+
+  Це стосується того, чи вимагати дію, групу чи тег під час запису (З10).
+- **Щотижневий перегляд** радять часто. Але це практика «тренера», нав'язувати її не варто (бриф §5).
+- **«Виконано»** (Л19). У r/ADHD (▲202) люди забувають, що вже бачили чи читали, і ведуть для цього Letterboxd або Goodreads. Приклади: stolenstitch, [коментар](https://www.reddit.com/r/ADHD/comments/1tsznje/forgetting_entire_moviesseriesbooks/ooyvc2e/); vanityprojects, [коментар](https://www.reddit.com/r/ADHD/comments/1tsznje/forgetting_entire_moviesseriesbooks/oozon05/).
+
 #### Висновок для персон і моделі
 
 | Твердження | Було | Стало |
 |---|---|---|
-| Запис без «Поділитись» вкладається в секунди (ризик 3; бриф §10) | гіпотеза | **Не підтверджено, дані свідчать проти.** Ручний шлях з перемиканням між застосунками люди прямо називають тертям, і частину ідей через це не записують (5 голосів, Sofa і mymind). Альтернативи, які люди просять, — «Поділитись», віджет, ярлик. Чи доступні вони PWA на iOS, у ресерчі не перевірено: [?] |
+| Запис без «Поділитись» вкладається в секунди (ризик 3; бриф §10) | гіпотеза | **Не підтверджено, дані свідчать проти.** Ручний шлях з перемиканням між застосунками люди прямо називають тертям, і частину ідей через це не записують (5 голосів, Sofa і mymind; і ще 5 незалежних голосів на Reddit). Альтернативи, які люди просять, — «Поділитись», віджет, ярлик. Чи доступні вони PWA на iOS, у ресерчі не перевірено: [?] |
 | mymind: головний шлях запису — «Поділитись», і це біль теперішніх способів (personas.md, П1) | 🔒 факт, поданий як біль | **Спростовано як біль.** «Поділитись» люди в mymind хвалять. Біль — вхід, онбординг і paywall. Для нас «Поділитись» — це планка, до якої PWA не дотягує |
 | Планка ринку — 2 тапи й ~3 с ([R:59](#L59)) | 🔒 факт | **Уточнено.** Це планка всередині застосунку. Для ідеї з Instagram чи Safari ринкова планка — «Поділитись» або віджет. Наш шлях довший: скопіювати → вийти на початковий екран → відкрити застосунок → «+» → вставити |
 | Вставити посилання вручну — прийнятно | [?] | **Частково:** прийнятно, коли назва й обкладинка підтягуються самі (2 голоси, Rewish, українською) |
-| Скільки кроків прийнятно | [?] | **[?]** — числа ніхто не називає |
-| Людина записує ідею одразу, а не відкладає | 📄 бриф §4 | **[?], з сигналом проти:** без «Поділитись» люди відкладають (пошта собі, інший застосунок) або пропускають |
+| Скільки кроків прийнятно | [?] | **Частково (Reddit, слабка).** Числа ніхто не називає. Важить, чи треба шукати застосунок і поле. «Відкрити застосунок і набрати» — уже «too much work», а «скопіювати → Home → іконка → вставити → enter» людина назвала прийнятним (1 голос) |
+| Людина записує ідею одразу, а не відкладає | 📄 бриф §4 | **[?], з сильнішим сигналом проти:** без «Поділитись» люди відкладають (пишуть собі в месенджер чи на пошту, роблять скрін, лишають вкладку відкритою) або пропускають. Відгуки й Reddit кажуть одне й те саме |
 
 **Що це змінює.** R1 — не лише вхідна планка, а місце, де ми **нижче** ринку для ідей з інших застосунків. Що варто розглянути PM (бриф не змінюю):
-- екран запису, що відкривається одразу з початкового екрана й одразу готовий до вставлення;
+- екран запису, що відкривається одразу з початкового екрана й одразу готовий до вставлення (Reddit, п. И: такий шлях людина вважає прийнятним);
+- не вимагати під час запису ні дії, ні групи, ні тегу (Reddit, побічні знахідки; З10);
 - автозаповнення назви з посилання;
 - технічно перевірити, що з віджетів, ярликів і «Поділитись» доступно PWA на iOS і Android.
