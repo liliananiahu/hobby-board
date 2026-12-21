@@ -4,49 +4,135 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>HobbyBoard · репо</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="_nav/nav.css">
   <script src="_nav/tree.js" defer></script>
   <script src="_nav/nav.js" defer></script>
+  <!-- Стилі й леяут — за шаблоном «AI × Product Design», головна: на всю ширину, без правої навігації.
+       Картки сторінок будуються з _nav/tree.js, тож нова сторінка з'являється тут сама. -->
   <style>
-    body {
-      max-width: 680px;
-      padding: 32px;
-      color: #222;
-      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root{
+      --bg:#F4F3EF; --card:#FFFFFF; --ink:#111111; --ink-2:#4A4A4A; --ink-3:#8C8C8C;
+      --hair:#DAD8D2; --hair-2:#E9E7E2; --r:16px;
     }
-    h1 { margin: 0 0 4px; font-size: 28px; }
-    .lead { margin: 0 0 24px; color: #666; }
-    h2 { margin: 28px 0 8px; font-size: 18px; }
-    ul { padding-left: 20px; }
-    li { margin: 4px 0; }
+    .main *,.main *::before,.main *::after{box-sizing:border-box}
+    html{background:var(--bg)}
+    body{margin:0;font-family:'Inter',system-ui,sans-serif;font-size:14px;line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+    .main h1,.main h2,.main p,.main ul{margin:0;padding:0}
+    b,strong{font-weight:600}
+    .main{padding:48px 56px 120px;max-width:1040px}
+    .main h1{font-size:56px;line-height:1;font-weight:500;letter-spacing:-.04em;margin-bottom:24px}
+    .lead{font-size:16px;line-height:1.5;color:var(--ink-2);max-width:620px}
+    .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:14px;border-top:1px solid var(--ink);max-width:880px}
+    .meta-k{font-size:11px;color:var(--ink-3);margin-bottom:4px}
+    .meta-v{font-size:13px;font-weight:500}
+    .meta-v a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+    .sec{padding-top:72px}
+    .sec-head{border-top:1px solid #DEDCD6;padding-top:12px;font-size:12px}
+    .sec-head .num{font-weight:500}
+    .main h2{font-size:32px;line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:32px 0 16px}
+    .main p{max-width:680px}
+    .thesis{line-height:1.6}
+    .hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+    .ov{background:var(--card);border-radius:var(--r);padding:16px 16px 18px;display:flex;flex-direction:column;gap:20px;min-height:132px;color:inherit;text-decoration:none;transition:transform .15s}
+    a.ov:hover{transform:translateY(-2px)}
+    .ov .n{font-size:11px;color:var(--ink-3)}
+    .ov .t{font-size:14px;font-weight:600;line-height:1.3;margin-top:6px}
+    .ov .d{font-size:12px;color:var(--ink-3);line-height:1.45;margin-top:auto}
+    .ov .p{font-size:14px;line-height:1.5;color:var(--ink);margin-top:auto}
+    .nd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:10px;font-weight:600}
+    @media (max-width:900px){
+      .main{padding:40px 20px 80px}
+      .main h1{font-size:40px}
+      .main h2{font-size:26px}
+      .hgrid,.meta{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:520px){ .hgrid{grid-template-columns:1fr} }
   </style>
 </head>
 <body data-root="./">
-  <main>
+  <main class="main">
     <h1>HobbyBoard</h1>
-    <p class="lead">Самостійний проєкт: дослідження, дизайн і код. MVP у розробці</p>
+    <p class="lead">Самостійний проєкт: дослідження, дизайн і код. MVP у розробці.</p>
+    <div class="meta">
+      <div><div class="meta-k">Репо</div><div class="meta-v"><a href="https://github.com/liliananiahu/hobby-board">github.com/liliananiahu/hobby-board</a></div></div>
+      <div><div class="meta-k">Статус</div><div class="meta-v">MVP у розробці · закрите тестування</div></div>
+    </div>
 
-    <p>Персональний каталог хобі й дозвілля. HobbyBoard збирає в одному місці інтереси, які зараз розпорошені між пам'яттю, Instagram, Notion і нотатками, і допомагає швидко вибрати, чим зайнятись.</p>
+    <section class="sec">
+      <div class="sec-head"><span class="num">01.</span></div>
+      <h2>Що це</h2>
+      <p class="thesis">Персональний каталог хобі й дозвілля. HobbyBoard збирає в одному місці інтереси, які зараз розпорошені між пам'яттю, Instagram, Notion і нотатками, і допомагає швидко вибрати, чим зайнятись.</p>
+    </section>
 
-    <h2>Як це працює</h2>
-    <ul>
-      <li>Людина сама створює дії: фільм, акварель, прогулянка.</li>
-      <li>Дії діляться на «перевірене» і «хочу спробувати». Обидві групи рівноцінні.</li>
-      <li>Усередині дії лежать варіанти: конкретні фільми, місця, книги.</li>
-      <li>Людина вибирає дію й бачить 3 випадкові варіанти. Якщо не підходять, є кнопка «Інші три».</li>
-    </ul>
+    <section class="sec">
+      <div class="sec-head"><span class="num">02.</span></div>
+      <h2>Як це працює</h2>
+      <div class="hgrid">
+        <div class="ov"><span class="nd">1</span><div class="p">Людина сама створює дії: фільм, акварель, прогулянка.</div></div>
+        <div class="ov"><span class="nd">2</span><div class="p">Дії діляться на «перевірене» і «хочу спробувати». Обидві групи рівноцінні.</div></div>
+        <div class="ov"><span class="nd">3</span><div class="p">Усередині дії лежать варіанти: конкретні фільми, місця, книги.</div></div>
+        <div class="ov"><span class="nd">4</span><div class="p">Людина вибирає дію й бачить 3 випадкові варіанти. Якщо не підходять, є кнопка «Інші три».</div></div>
+      </div>
+    </section>
 
-    <h2>Дві ключові задачі</h2>
-    <ul>
-      <li><strong>Запис:</strong> побачила щось цікаве, зберегла за кілька секунд.</li>
-      <li><strong>Вибір:</strong> є вільний час, вибрала заняття за 30 секунд.</li>
-    </ul>
+    <section class="sec">
+      <div class="sec-head"><span class="num">03.</span></div>
+      <h2>Дві ключові задачі</h2>
+      <div class="hgrid">
+        <div class="ov"><div><div class="n">Задача</div><div class="t">Запис</div></div><div class="d">Побачила щось цікаве, зберегла за кілька секунд.</div></div>
+        <div class="ov"><div><div class="n">Задача</div><div class="t">Вибір</div></div><div class="d">Є вільний час, вибрала заняття за 30 секунд.</div></div>
+      </div>
+    </section>
 
-    <h2>Принцип</h2>
-    <p>«Полиця, а не тренер»: без нагадувань, серій, статистики, оцінок і тиску. У застосунку проводять мінімум часу, решта часу йде на самі заняття.</p>
+    <section class="sec">
+      <div class="sec-head"><span class="num">04.</span></div>
+      <h2>Принцип і платформа</h2>
+      <div class="hgrid">
+        <div class="ov"><div><div class="n">Принцип</div><div class="t">«Полиця, а не тренер»</div></div><div class="d">Без нагадувань, серій, статистики, оцінок і тиску. У застосунку проводять мінімум часу, решта часу йде на самі заняття.</div></div>
+        <div class="ov"><div><div class="n">Платформа</div><div class="t">PWA під iPhone</div></div><div class="d">Офлайн, дані лише на пристрої. Чисті HTML, CSS і JavaScript. Інтерфейс українською, на «ти».</div></div>
+      </div>
+    </section>
 
-    <h2>Платформа</h2>
-    <p>PWA під iPhone, офлайн, дані лише на пристрої. Чисті HTML, CSS і JavaScript. Інтерфейс українською, на «ти».</p>
+    <section class="sec" id="pages" hidden>
+      <div class="sec-head"><span class="num">05.</span></div>
+      <h2>Сторінки</h2>
+      <div id="page-groups"></div>
+    </section>
   </main>
+
+  <script>
+  // Картки сторінок — з _nav/tree.js (реєстр сторінок). Старт сам себе не показує.
+  window.addEventListener("DOMContentLoaded", function () {
+    var tree = window.NAV_TREE || [];
+    var groups = [];
+    tree.forEach(function (item) {
+      if (item.branch) groups.push({ name: item.branch, pages: item.pages || [] });
+      else if (item.path !== "index.html") groups.push({ name: "", pages: [item] });
+    });
+    var out = document.getElementById("page-groups");
+    groups.forEach(function (g) {
+      if (!g.pages.length) return;
+      var grid = document.createElement("div");
+      grid.className = "hgrid";
+      g.pages.forEach(function (p) {
+        var a = document.createElement("a");
+        a.className = "ov";
+        a.href = p.path;
+        var top = document.createElement("div");
+        var n = document.createElement("div"); n.className = "n"; n.textContent = g.name;
+        var t = document.createElement("div"); t.className = "t"; t.textContent = p.title;
+        top.appendChild(n); top.appendChild(t);
+        var d = document.createElement("div"); d.className = "d"; d.textContent = p.path;
+        a.appendChild(top); a.appendChild(d);
+        grid.appendChild(a);
+      });
+      out.appendChild(grid);
+    });
+    if (out.children.length) document.getElementById("pages").hidden = false;
+  });
+  </script>
 </body>
 </html>
