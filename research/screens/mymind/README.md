@@ -1,6 +1,6 @@
 # mymind — кадри з запису екрана
 
-Три записи з iPhone, 19.12.2026: `mymind` (2:31), `mymind-2` (3:20), `mymind-3` (0:26). Кадри з ім'ям, поштою, особистими фото й контактами сюди не взято.
+Записи з iPhone. 19.12.2026: `mymind` (2:31), `mymind-2` (3:20), `mymind-3` (0:26) — у таблиці 1, 2, 3. 21.12.2026: `mymind-2` (1:35) і `mymind-1` (1:00) — у таблиці 4 і 5. Кадри з ім'ям, поштою, особистими фото й контактами сюди не взято.
 
 | Файл | Запис, час | Що на екрані |
 |---|---|---|
@@ -24,4 +24,19 @@
 | `after-01` | 2, 3:20 | Картки з автоназвами |
 | `privacy-01` | 3, 0:03 | Налаштування: Privacy, Mind Trash, Danger Zone |
 | `privacy-02` | 3, 0:09 | Privacy: YouTube tracking, Advanced AI, On-Device Fetching |
+| `card-01` | 4, 0:03 | Картку виділено, панель дій: теги, простір, нагору, кошик |
+| `card-02` | 4, 0:06 | ADD TAGS з запропонованими тегами |
+| `card-03` | 4, 0:09 | SELECT A SPACE: просторів ще немає, «New space» |
+| `card-04` | 4, 0:15 | «This is now at the Top of your Mind» |
+| `card-05` | 4, 0:21 | «Card moved to trash» і «Restore» |
+| `serendipity-02` | 4, 0:42 | Serendipity: картка з «Forget» / «Keep», помилка «That change didn't save.» |
+| `serendipity-03` | 4, 0:48 | Після «Forget»: «Card moved to trash» і «Restore» |
+| `serendipity-04` | 4, 1:19 | Кінець сеансу: «Take care of your mind…», «Do it again» |
+| `serendipity-05` | 4, 1:30 | Serendipity знову закрита: «Ten so far, 10 to go» |
+| `spaces-02` | 5, 0:06 | «Name your space», «Finding smart spaces» |
+| `spaces-03` | 5, 0:09 | Вибір кольору простору «art» |
+| `spaces-04` | 5, 0:21 | Порожній простір: «Tap + to put the first thing here…» |
+| `spaces-05` | 5, 0:39 | Картка → SELECT A SPACE: art |
+| `spaces-06` | 5, 0:42 | «Added to art» |
+| `spaces-07` | 5, 0:55 | Список просторів: «art», 1 memory, обкладинка з картки |
 | `appstore-01` | App Store, 19.12.2026 | Сторінка в App Store: назва, розробник, скриншоти з опису |
