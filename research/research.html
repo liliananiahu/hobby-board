@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ресерч · HobbyBoard</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+  <!-- Сторінку зібрано з research/research.md. Скріни — з research/screens/. -->
+  <style>
+    :root {
+      --bg: #0f1012;
+      --surface: #17181b;
+      --surface-2: #1e2024;
+      --line: #2a2c31;
+      --text: #e7e7ea;
+      --muted: #9a9ca3;
+      --faint: #6d7078;
+      --accent: #8ab4ff;
+      --ours: #16261c;
+      --ours-line: #2c4a36;
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      padding: 48px 40px 96px;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main { max-width: 1120px; }
+    .text, main > p, section > p, section > ul, section > ol, section > h3, section > h4 { max-width: 760px; }
+    header { margin-bottom: 40px; }
+    .kicker { margin: 0 0 8px; color: var(--faint); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.2; letter-spacing: -.01em; }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 18px; }
+    .toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .toc a { display: inline-block; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; font-size: 14px; }
+    .toc a:hover { border-color: var(--accent); color: var(--accent); }
+    section { margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+    h2 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 20px; font-size: 26px; letter-spacing: -.01em; }
+    h2 .num { color: var(--faint); font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    h3 { margin: 40px 0 12px; font-size: 19px; }
+    h4 { margin: 28px 0 12px; font-size: 16px; }
+    .origin { margin-left: 6px; color: var(--faint); font-size: 13px; font-weight: 400; }
+    p { margin: 0 0 14px; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin: 6px 0; }
+    li > ul { margin: 6px 0 0; }
+    strong { color: #fff; font-weight: 600; }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    code { padding: 1px 5px; border-radius: 4px; background: var(--surface-2); color: #c9cbd1; font: .84em/1.4 ui-monospace, Menlo, monospace; white-space: nowrap; }
+    .note { color: var(--muted); font-size: 14px; }
+    .scroll { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    tr:last-child > * { border-bottom: 0; }
+    td + td, th + td, th + th { border-left: 1px solid var(--line); }
+    thead th { background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; }
+    tbody th { font-weight: 600; }
+    td code { white-space: normal; }
+    .matrix { min-width: 1180px; }
+    .matrix td { min-width: 190px; }
+    .matrix tbody th, .matrix thead th:first-child { position: sticky; left: 0; z-index: 1; min-width: 130px; background: var(--surface-2); }
+    .scores { min-width: 760px; }
+    .scores td { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .scores th:last-child, .scores td:last-child { background: var(--ours); }
+    .scores tr:last-child > * { background: var(--surface-2); }
+    .scores tr:last-child > *:last-child { background: var(--ours); }
+    .gaps { min-width: 1000px; }
+    .gaps tbody th { width: 32px; color: var(--faint); text-align: center; }
+    .gaps td:nth-child(2) { min-width: 220px; }
+    .gaps td:nth-child(3) { min-width: 300px; }
+    .product { margin: 0 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; }
+    .compare { max-width: 400px; margin: 20px 0 8px; }
+    .compare .grid { grid-template-columns: repeat(2, 1fr); margin-bottom: 12px; }
+    figure { margin: 0; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    figure a:hover img { border-color: var(--accent); }
+    figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+    .file { display: block; margin-top: 2px; color: var(--faint); font: 11px/1.4 ui-monospace, Menlo, monospace; }
+    footer { margin-top: 64px; color: var(--faint); font-size: 13px; }
+    @media (max-width: 720px) {
+      body { padding: 24px 16px 64px; }
+      h1 { font-size: 28px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body data-root="../">
+  <main>
+    <header>
+      <p class="kicker">HobbyBoard · дослідження</p>
+      <h1>Ресерч: конкуренти, бенчмарк, патерни, висновки</h1>
+      <p class="lead">Що вже є на ринку, що з цього беремо в MVP і які гіпотези перевіряємо.</p>
+      <ul class="toc">
+        <li><a href="#competitors">01 Конкуренти</a></li>
+        <li><a href="#benchmark">02 Бенчмарк</a></li>
+        <li><a href="#patterns">03 Патерни</a></li>
+        <li><a href="#conclusions">04 Висновки</a></li>
+        <li><a href="#sources">Джерела</a></li>
+      </ul>
+    </header>
+<p>Дата: 21.12.2026. Документ збирає результати кроків 03–06 з <code>research/notes/</code>. Нового пошуку й нових перевірок не було: кожен факт узято з нотаток і кадрів, які вже є в репо.</p>
+<ul>
+<li>Крок 03 — <a href="notes/03-competitors.md">notes/03-competitors.md</a>: список конкурентів і розбір.
+<li>Крок 04 — <a href="notes/04-matrix.md">notes/04-matrix.md</a>: матриця.
+<li>Крок 05 — <a href="notes/05-benchmark.md">notes/05-benchmark.md</a>: бенчмарк.
+<li>Крок 06 — <a href="notes/06-patterns.md">notes/06-patterns.md</a>: UX-патерни.
+</ul>
+<section id="how-to-read">
+<h2>Як читати джерела</h2>
+<p><strong>Походження факту.</strong> Кожен факт позначено одним з трьох знаків.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th scope="col">Знак</th><th scope="col">Що означає</th><th scope="col">Звідки</th></tr></thead><tbody>
+<tr><th scope="row">🔒 <strong>Власне</strong></th><td>Знято руками з мого iPhone: записи екрана 18–21.12.2026, кадри в <code>screens/</code>. Instagram і Нотатки — мій особистий акаунт і мій вміст (список нотаток узято з дозволу авторки, <a href="screens/notes/README.md">screens/notes/README.md</a>). mymind — мій акаунт, створений через Apple чи Google (<a href="screens/mymind/README.md">screens/mymind/README.md</a>). Someday і FritterPop працюють без акаунта, їх знято на моєму пристрої (<a href="notes/03-competitors.md">03:338–345</a>)</td><td>кадри <code>screens/&lt;продукт&gt;/…</code></td></tr>
+<tr><th scope="row">🌐 <strong>Публічне</strong></th><td>Публічні сторінки: App Store, сайти розробників, статті, roadmap. Без входу в акаунт</td><td>URL у джерелах</td></tr>
+<tr><th scope="row">📄 <strong>Бриф / рішення PM</strong></th><td>Не факт про ринок, а наша ціль чи рішення</td><td><code>CLAUDE.md</code>, рішення PM від 21.12.2026 у <a href="notes/04-matrix.md">04</a> і <a href="notes/05-benchmark.md">05</a></td></tr>
+</tbody></table></div>
+<p><strong>Формат посилань.</strong></p>
+<ul>
+<li><code>[03:35]</code> — <code>notes/03-competitors.md</code>, рядок 35.
+<li><code>someday/first-launch-01</code> — кадр <code>screens/someday/first-launch-01.png</code>.
+<li><code>[S1]</code> — джерело бенчмарку з переліку наприкінці.
+<li><strong>«Дані не підтверджені»</strong> — у нотатках немає джерела або кадру для цього твердження.
+</ul>
+</section>
+<section id="competitors">
+<h2><span class="num">01</span>Конкуренти</h2>
+<p>Джерело розділу — матриця кроку 04 (<a href="notes/04-matrix.md">notes/04-matrix.md</a>).</p>
+<p><strong>Усі клітинки матриці — 🔒 власне</strong>: їх підкріплено кадрами з записів екрана мого iPhone. Виняток — один факт з 🌐 публічної сторінки App Store, його позначено окремо.</p>
+<h3>Кого взяли</h3>
+<div class="scroll"><table class="tbl"><thead><tr><th scope="col">Продукт</th><th scope="col">Група</th><th scope="col">Чому</th><th scope="col">Як перевірено</th></tr></thead><tbody>
+<tr><th scope="row">Someday</th><td>хард</td><td>Найближчий аналог: «заняття → підпункти» і 3 випадкові пропозиції, але трійку запускає застосунок <code>[03:19, 03:24]</code></td><td>🔒 2 записи екрана, 18–19.12.2026, без акаунта (<a href="screens/someday/README.md">README</a>)</td></tr>
+<tr><th scope="row">FritterPop</th><td>хард</td><td>Людина запускає вибір сама, але отримує 1 результат <code>[03:49, 03:64]</code></td><td>🔒 3 записи екрана, 18–19.12.2026, без акаунта (<a href="screens/fritterpop/README.md">README</a>)</td></tr>
+<tr><th scope="row">Нотатки (Apple Notes)</th><td>софт</td><td>Бриф називає нотатки першими серед того, як люди розв'язують задачу зараз (Бриф §1) <code>[03:104]</code></td><td>🔒 запис 21.12.2026, мій вміст (<a href="screens/notes/README.md">README</a>)</td></tr>
+<tr><th scope="row">Instagram, «Збережене»</th><td>софт</td><td>Головне місце для ідей і водночас конкурент моменту вибору (Бриф §4) <code>[03:120]</code></td><td>🔒 запис 21.12.2026, мій акаунт і мої колекції (<a href="screens/instagram/README.md">README</a>)</td></tr>
+<tr><th scope="row">mymind</th><td>аспіраційний</td><td>Еталон спокійного «збережи й не впорядковуй» <code>[03:234, 03:248]</code></td><td>🔒 5 записів, 19 і 21.12.2026, мій акаунт (<a href="screens/mymind/README.md">README</a>)</td></tr>
+</tbody></table></div>
+<p>Чому не взяли антипатерни (EatAWhale та інших), Pick the Hobby!, Choice Maker, Telegram, Notion і Google Maps — див. <a href="notes/04-matrix.md">04, «Кого не взяли»</a>. Коротко: EatAWhale відкрито лише 🌐 публічними сторінками сайту, застосунок вимагає входу <code>[03:287–288]</code>, тож кадрів першого екрана й шляху задачі для нього немає.</p>
+<h3>Матриця</h3>
+<div class="scroll"><table class="tbl matrix"><thead><tr><th scope="col">Вісь</th><th scope="col">Someday</th><th scope="col">FritterPop</th><th scope="col">Нотатки</th><th scope="col">Instagram, «Збережене»</th><th scope="col">mymind</th></tr></thead><tbody>
+<tr><th scope="row"><strong>Перший екран</strong></th><td>Порожній «Featured This Week», підказка «No Activities Yet». Без входу, онбордингу й запиту сповіщень. 🔒 <code>[03:35; someday/first-launch-01]</code></td><td>Папка «General», «Empty! Add something above», підказка «Pull up». Без акаунта й онбордингу. 🔒 <code>[03:57; fritterpop/first-launch-01]</code></td><td>Список усіх нотаток, закріплені «Фільми», «Куди піти», «Place», «Зробити», «Купити». 🔒 <code>[03:111, 03:114; notes/list-01]</code></td><td>Стрічка. «Збережене» за 2 тапи: «Пошук» → закладка. 🔒 <code>[03:120, 03:128; instagram/path-01]</code>. Кадрів самої стрічки немає: <strong>дані не підтверджені</strong> <code>[instagram/README]</code></td><td>Вхід лише через Apple чи Google, онбординг, paywall з «Continue as guest», потім порожній стан і чекліст «0 of 3». 🔒 <code>[03:239, 03:242; mymind/onboarding-01, mymind/paywall-02, mymind/empty-01]</code></td></tr>
+<tr><th scope="row"><strong>Запис</strong></th><td>«+» → New Activity → назва. Обов'язкова лише назва. Є «Get Inspired». 🔒 <code>[03:37; someday/add-01…03, someday/add-05]</code></td><td>Одне поле «New item». <code>Парк; Фільм; Кафе</code> одним рядком дає 3 пункти. 🔒 <code>[03:58–59; fritterpop/add-01, fritterpop/batch-01…02]</code></td><td>2 тапи, ~3 с до курсора, або Quick Note з Пункту керування. 🔒 <code>[03:111–112; notes/icon-01, notes/quick-01…03]</code></td><td>Тап на закладку — пост у «Saved». Колекція — необов'язковий другий тап. 🔒 <code>[03:127; instagram/save-01…03]</code></td><td>«+» → «What did you notice today?» → нотатка → «Save». Головний шлях — «Поділитись», якого в iOS PWA немає. 🔒 <code>[03:243, 03:252; mymind/add-01…03, mymind/onboarding-06]</code></td></tr>
+<tr><th scope="row"><strong>Вибір</strong></th><td>Розіграш утриманням кнопки: 3 заняття. Нова трійка лише щосереди. 🔒 <code>[03:38, 03:363; someday/choice-01…03, someday/choice-05]</code></td><td>«Pull up» — 1 випадковий пункт. Кнопки «ще раз» і пам'яті немає, той самий пункт випадає двічі поспіль. 🔒 <code>[03:60–62; fritterpop/choice-01…07]</code></td><td>Вибору немає, людина гортає сама. 🔒 <code>[03:114–115; notes/icon-03, notes/list-01]</code></td><td>Вибору немає: сітка й колекції. «Home» — 803 пости. 🔒 <code>[03:128–129; instagram/saved-01, instagram/saved-02]</code></td><td>Вибору заняття немає. Serendipity — прибирання з «Forget» / «Keep», закрита до 20 карток. 🔒 <code>[03:248–249; mymind/serendipity-01…02]</code></td></tr>
+<tr><th scope="row"><strong>Без тиску</strong></th><td>«never completed» одразу після запису, частота для кожного заняття. Пуш і бейдж вимкнені за замовчуванням 🔒 <code>[03:27, 03:36; someday/add-04, someday/frequency-01, someday/pressure-03]</code>. Пуш о 10:00 у середу — 🌐 App Store (Данія) <code>[03:27, 03:371]</code></td><td>Нагадувань, бейджів і статистики немає. Лише «4 tasks» біля папки. 🔒 <code>[03:62, 03:64; fritterpop/folders-03]</code></td><td>«60 Notes» над списком, порожні нотатки лишаються сміттям. 🔒 <code>[03:113; notes/list-01, notes/list-02]</code></td><td>Нагадувань у розборі не видно. Лічильник «803 saved posts», збережене веде в стрічку. 🔒 <code>[03:129–130; instagram/saved-02, instagram/saved-03]</code></td><td>Обіцяє «No pressure», але одразу «0 of 3» і «Four so far, 16 to go». 🔒 <code>[03:241–242, 03:248; mymind/onboarding-03, mymind/empty-01, mymind/serendipity-01]</code></td></tr>
+<tr><th scope="row"><strong>Як задача завершується</strong></th><td>Галочка: штамп «today», дата в «Activity History», запит оцінки в App Store. 🔒 <code>[03:40; someday/done-01…03]</code></td><td>«Completed» — пункт закресленим у «Completed in General», або «Return». 🔒 <code>[03:58, 03:60, 03:63; fritterpop/choice-01, fritterpop/done-01]</code></td><td>Автозбереження. Вибору немає, галочка в чеклісті. 🔒 <code>[03:113, 03:115; notes/list-02, notes/icon-03]</code></td><td>Тост «Saved to Home». Відкритий reel показує «Suggested for you». «Copy link» дає голий URL з параметром відстеження. 🔒 <code>[03:127, 03:130–131; instagram/save-03, instagram/saved-03, instagram/link-02]</code></td><td>Автоназва й обкладинка. «Forget» кидає картку в кошик, наприкінці «Do it again». 🔒 <code>[03:244, 03:249; mymind/after-01, mymind/serendipity-03…04]</code></td></tr>
+<tr><th scope="row"><strong>Мова</strong></th><td>Англійська, назви занять можна писати українською. 🔒 <code>[03:25; someday/add-03]</code></td><td>Англійська, українські пункти й пакетний запис працюють. 🔒 <code>[03:47; fritterpop/batch-01…02]</code></td><td>На записі англійська, за мовою системи. Вміст українською 🔒 <code>[notes/list-01]</code>. Українська локалізація: <strong>дані не підтверджені</strong></td><td>На записі англійська, колекції українською 🔒 <code>[instagram/saved-01]</code>. Українська локалізація: <strong>дані не підтверджені</strong></td><td>Англійська. 🔒 <code>[mymind/onboarding-02…05, mymind/empty-01]</code></td></tr>
+</tbody></table></div>
+<h3>Кадри до матриці</h3>
+<p class="note">Кадри з записів екрана мого iPhone, 18–21.12.2026. Тап відкриває кадр повністю. Кадри зі списком моїх нотаток, власними фото й посиланням з параметром поширення на сторінку не взято.</p>
+<div class="product"><h4>Someday <span class="origin">🔒 без акаунта</span></h4><div class="grid"><figure><a href="screens/someday/first-launch-01.png"><img src="screens/someday/first-launch-01.png" alt="Перший екран: порожній «Featured This Week», без входу" loading="lazy" width="576" height="1280"></a><figcaption>Перший екран: порожній «Featured This Week», без входу<span class="file">someday/first-launch-01</span></figcaption></figure><figure><a href="screens/someday/add-04.png"><img src="screens/someday/add-04.png" alt="«never completed» одразу після запису" loading="lazy" width="576" height="1280"></a><figcaption>«never completed» одразу після запису<span class="file">someday/add-04</span></figcaption></figure><figure><a href="screens/someday/choice-03.png"><img src="screens/someday/choice-03.png" alt="Добірка тижня: трійку запускає застосунок" loading="lazy" width="576" height="1280"></a><figcaption>Добірка тижня: трійку запускає застосунок<span class="file">someday/choice-03</span></figcaption></figure></div></div>
+<div class="product"><h4>FritterPop <span class="origin">🔒 без акаунта</span></h4><div class="grid"><figure><a href="screens/fritterpop/first-launch-01.png"><img src="screens/fritterpop/first-launch-01.png" alt="Папка «General», «Empty! Add something above», «Pull up»" loading="lazy" width="576" height="1280"></a><figcaption>Папка «General», «Empty! Add something above», «Pull up»<span class="file">fritterpop/first-launch-01</span></figcaption></figure><figure><a href="screens/fritterpop/batch-01.png"><img src="screens/fritterpop/batch-01.png" alt="«Парк; Фільм; Кафе» одним рядком — 3 пункти" loading="lazy" width="576" height="1280"></a><figcaption>«Парк; Фільм; Кафе» одним рядком — 3 пункти<span class="file">fritterpop/batch-01</span></figcaption></figure><figure><a href="screens/fritterpop/choice-02.png"><img src="screens/fritterpop/choice-02.png" alt="«Pull up» — 1 випадковий пункт, «Completed» або «Return»" loading="lazy" width="576" height="1280"></a><figcaption>«Pull up» — 1 випадковий пункт, «Completed» або «Return»<span class="file">fritterpop/choice-02</span></figcaption></figure><figure><a href="screens/fritterpop/folders-03.png"><img src="screens/fritterpop/folders-03.png" alt="Нейтральний лічильник «tasks» біля папки" loading="lazy" width="576" height="1280"></a><figcaption>Нейтральний лічильник «tasks» біля папки<span class="file">fritterpop/folders-03</span></figcaption></figure></div></div>
+<div class="product"><h4>Нотатки (Apple Notes) <span class="origin">🔒 мій вміст</span></h4><div class="grid"><figure><a href="screens/notes/icon-03.png"><img src="screens/notes/icon-03.png" alt="Чекліст «Hobby»: Art, Sketchbook, Wood, Sudoku" loading="lazy" width="576" height="1280"></a><figcaption>Чекліст «Hobby»: Art, Sketchbook, Wood, Sudoku<span class="file">notes/icon-03</span></figcaption></figure></div></div>
+<div class="product"><h4>Instagram, «Збережене» <span class="origin">🔒 мій акаунт</span></h4><div class="grid"><figure><a href="screens/instagram/path-01.png"><img src="screens/instagram/path-01.png" alt="Пошук: закладка «Збережене» поруч з полем пошуку" loading="lazy" width="576" height="1280"></a><figcaption>Пошук: закладка «Збережене» поруч з полем пошуку<span class="file">instagram/path-01</span></figcaption></figure><figure><a href="screens/instagram/save-02.png"><img src="screens/instagram/save-02.png" alt="«Add to collection»: колекція — необов&#x27;язковий другий тап" loading="lazy" width="576" height="1280"></a><figcaption>«Add to collection»: колекція — необов&#x27;язковий другий тап<span class="file">instagram/save-02</span></figcaption></figure><figure><a href="screens/instagram/save-03.png"><img src="screens/instagram/save-03.png" alt="Тост «Saved to Home · View»" loading="lazy" width="576" height="1280"></a><figcaption>Тост «Saved to Home · View»<span class="file">instagram/save-03</span></figcaption></figure><figure><a href="screens/instagram/saved-02.png"><img src="screens/instagram/saved-02.png" alt="Колекція «Home — 803 saved posts»" loading="lazy" width="576" height="1280"></a><figcaption>Колекція «Home — 803 saved posts»<span class="file">instagram/saved-02</span></figcaption></figure><figure><a href="screens/instagram/saved-03.png"><img src="screens/instagram/saved-03.png" alt="Збережений reel: «Suggested for you» — знову стрічка" loading="lazy" width="576" height="1280"></a><figcaption>Збережений reel: «Suggested for you» — знову стрічка<span class="file">instagram/saved-03</span></figcaption></figure></div></div>
+<div class="product"><h4>mymind <span class="origin">🔒 мій акаунт</span></h4><div class="grid"><figure><a href="screens/mymind/onboarding-01.png"><img src="screens/mymind/onboarding-01.png" alt="Вхід лише через Apple чи Google" loading="lazy" width="576" height="1280"></a><figcaption>Вхід лише через Apple чи Google<span class="file">mymind/onboarding-01</span></figcaption></figure><figure><a href="screens/mymind/paywall-02.png"><img src="screens/mymind/paywall-02.png" alt="Paywall і «Continue as guest»" loading="lazy" width="576" height="1280"></a><figcaption>Paywall і «Continue as guest»<span class="file">mymind/paywall-02</span></figcaption></figure><figure><a href="screens/mymind/empty-01.png"><img src="screens/mymind/empty-01.png" alt="Порожній стан і чекліст «0 of 3»" loading="lazy" width="576" height="1280"></a><figcaption>Порожній стан і чекліст «0 of 3»<span class="file">mymind/empty-01</span></figcaption></figure><figure><a href="screens/mymind/add-01.png"><img src="screens/mymind/add-01.png" alt="«+» → «What did you notice today?»" loading="lazy" width="576" height="1280"></a><figcaption>«+» → «What did you notice today?»<span class="file">mymind/add-01</span></figcaption></figure><figure><a href="screens/mymind/serendipity-01.png"><img src="screens/mymind/serendipity-01.png" alt="Serendipity закрита: «Four so far, 16 to go»" loading="lazy" width="576" height="1280"></a><figcaption>Serendipity закрита: «Four so far, 16 to go»<span class="file">mymind/serendipity-01</span></figcaption></figure><figure><a href="screens/mymind/serendipity-02.png"><img src="screens/mymind/serendipity-02.png" alt="Serendipity: «Forget» / «Keep»" loading="lazy" width="576" height="1280"></a><figcaption>Serendipity: «Forget» / «Keep»<span class="file">mymind/serendipity-02</span></figcaption></figure></div></div>
+<h3>Три спільні патерни ринку</h3>
+<ol>
+<li><strong>Запис — один тап або одне поле.</strong> У всіх п'ятьох обов'язкова лише назва або взагалі нічого. Планка для нас — 2 тапи й ~3 секунди до курсора, як у Нотатках. 🔒 <code>[03:37, 03:58, 03:111, 03:127, 03:243]</code>
+<li><strong>Лічильники просочуються навіть у спокійні продукти.</strong> «never completed» (Someday), «4 tasks» (FritterPop), «60 Notes» (Нотатки), «803 saved posts» (Instagram), «0 of 3» і «16 to go» (mymind). 🔒 <code>[someday/add-04, fritterpop/folders-03, notes/list-01, instagram/saved-02, mymind/empty-01]</code>
+<ul>
+<li>📄 Рішення PM, 21.12.2026: нейтральні кількості на кшталт «4 tasks» допустимі. Тиск — це лічильники прогресу й провини: «never completed», «0 of 3», «16 to go», серії, статистика (<a href="notes/04-matrix.md">04, питання 2</a>).
+</ul>
+<li><strong>Інтерфейс англійською, вміст українською.</strong> Люди вже пишуть українською в англомовних продуктах: «Майстер Клас Акварелі», «Парк; Фільм; Кафе», «Куди піти», «серіали». 🔒 <code>[someday/add-03, fritterpop/batch-01, notes/list-01, instagram/saved-01]</code>
+<ul>
+<li>Застереження: частину цих прикладів я записала сама як тестову ідею (за <a href="screens/shot-list.md">shot-list</a>), тож вони показують, що українська працює, а не що так роблять інші люди. Чи так роблять інші: <strong>дані не підтверджені</strong>, перевіряємо на інтерв'ю.
+</ul>
+</ol>
+<h3>Три відмінності</h3>
+<ol>
+<li><strong>Хто запускає вибір.</strong> Someday — застосунок, раз на тиждень, 3 заняття. FritterPop — людина, коли хоче, але 1 пункт і без пам'яті. Нотатки й Instagram — вибору немає. mymind — випадковий показ для чистки, а не для вибору. <strong>Вибору на вимогу з кількома варіантами немає ні в кого з п'яти.</strong> 🔒 <code>[03:38, 03:60–61, 03:115, 03:128, 03:249]</code>
+<li><strong>Структура.</strong> Два рівні, як наші «дія → варіанти», має лише Someday. FritterPop — плоскі папки, Instagram — колекції, mymind — автотеги й простори. У Нотатках людина будує два рівні сама. 🔒 <code>[03:42, 03:62, 03:114, 03:128, 03:245]</code>
+<li><strong>Куди веде кінець задачі.</strong> Someday і FritterPop — у «виконано» чи історію. Нотатки — галочка. mymind — кошик. Instagram — назад у стрічку, тобто туди, звідки людина хотіла піти. 🔒 <code>[03:40, 03:63, 03:115, 03:249, 03:130]</code>
+</ol>
+</section>
+<section id="benchmark">
+<h2><span class="num">02</span>Бенчмарк</h2>
+<p>Джерело розділу — <a href="notes/05-benchmark.md">notes/05-benchmark.md</a>.</p>
+<p><strong>Усі факти бенчмарку — 🌐 публічне</strong>: статті, App Store, сайти, roadmap <code>[S1–S12]</code>. Руками на iPhone ці продукти не перевіряли, у моєму акаунті їх немає. Рядок HobbyBoard — 📄 ціль за брифом і рішеннями PM, а не виміряний продукт.</p>
+<h3>Вимір: «Ключова задача: Вибір»</h3>
+<p><strong>Чому він.</strong> Головна перешкода аудиторії — «нічого не спадає на думку» (📄 Бриф §4). Саме тут ринок найслабший: вибору на вимогу з кількома варіантами немає ні в кого з матриці (🔒 розділ 1, відмінність 1). Запис усі вже роблять за один тап (🔒 розділ 1, патерн 1).</p>
+<h3>Оцінка (1–5)</h3>
+<p>Критерії: К1 запуск на вимогу, К2 джерело — своє, К3 кілька варіантів одразу, К4 заміна результату, К5 свіжість, К6 контекст моменту, К7 готовність до старту, К8 без тиску. Шкала кожного — у <a href="notes/05-benchmark.md">05, розділ 1</a>.</p>
+<div class="scroll"><table class="tbl scores"><thead><tr><th scope="col"></th><th scope="col">Spotify Shuffle</th><th scope="col">Game Shelf</th><th scope="col">StoryGraph</th><th scope="col">Steam Discovery Queue</th><th scope="col">Netflix Play Something</th><th scope="col">HobbyBoard (📄 ціль)</th></tr></thead><tbody>
+<tr><th scope="row">К1</th><td>5 [S1]</td><td>4 [S3]</td><td>3 [S5, S6]</td><td>3 [S9, S10]</td><td>5 [S11]</td><td>5</td></tr>
+<tr><th scope="row">К2</th><td>5 [S1]</td><td>5 [S3]</td><td>5 [S4]</td><td>1 [S8]</td><td>2 [S11]</td><td>5</td></tr>
+<tr><th scope="row">К3</th><td>2 [S1]</td><td>3 [S3]</td><td>4 [S4, S6]</td><td>2 [S8]</td><td>1 [S11]</td><td>5</td></tr>
+<tr><th scope="row">К4</th><td>5 [S1]</td><td>5 [S3]</td><td>2 [S6]</td><td>5 [S8]</td><td>4 [S12]</td><td>5</td></tr>
+<tr><th scope="row">К5</th><td>5 [S1]</td><td>5 [S3]</td><td><strong>н/д — дані не підтверджені</strong></td><td>4 [S10]</td><td><strong>н/д — дані не підтверджені</strong></td><td>5</td></tr>
+<tr><th scope="row">К6</th><td>2 [S1]</td><td>5 [S2, S3]</td><td>2 [S6]</td><td>2 [S10]</td><td>1 [S11]</td><td>4</td></tr>
+<tr><th scope="row">К7</th><td>5 [S1]</td><td>3 [S3]</td><td>3 [S4]</td><td>4 [S9, S10]</td><td>5 [S11]</td><td>5</td></tr>
+<tr><th scope="row">К8</th><td>4 [S1]</td><td>2 [S2, S3]</td><td>2 [S7]</td><td>3 [S8]</td><td>4 [S11]</td><td>5</td></tr>
+<tr><th scope="row"><strong>Середнє</strong></th><td><strong>4,1</strong></td><td><strong>4,0</strong></td><td><strong>3,0</strong> (7 з 8)</td><td><strong>3,0</strong></td><td><strong>3,1</strong> (7 з 8)</td><td>—</td></tr>
+</tbody></table></div>
+<p>Оцінки — моє судження за 🌐 публічними описами, а не вимір. Окремі місця, де опис не підтверджено, перелічено в кінці розділу.</p>
+<h3>Топ-3 механізми для MVP</h3>
+<p><strong>1. Пам'ять показів: «випадковість та сама, просто найсвіжіша» (Spotify).</strong></p>
+<ul>
+<li><strong>Що роблять.</strong> Spotify генерує кілька випадкових послідовностей і бере ту, де найменше нещодавно звучало. «We're not changing the math behind randomness; instead, we're simply choosing the freshest sounding one.» 🌐 [S1]
+<li><strong>Чому під нас.</strong> Повтори ламають відчуття випадковості: «statistical randomness doesn't always translate into perceived randomness» 🌐 [S1]. У FritterPop без пам'яті той самий пункт випав двічі поспіль 🔒 <code>[03:60–62; fritterpop/choice-02…07]</code>. Механізм напряму реалізує «випадковість з пам'яттю» (📄 Бриф §11) і не показує людині історію.
+<li>📄 Рішення PM, 21.12.2026: повного скидання пам'яті немає, бракуючі варіанти добираються з найдавніше показаних. Бриф §11 оновлено (<a href="notes/05-benchmark.md">05, «Переносимо в MVP» п. 1</a>).
+</ul>
+<p><strong>2. Контекст моменту прямо у вибір (Game Shelf).</strong></p>
+<ul>
+<li><strong>Що роблять.</strong> Людина вказує, скільки гравців і скільки часу, на тому самому екрані, де вибір. «⇄ Find another» поруч з результатом, правило «No repeats until the pool is empty». 🌐 [S2, S3]
+<li><strong>Чому під нас.</strong> Це єдиний продукт з оцінкою 5 за К6. Наш аналог — власні теги («мало сил», «вдома») як необов'язкові чипи над вибором і «Інші три» під трійкою, без переходу на інший екран (📄 Бриф §11). Тег не вибрано — вибір іде з усього.
+<li>Потребу підтверджує й StoryGraph: люди роками просять випадковий показ разом з фільтрами, «The home page does randomize, but you aren't able to use filters first» 🌐 [S6].
+</ul>
+<p><strong>3. Компактна картка в трійці (Steam Discovery Queue).</strong></p>
+<ul>
+<li><strong>Що роблять.</strong> Черга відкривається поверх поточної сторінки й показує «a single video, short description, and overall user reviews», рішення в один клік. 🌐 [S9, S10]
+<li><strong>Чому під нас.</strong> У трійці кожен варіант — назва й один рядок (нотатка або локація). Тап відкриває картку варіанта з усім для старту, і людина не губить трійку. Саме цією карткою вибір і завершується (📄 рішення PM, <a href="notes/04-matrix.md">04, питання 1</a>), що тримає ціль «до 30 секунд» (📄 Бриф §4).
+</ul>
+<h3>Не спрацює: підбір за історією того, що людина зробила</h3>
+<ul>
+<li><strong>Що це.</strong> Spotify рахує свіжість за прослуховуваннями, Game Shelf радить за історією ігор, StoryGraph підлаштовує підказки під активність, Netflix вибирав з урахуванням переглядів. 🌐 [S1, S2, S5, S11]
+<li><strong>Чому не в нас.</strong> Застосунок мусить знати, що людина <strong>зробила</strong>. У нас таких даних немає: після вибору застосунок не питає «виконала?», а «Виконано» є лише в одноразових, і людина тисне його, коли захоче (📄 рішення PM, <a href="notes/04-matrix.md">04, питання 1</a>). Щоб дані з'явились, довелося б питати й рахувати, а це «тренер» (📄 Бриф §5). Крім того, підбір «за смаком» зміщує вибір до знайомого й ховає «хочу спробувати», хоча групи рівноцінні (📄 Бриф §1).
+<li><strong>Застереження з того ж ряду.</strong> Netflix зняв «Surprise Me» у січні 2023: за словами представника Netflix у WSJ, люди частіше приходять з конкретним наміром 🌐 [S11]. Саму статтю WSJ не читали, цитата — з переказу The Streamable.
+</ul>
+<h3>Що в бенчмарку не підтверджено</h3>
+<p>Без джерела — <strong>дані не підтверджені</strong> (<a href="notes/05-benchmark.md">05, «Що не перевірено»</a>):</p>
+<ul>
+<li>ціни Pro у Game Shelf і вигляд картки гри після вибору (тому К7 = 3 умовно);
+<li>випадкове сортування To-Read у StoryGraph: про нього пише лише один користувач у вересні 2026;
+<li>довжина черги Steam і чи можна отримати нову чергу на вимогу (тому К1 = 3 умовно);
+<li>«Play Something Else» у Netflix — лише з оглядів [S12]; Fast Company і Tom's Guide не відкрились;
+<li>стаття Spotify Engineering 2014 року «How to shuffle songs?» повертає 404.
+</ul>
+</section>
+<section id="patterns">
+<h2><span class="num">03</span>Патерни</h2>
+<p>Джерело розділу — <a href="notes/06-patterns.md">notes/06-patterns.md</a>.</p>
+<p><strong>Походження.</strong> Крок 06 — аналітичний, нових фактів і нового пошуку в ньому немає. Він спирається на 📄 бриф, 🔒 матрицю й 🌐 бенчмарк. Загальновідомі приклади з кроку 06 (Pinterest, Airbnb, Booking, застосунки медитації, колесо фортуни) руками не перевірялись і кадрів не мають: <strong>дані не підтверджені</strong>.</p>
+<h3>Ключова задача</h3>
+<p><strong>Вибір.</strong> Коли в людини з'являється вільний час, вона за пів хвилини вибирає зі свого каталогу заняття, яке їй зараз до душі, замість того щоб гортати стрічку (📄 Бриф §4).</p>
+<h3>Обраний патерн: №4, мала добірка на вимогу</h3>
+<p>Людина сама запускає вибір і бачить 2–5 варіантів поруч. Якщо не підходять, нова добірка одним тапом, а пам'ять показів не дає тим самим варіантам повертатись одразу. У нас: дія → 3 варіанти → «Інші три» (📄 Бриф §1).</p>
+<p>Розглянуто п'ять патернів: перегляд каталогу, покроковий фільтр, один випадковий результат, мала добірка на вимогу, добірка за розкладом (<a href="notes/06-patterns.md">06</a>).</p>
+<div class="compare"><div class="grid"><figure><a href="screens/someday/choice-03.png"><img src="screens/someday/choice-03.png" alt="Someday: №5, добірка за розкладом" loading="lazy" width="576" height="1280"></a><figcaption>Someday: №5, добірка за розкладом<span class="file">someday/choice-03</span></figcaption></figure><figure><a href="screens/fritterpop/choice-02.png"><img src="screens/fritterpop/choice-02.png" alt="FritterPop: №3, один випадковий результат" loading="lazy" width="576" height="1280"></a><figcaption>FritterPop: №3, один випадковий результат<span class="file">fritterpop/choice-02</span></figcaption></figure></div><p class="note">Два краї, між якими стоїть №4. Ліворуч №5, добірка за розкладом: трійку тягне застосунок раз на тиждень. Праворуч №3, один випадковий результат без пам'яті. 🔒</p></div>
+<h3>Чому саме він під наш контекст</h3>
+<ol>
+<li><strong>Знімає головну перешкоду без зусиль пам'яті.</strong> «Нічого не спадає на думку» — це проблема пригадування, а не браку ідей (📄 Бриф §4). Трійка перетворює пригадування на впізнавання: людина не згадує свої інтереси, а бачить їх. Порівняти 3 варіанти швидше, ніж гортати весь каталог чи приймати-відкидати по одному. Це прямо закладено в гіпотезу брифу «3 варіанти допомагають вибрати швидше, ніж повний список чи один випадковий». Перевага трійки поки що — <strong>дані не підтверджені</strong>, це гіпотеза для інтерв'ю.
+<li><strong>Вибір запускає людина.</strong> Застосунок нічого не надсилає, а лише кладе на полицю три речі (📄 Бриф §5, «полиця, а не тренер»). Саме цим ми відрізняємось від Someday, де трійку тягне застосунок щосереди 🔒 <code>[03:38; someday/choice-01]</code>. Для аудиторії з вигоранням, СДУГ і тривожністю (📄 Бриф §3) це головне.
+<li><strong>Мінімум часу в застосунку.</strong> Тап на дію, погляд на трійку, тап на варіант — і людина на картці з усім для старту, без питань і фінального екрана (📄 рішення PM, <a href="notes/04-matrix.md">04, питання 1</a>). Це тримає ціль «до 30 секунд» (📄 Бриф §4) і працює офлайн, бо випадковість і пам'ять живуть на пристрої (📄 Бриф §10). Для українського контексту з відключеннями світла це важливо (📄 Бриф §9).
+</ol>
+<p><strong>Другий, за умови: №2, фільтр — один крок і з власних тегів.</strong> Доречний, коли трійка часто «не про зараз», а людина вже позначає дозвілля тегами. Повноцінний опитувальник не беремо: кожне питання — зайве рішення (📄 Бриф §5, §11). Підтримка: Game Shelf, К6 = 5 🌐 [S2, S3].</p>
+<p><strong>Не підходить: №5, добірка за розкладом.</strong> Вибір запускає застосунок, пуш і бейдж порушують «без нагадувань» (📄 Бриф §5, §8), розклад не збігається з раптовими «вікнами» вільного часу (📄 Бриф §3), а непрочитане накопичується у провину, як «never completed» у Someday 🔒 <code>[someday/add-04]</code>.</p>
+<p><strong>Застереження.</strong> Вибір дії перед трійкою — це по суті перегляд каталогу (№1). Поки дій небагато, це добре. Коли дій стане багато, «нічого не спадає на думку» переїде з варіантів на дії. За якої кількості дій це стається: <strong>дані не підтверджені</strong> (<a href="notes/06-patterns.md">06, «Відкрите питання»</a>).</p>
+</section>
+<section id="conclusions">
+<h2><span class="num">04</span>Висновки</h2>
+<p>Прогалина — те, чого бракує на ринку або в наших знаннях. Для кожної — гіпотеза і розділ, з якого вона випливає. Усі гіпотези поки <strong>не підтверджені</strong>: перевіряємо на інтерв'ю й анонімній аналітиці (📄 Бриф §2).</p>
+<div class="scroll"><table class="tbl gaps"><thead><tr><th scope="col">#</th><th scope="col">Прогалина</th><th scope="col">Гіпотеза</th><th scope="col">З якого розділу</th><th scope="col">Чим перевіряємо</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Вибору на вимогу з кількома варіантами немає ні в кого з матриці, і К3 «кілька варіантів одразу» слабкий майже в усіх бенчмарках</td><td>Якщо людина сама запускає вибір і бачить 3 своїх варіанти з «Інші три», то від відкриття до вибору мине до 30 секунд, швидше, ніж гортання списку чи один випадковий результат</td><td><strong>Конкуренти</strong>, відмінність 1 (🔒); <strong>Бенчмарк</strong>, К3 (🌐); <strong>Патерни</strong>, №4</td><td>Інтерв'ю: засікаємо час вибору (📄 Бриф §4)</td></tr>
+<tr><th scope="row">2</th><td>Повтори руйнують відчуття випадковості: FritterPop без пам'яті видає той самий пункт двічі поспіль, Spotify переробив shuffle через скарги</td><td>Якщо варіанти з останніх 3 виборів не повертаються, а бракуючі добираються з найдавніше показаних, людина не помітить повторів і рідко тиснутиме «Інші три» більше двох разів поспіль</td><td><strong>Конкуренти</strong>, матриця, рядок «Вибір» (🔒); <strong>Бенчмарк</strong>, механізм 1 (🌐)</td><td>Інтерв'ю: чи помічає повтори; скільки разів тисне «Інші три»</td></tr>
+<tr><th scope="row">3</th><td>Випадкового показу разом з фільтром під момент майже немає: є лише в Game Shelf, у StoryGraph його роками просять</td><td>Якщо власні теги стоять необов'язковими чипами прямо над вибором, то ті, хто ними користується, вибиратимуть швидше, а ті, хто ні, не сповільняться на записі</td><td><strong>Бенчмарк</strong>, механізм 2, К6 (🌐); <strong>Патерни</strong>, №2 як другий</td><td>Інтерв'ю: час вибору з тегом і без; час запису (📄 Бриф §4)</td></tr>
+<tr><th scope="row">4</th><td>Лічильники прогресу й провини просочуються навіть у продукти, що обіцяють «No pressure» (Someday, mymind), і обростають статистикою навіть у сильних бенчмарках (Game Shelf, StoryGraph)</td><td>Якщо застосунок показує лише нейтральні кількості й нічого не рахує як прогрес, люди повертаються 3–4 рази на тиждень без нагадувань</td><td><strong>Конкуренти</strong>, патерн 2 (🔒); <strong>Бенчмарк</strong>, К8 (🌐); <strong>Патерни</strong>, №5 не підходить</td><td>Анонімна аналітика: відвідування на встановлення (📄 Бриф §2); інтерв'ю</td></tr>
+<tr><th scope="row">5</th><td>Кінець задачі веде не до заняття: у «виконано», в історію, в кошик або назад у стрічку (Instagram)</td><td>Якщо вибір закінчується карткою варіанта з усім для старту (посилання, адреса, нотатка, фото), людина переходить до заняття, а не повертається в телефон</td><td><strong>Конкуренти</strong>, відмінність 3 і рядок «Як задача завершується» (🔒); <strong>Бенчмарк</strong>, механізм 3 (🌐)</td><td>Інтерв'ю: що людина робила після вибору</td></tr>
+<tr><th scope="row">6</th><td>Застосунок не знає, що людина зробила, і не дізнається, бо питати — це «тренер». Персоналізація, як у Spotify, Game Shelf чи Netflix, нам недоступна</td><td>Якщо вибір спирається лише на пам'ять показів, а не на історію дій, групи «перевірене» і «хочу спробувати» лишаються рівноцінними, і частина дій з часом переходить у «перевірене»</td><td><strong>Бенчмарк</strong>, «Не спрацює» (🌐 + 📄)</td><td>Інтерв'ю: чи переходять дії між групами (📄 Бриф §4)</td></tr>
+<tr><th scope="row">7</th><td>Netflix зняв кнопку випадкового вибору, бо люди частіше приходять з наміром</td><td>Якщо вибір стоїть поруч із записом і переглядом дошки, а не замінює їх, людина користується всіма трьома, залежно від того, чи має намір</td><td><strong>Бенчмарк</strong>, «Не спрацює», застереження (🌐 [S11])</td><td>Інтерв'ю: з чим людина відкриває застосунок</td></tr>
+<tr><th scope="row">8</th><td>Вибір дії перед трійкою — це перегляд каталогу, і він може не масштабуватись</td><td>Поки дій до ~10, перегляд дошки сам нагадує людині, що їй подобається, і вибір дії не гальмує. Більше дій — «нічого не спадає на думку» повертається на рівні дій</td><td><strong>Патерни</strong>, застереження й відкрите питання (📄 Бриф §1, §2)</td><td>Інтерв'ю через 4 тижні: кількість дій і час вибору дії</td></tr>
+<tr><th scope="row">9</th><td>Українського інтерфейсу немає в жодного з п'яти, але люди пишуть вміст українською й без нього. Локалізація Нотаток і Instagram: дані не підтверджені</td><td>Україномовний інтерфейс знімає дрібне тертя, але сам не є причиною встановлення. Причина — вибір на вимогу без тиску</td><td><strong>Конкуренти</strong>, патерн 3 і рядок «Мова» (🔒)</td><td>Інтерв'ю: що людина назве причиною спробувати</td></tr>
+</tbody></table></div>
+</section>
+<section id="sources">
+<h2>Джерела</h2>
+<h3>🔒 Власне: записи екрана з мого iPhone, кадри в <code>screens/</code></h3>
+<ul>
+<li>Someday — <a href="screens/someday/README.md">screens/someday/</a>, 18–19.12.2026, без акаунта.
+<li>FritterPop — <a href="screens/fritterpop/README.md">screens/fritterpop/</a>, 18–19.12.2026, без акаунта.
+<li>Нотатки — <a href="screens/notes/README.md">screens/notes/</a>, 21.12.2026, мій вміст.
+<li>Instagram — <a href="screens/instagram/README.md">screens/instagram/</a>, 21.12.2026, мій акаунт.
+<li>mymind — <a href="screens/mymind/README.md">screens/mymind/</a>, 19 і 21.12.2026, мій акаунт.
+<li>Розбір за цими записами — блоки «Що показав розбір» у <a href="notes/03-competitors.md">notes/03-competitors.md</a>.
+</ul>
+<h3>🌐 Публічне: сторінки продуктів з кроку 03</h3>
+<ul>
+<li><a href="https://apps.apple.com/ba/app/someday-track-fun-not-work/id1554413260">Someday — App Store</a> · <a href="https://sasq.ca/apps/someday">Someday — Sasquatch Studio</a> · <a href="https://apps.apple.com/dk/app/someday/id1554413260?l=da">Someday — App Store (Данія), пуш і бейджі</a>
+<li><a href="https://apps.apple.com/us/app/fritterpop/id6523413539">FritterPop — App Store</a>
+<li><a href="https://mymind.com">mymind</a> · <a href="https://apps.apple.com/app/id1520332347">mymind — App Store</a>
+<li><a href="https://eatawhale.com/">EatAWhale</a> · <a href="https://eatawhale.com/whats-new">EatAWhale — What's new</a>. Кадри сайту — <a href="screens/eatawhale/README.md">screens/eatawhale/</a>, без логіну.
+<li>Повний перелік — <a href="notes/03-competitors.md">03, «Джерела»</a>.
+</ul>
+<h3>🌐 Публічне: джерела бенчмарку з кроку 05</h3>
+<ul>
+<li>[S1] Spotify Engineering, «Shuffle: Making Random Feel More Human», 13.11.2025 — <a href="https://engineering.atspotify.com/2025/11/shuffle-making-random-feel-more-human">https://engineering.atspotify.com/2025/11/shuffle-making-random-feel-more-human</a>
+<li>[S2] App Store, Board Game Shelf (Saku Studio) — <a href="https://apps.apple.com/us/app/id6469036106">https://apps.apple.com/us/app/id6469036106</a>
+<li>[S3] Сайт Game Shelf — <a href="https://gameshelf.sakustudio.nl/">https://gameshelf.sakustudio.nl/</a>
+<li>[S4] StoryGraph changelog, «Up Next and Suggestions», 17.08.2021 — <a href="https://roadmap.thestorygraph.com/changelog/up-next-and-suggestions">https://roadmap.thestorygraph.com/changelog/up-next-and-suggestions</a>
+<li>[S5] StoryGraph roadmap, «An Up Next section for the To-Read Pile» — <a href="https://roadmap.thestorygraph.com/features/posts/an-up-next-section-for-the-to-read-pile">https://roadmap.thestorygraph.com/features/posts/an-up-next-section-for-the-to-read-pile</a>
+<li>[S6] StoryGraph roadmap, «Randomize TBR Pile sort» — <a href="https://roadmap.thestorygraph.com/requests-ideas/posts/randomize-tbr-pile-sort">https://roadmap.thestorygraph.com/requests-ideas/posts/randomize-tbr-pile-sort</a>
+<li>[S7] App Store, StoryGraph: Reading Tracker — <a href="https://apps.apple.com/na/app/id1570489264?l=en-gb">https://apps.apple.com/na/app/id1570489264?l=en-gb</a>
+<li>[S8] How To Market A Game, «What is the Discovery Queue», 28.08.2023 — <a href="https://howtomarketagame.com/2023/08/28/what-is-the-discovery-queue/">https://howtomarketagame.com/2023/08/28/what-is-the-discovery-queue/</a>
+<li>[S9] PC Gamer, «Valve trials a new take on Steam's Discovery Queue», 13.07.2022 — <a href="https://www.pcgamer.com/valve-trials-a-new-take-on-steams-discovery-queue">https://www.pcgamer.com/valve-trials-a-new-take-on-steams-discovery-queue</a>
+<li>[S10] Game Developer, «The latest Steam Labs experiment introduces a more focused Discovery Queue», 12.07.2022 — <a href="https://www.gamedeveloper.com/business/the-latest-steam-labs-experiment-introduces-a-more-focused-discovery-queue">https://www.gamedeveloper.com/business/the-latest-steam-labs-experiment-introduces-a-more-focused-discovery-queue</a>
+<li>[S11] The Streamable, «Netflix Removes 'Surprise Me' Button…», 15.02.2023 — <a href="https://thestreamable.com/netflix-removes-surprise-me-button-despite-content-discovery-becoming-increasingly-difficult">https://thestreamable.com/netflix-removes-surprise-me-button-despite-content-discovery-becoming-increasingly-difficult</a>
+<li>[S12] TechCrunch, «Netflix test puts a 'Shuffle Play' button right on your home screen», 18.08.2020 — <a href="https://techcrunch.com/2020/08/18/netflix-test-puts-a-shuffle-play-button-right-on-your-home-screen/">https://techcrunch.com/2020/08/18/netflix-test-puts-a-shuffle-play-button-right-on-your-home-screen/</a>
+</ul>
+<h3>📄 Бриф і рішення PM</h3>
+<ul>
+<li><code>CLAUDE.md</code> — бриф HobbyBoard.
+<li>Рішення PM від 21.12.2026: кінець вибору, нейтральні кількості, порожній стан — <a href="notes/04-matrix.md">04, «Відкриті питання до PM»</a>; пам'ять без повного скидання — <a href="notes/05-benchmark.md">05, «Переносимо в MVP»</a>.
+</ul>
+</section>
+    <footer>Зібрано з <a href="research.md">research/research.md</a>.</footer>
+  </main>
+</body>
+</html>
