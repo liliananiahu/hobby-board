@@ -282,15 +282,95 @@
 - FritterPop — плаский список з папками; приклади «finishing a painting, knitting a cozy scarf, or practicing your favorite piano piece» ([App Store](https://apps.apple.com/us/app/fritterpop/id6523413539)).
 - Pick the Hobby! — плаский «saved hobby shortlist» з діями «Tried» і «Not for me» ([Chrome Web Store](https://chromewebstore.google.com/detail/pick-the-hobby/fdpbcilfhpddaialnodgajcdihgimkje)).
 
+#### Доповнення: Reddit, 22.12.2026
+
+**Як зібрали.** Авторка вручну відкрила гілки й зберегла їх як JSON, так само як для П-2 і П-3. Це 12 гілок: 7 з r/Hobbies, 3 з r/ADHD, по одній з r/AppIdeas та r/iosapps, разом близько 980 коментарів у файлах. Усе 🌐 публічне. Сирі файли лежать локально в `research/forums/raw/` і в репозиторій не входять. 37 цитат звірено з JSON дослівно.
+
+Як голоси не рахували:
+- рекламу застосунків від їхніх авторів (Hobby Tracker, Hobby Journal, Human Performance Score). Коментарі під ними враховано;
+- поради іншим («зроби таблицю», «спробуй Notion»), якщо людина не пише, що робить так сама;
+- списки хобі, які радять спробувати. Три великі гілки (r/Hobbies: «list of 50 hobbies», «micro hobbies», «something to show for my time», понад 1400 коментарів) майже цілком про те, яке хобі взяти, а не як люди тримають свої. Звідти взято лише кілька коментарів про себе;
+- зібрання порад для СДУГ (r/ADHD, 622 коментарі): про список занять там нічого немає. Звідти лише побічна знахідка про «збережене».
+
+**Обмеження.** Це англомовні люди, які самі пишуть про хобі, тобто вже зацікавлені. Про українську аудиторію Reddit нічого не каже.
+
+| Гілка | ▲ | Коментарів |
+|---|---|---|
+| [I have a little over 10 hobbies and end up doing none of them and doom scrolling](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/) | 63 | 56 |
+| [App for tracking all of my hobbies?](https://www.reddit.com/r/AppIdeas/comments/1thsn5u/app_for_tracking_all_of_my_hobbies/) | 26 | 43 |
+| [Making a list of activities for down time: good or bad idea?](https://www.reddit.com/r/ADHD/comments/10nagmp/making_a_list_of_activities_for_down_time_good_or/) | 18 | 6 |
+| [I spend 85% of my free time thinking about fun things I should do, and maybe 15% actually doing them.](https://www.reddit.com/r/ADHD/comments/1h4zb6u/i_spend_85_of_my_free_time_thinking_about_fun/) | 730 | 49 |
+| [What app you use to track your hobbies?](https://www.reddit.com/r/Hobbies/comments/1t39xre/what_app_you_use_to_track_your_hobbies/) | 10 | 38 |
+| [App to track all hobbies?](https://www.reddit.com/r/Hobbies/comments/1q8f2mo/app_to_track_all_hobbies/) | 8 | 18 |
+| [I'm making a list of 50 hobbies to make me try new things](https://www.reddit.com/r/Hobbies/comments/1cz0f3y/im_making_a_list_of_50_hobbies_to_make_me_try_new/) | 535 | 1024 |
+| ще 5 гілок (r/Hobbies, r/iosapps, r/ADHD) | — | поодинокі цитати нижче або поза П-1 |
+
+**В. Свої заняття тримають окремим списком і тягнуть з нього, коли не можуть вибрати.** Близько 9 незалежних голосів пишуть про себе. Це перше пряме свідчення, що люди тримають список саме занять, а не фільмів чи місць. Але тримають його на папері, у банці чи журналі, а не в застосунку:
+> «I also put all my hobbies/activities on popsicle sticks and pull from them if I can't decide what to do and feel like scrolling.»
+> — suzuukkiii, ▲9, [коментар](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/p24mp1n/), 2026-08-06
+
+> «I had a list of people to call/fun activities/research topics/places to go as the first page of my journal for years» … «It helped me a ton to manage free time»
+> — pdxvegan, ▲6, [коментар](https://www.reddit.com/r/ADHD/comments/10nagmp/making_a_list_of_activities_for_down_time_good_or/j67vim6/), 2023-01-28
+
+Ще:
+- «At one point I had a jar of exercise options and every day I'd pull out two slips of paper and choose one.» — trustmeijustgetweird, [коментар](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/p25ez9c/);
+- «I'm considering making a list of all the possible hobbies I could try, projects I could start, movies I could watch, etc…» — JarJarJacobs, ▲18, [пост гілки](https://www.reddit.com/r/ADHD/comments/10nagmp/making_a_list_of_activities_for_down_time_good_or/);
+- «keeping track of places and things that could be fun down the road» — Brown_Sugar1169, кишеньковий блокнот замість телефона, [коментар](https://www.reddit.com/r/Hobbies/comments/1sltld7/trying_to_replace_mindless_scrolling_with_simple/ogbts2h/);
+- «I'm making a big list of hobbies and will work my way through each one.» — Odd_Archer6922, ▲535, [пост гілки](https://www.reddit.com/r/Hobbies/comments/1cz0f3y/im_making_a_list_of_50_hobbies_to_make_me_try_new/). Під ним «Making lists of hobbies is my favorite hobby» — DeltaCCXR, ▲39, [коментар](https://www.reddit.com/r/Hobbies/comments/1cz0f3y/im_making_a_list_of_50_hobbies_to_make_me_try_new/l5dgfm5/);
+- FinePear1940 і carinavet — нижче, у **Г** і **Е**.
+
+Це **складені навмисно** списки, а не записане в момент, коли натрапила. Як заняття потрапляють у список з Instagram чи від друзів, тут ніхто не описує.
+
+**Г. Структура «заняття → варіанти»: один докладний голос.** FinePear1940 (▲26, r/AppIdeas) описує застосунок, якого не знайшла: хобі як плитки, у кожному — свої проєкти з фото й статусом, список бажаного й кубик, який вибирає з усього або з одного хобі:
+> «The home screen would feature tiles with representative images for the various hobbies and their respective names»
+> — FinePear1940, [коментар](https://www.reddit.com/r/AppIdeas/comments/1thsn5u/app_for_tracking_all_of_my_hobbies/omt0gi4/), 2026-05-20
+
+> «Ideally with the option to choose whether to pick randomly from all categories or just from, say, the crochet projects.»
+> — FinePear1940, [пост гілки](https://www.reddit.com/r/AppIdeas/comments/1thsn5u/app_for_tracking_all_of_my_hobbies/), 2026-05-19
+
+Це майже наша модель: дія (хобі) → варіанти (проєкти), «хочу спробувати» («a wish list for projects I don't yet own») і випадковий вибір усередині дії. Але це **1 голос**, і варіанти в неї — речі, які вона вже має (набори Lego, пазли), а не ідеї з мережі. Ще двоє хочуть підрозділи всередині хобі, але для обліку годин (dirtyrat666, [коментар](https://www.reddit.com/r/iosapps/comments/1vuqyh8/title_i_made_hobby_tracker_a_completely_free_way/p5xvhqa/)) або радять таблицю з вкладкою на кожне хобі (порада, не про себе).
+
+Решта списків з **В** — пласкі: самі заняття без варіантів усередині (палички, банка, журнал). У моделі HobbyBoard це дії без варіантів, і результатом вибору стає сама дія (бриф §1).
+
+Варіанти для хобі люди часто тримають у **спеціальних застосунках**: Ravelry для в'язання, Goodreads для книжок, How Long To Beat для ігор. Контрсигнал до «одного місця»:
+> «I think it's probably best to use an app that's designed for the hobby, and not have some master sheet of everything.»
+> — jewlion_s, [коментар](https://www.reddit.com/r/Hobbies/comments/1t39xre/what_app_you_use_to_track_your_hobbies/ojtrorg/), 2026-05-04
+
+**Ґ. Список занять потрібен, бо інакше перемагає стрічка.** Чотири голоси пов'язують «не можу вибрати» з гортанням:
+- «I end up binging stupid YouTube videos because I can't decide what to do.» — FinePear1940, [коментар](https://www.reddit.com/r/AppIdeas/comments/1thsn5u/app_for_tracking_all_of_my_hobbies/omv3img/);
+- suzuukkiii тягне паличку, коли «feel like scrolling» (див. **В**);
+- «the deciding is the part that exhausts you. That is why the popsicle stick idea above actually works - it removes the choice, not the phone.» — SlowSundayMaker, ▲8, [коментар](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/p257o23/);
+- автор гілки має понад 10 хобі, а робить жодне й гортає. Свої хобі перелічує, як «I can remember off the top of me head» ([пост гілки](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/)).
+
+Забувають і самі заняття, не лише ідеї: «Look at all the undone projects you have and still love, but forgot their existence.» — FinePear1940 ([коментар](https://www.reddit.com/r/AppIdeas/comments/1thsn5u/app_for_tracking_all_of_my_hobbies/omv3img/)), «out of sight, out of mind» (пост).
+
+**Д. Застереження: список занять може стати ще одним способом не робити.**
+- JarJarJacobs боїться, що побачить список і подумає «this is everything I could possibly be interested in and I don't wanna do any of it» ([пост гілки](https://www.reddit.com/r/ADHD/comments/10nagmp/making_a_list_of_activities_for_down_time_good_or/)).
+- Гілка ▲730 у r/ADHD: «Most of my downtime in life is spent preparing to have fun in my downtime» ([пост гілки](https://www.reddit.com/r/ADHD/comments/1h4zb6u/i_spend_85_of_my_free_time_thinking_about_fun/)). Під нею headwolf, ▲42: «I also plan activities I want to do and then not do anything» ([коментар](https://www.reddit.com/r/ADHD/comments/1h4zb6u/i_spend_85_of_my_free_time_thinking_about_fun/m025gc7/)).
+- Облік хобі як роботу відкидають, близько 6 голосів: «Hobbies are meant to be experienced. Not tracked.» — Ok_Abbreviations_883 ([коментар](https://www.reddit.com/r/Hobbies/comments/1t39xre/what_app_you_use_to_track_your_hobbies/ok6i4ip/)); «They're supposed to be fun - not more work.» — Odd_Obligation_1300, ▲5 ([коментар](https://www.reddit.com/r/Hobbies/comments/1t39xre/what_app_you_use_to_track_your_hobbies/ojufquh/)); «i really wanna track my hobbies but my digital planner's just collecting dust» — nora_peony90 ([коментар](https://www.reddit.com/r/Hobbies/comments/1t39xre/what_app_you_use_to_track_your_hobbies/ojyrqoy/)). Частина людей у цій гілці пише, що хобі просто пам'ятає.
+- Підтримка принципу «полиця, а не тренер»: «I've found a 'could do' list is better than a 'to do' list.» ([коментар](https://www.reddit.com/r/ADHD/comments/10nagmp/making_a_list_of_activities_for_down_time_good_or/j684egk/), автор видалений).
+
+**Е. Де тримають.** Папір і журнал (5+), палички чи банка (2), нотатки в телефоні, Google Keep, Obsidian, Bear (по 1), таблиця (3), спеціальні застосунки під хобі (4). Notion: одна людина спробувала, і він її «completely overwhelmed» (FinePear1940, пост). Тижнева ротація замість вибору: «Each hobby gets a week to itself. That way I don't have the added mental hurdle of choosing which thing to do.» — carinavet, ▲4 ([коментар](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/p2524kh/)). Це схоже на Someday, і їй це підходить. 1 голос.
+
+**Побічні знахідки (поза П-1):**
+- **Мала добірка, з якої вибираєш сам** (П-2, Л25). trustmeijustgetweird тягне з банки два папірці й вибирає один: «That way it feels like I'm making a choice» ([коментар](https://www.reddit.com/r/Hobbies/comments/1vhefko/i_have_a_little_over_10_hobbies_and_end_up_doing/p25ez9c/)). Ще один голос за кубик усередині категорії — FinePear1940 (П-2, **Є**).
+- **Зберегти й не повернутись** (Л20). Під гілкою порад у r/ADHD: «But I saved it so that I can... never come back to it.» — mlk1969 ([коментар](https://www.reddit.com/r/ADHD/comments/ioi1my/i_went_through_700_reddit_comments_and_collected/g4qfcea/)); «I have like 300 posts as 'saved'.» — oat-snack ([коментар](https://www.reddit.com/r/ADHD/comments/ioi1my/i_went_through_700_reddit_comments_and_collected/g4fa7u3/)).
+
 #### Висновок для персон і моделі
 
 | Твердження | Було | Стало |
 |---|---|---|
-| Люди зберігають заняття й хобі, а не лише медіа й місця | [?] | **Частково підтверджено, сила середня.** Бажання є, але голосів мало, і вони тонуть серед медіа й місць. Свої заняття люди часто тримають на папері, бо застосунки медіа їх не приймають. У bucket-list застосунках заняття беруть з готових добірок |
-| Люди групують «заняття → варіанти» | [?] | **[?], не підтверджено.** Видно два патерни: тематичні списки з конкретними пунктами й один змішаний список «що хочу зробити». Модель HobbyBoard покриває обидва: дія з варіантами — тематичний список, дія без варіантів — пункт змішаного списку (бриф §1). Але чи люди так це побачать, перевіряємо на прототипі |
-| Українська аудиторія зберігає заняття | [?] | **[?].** Українські голоси є лише про ідеї всередині вже наявного хобі (рукоділля на Pinterest) |
+| Люди зберігають заняття й хобі, а не лише медіа й місця | [?] | **Частково підтверджено, сила середня.** Бажання є, але голосів мало, і вони тонуть серед медіа й місць. Свої заняття люди часто тримають на папері, бо застосунки медіа їх не приймають. У bucket-list застосунках заняття беруть з готових добірок. **Reddit, 22.12.2026: підтверджено, сила сильна** для «тримають список своїх занять» (близько 9 голосів у 3 сабредітах, разом з відгуками — близько 19, **В**). Але список складають навмисно, на папері чи в журналі. Чи записують заняття в момент, коли натрапили (як П1 з Instagram): [?] |
+| Люди групують «заняття → варіанти» | [?] | **[?], не підтверджено.** Видно два патерни: тематичні списки з конкретними пунктами й один змішаний список «що хочу зробити». Модель HobbyBoard покриває обидва: дія з варіантами — тематичний список, дія без варіантів — пункт змішаного списку (бриф §1). Але чи люди так це побачать, перевіряємо на прототипі. **Reddit: [?] лишається, слабка.** Один докладний голос описує саме нашу модель (хобі → проєкти → кубик усередині, **Г**). Більшість тримає пласкі списки самих занять, а варіанти — у спеціальних застосунках |
+| Українська аудиторія зберігає заняття | [?] | **[?].** Українські голоси є лише про ідеї всередині вже наявного хобі (рукоділля на Pinterest). Reddit на це не відповідає |
 
 **Спростувань немає.** Primary-персону не переглядаємо: умова з [personas.md](../personas.md) («люди майже не зберігають заняття») не справдилась, але й не знята. Для нашої аудиторії питання лишається для інтерв'ю: попросити показати телефон.
+
+**Що змінює Reddit (22.12.2026).** Умова перегляду primary («люди майже не зберігають заняття») тепер радше не справджується: свої заняття люди тримають списком і тягнуть з нього, щоб не гортати стрічку (**В**, **Ґ**). Це підтримує main job. Два нові ризики:
+- **Запис моменту для занять не підтверджено.** Списки занять складають навмисно, а не з Instagram у момент, коли натрапили. Шлях П1 «зберегла з Instagram → не повернулась» досі стоїть на медіа й місцях (Л20).
+- **Каталог може стати ще одним місцем, де готуються, а не роблять** (**Д**). Це підсилює принцип «мінімум часу в застосунку» і відмову від обліку.
+
+Лишається [?]: «дія → варіанти» (1 голос), українська аудиторія, запис занять у момент.
 
 ### П-2. Як люди вибирають зі свого списку: одне, кілька чи весь список
 
