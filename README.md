@@ -12,6 +12,9 @@
 | [index.html](index.html) · [на сайті](https://liliananiahu.github.io/hobby-board/) | Стартова сторінка з навігатором і коротким описом продукту |
 | [_nav/tree.js](_nav/tree.js) | Дерево сторінок — реєстр сторінок для навігатора |
 | [_nav/nav.js](_nav/nav.js) · [_nav/nav.css](_nav/nav.css) | Скрипт і стилі бокового навігатора |
+| [personas.md](personas.md) | Чотири персони за поведінкою, primary — «Закладки без повернення» |
+| [jtbd.md](jtbd.md) | Jobs to be done: main job, related, emotional, social, гіпотези й матриця |
+| [personas.html](personas.html) · [на сайті](https://liliananiahu.github.io/hobby-board/personas.html) | Персони, ієрархія jobs і JTBD-матриця однією сторінкою |
 | [research/](research/) | Дослідження |
 | [research/research.md](research/research.md) | Висновки ресерчу: конкуренти, бенчмарк, патерни, висновки (кроки 03–06) |
 | [research/research.html](research/research.html) · [на сайті](https://liliananiahu.github.io/hobby-board/research/research.html) | Те саме однією сторінкою: таблиці порівняння й скріни |

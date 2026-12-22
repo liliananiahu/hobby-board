@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Персони і jobs · HobbyBoard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_nav/nav.css">
+<script src="_nav/tree.js" defer></script>
+<script src="_nav/nav.js" defer></script>
+<!-- Сторінку зібрано з personas.md і jtbd.md. Зміни спершу вносимо туди, потім сюди.
+     Леяут — як у research/research.html, палітра темна. -->
+<style>
+:root{
+  color-scheme:dark;
+  --accent:#8AB4FF;
+  --accent-bg:#1A2436;
+  --warn:#F0C26E;
+  --warn-bg:#2B2416;
+  --bg:#0F1012;
+  --card:#17181B;
+  --ink:#E7E7EA;
+  --ink-2:#B4B6BD;
+  --ink-3:#8E9199;
+  --hair:#34363C;
+  --hair-2:#2A2C31;
+  --tint:#1E2024;
+  --r:16px;
+  --fs-body:14px;
+  --fs-small:12px;
+  --fs-label:11px;
+  --fs-h3:17px;
+  --fs-h2:32px;
+  --fs-h1:56px;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;font-size:var(--fs-body);line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+.app h1,.app h2,.app h3,.app h4,.app p,.app ul,.app ol,.app figure,.app table{margin:0;padding:0}
+.app a{color:inherit}
+.main a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+.main a:hover{text-decoration-color:var(--ink)}
+b,strong{font-weight:600}
+code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--hair-2);padding:1px 5px;border-radius:4px}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 232px;min-height:100vh}
+.main{padding:48px 56px 120px;max-width:880px;width:100%;justify-self:center}
+.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 24px 40px 8px}
+.toc-t{font-size:var(--fs-label);color:var(--ink-3);margin-bottom:12px}
+.toc ol{list-style:none}
+.toc li a{display:block;font-size:12px;line-height:1.35;color:var(--ink-3);padding:4px 0 4px 12px;border-left:1px solid var(--hair);text-decoration:none}
+.toc li.l2 a{color:var(--ink-2);font-weight:500;margin-top:8px}
+.toc li.l3 a{padding-left:22px}
+.toc li a:hover{color:var(--ink)}
+.toc li a.on{color:var(--ink);border-left-color:var(--ink)}
+
+.crumb{font-size:var(--fs-small);color:var(--ink-3);margin-bottom:28px}
+.crumb b{color:var(--ink);font-weight:500}
+.main h1{font-size:var(--fs-h1);line-height:1;font-weight:500;letter-spacing:-.04em;margin-bottom:24px !important;max-width:760px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink-2);max-width:620px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:14px;border-top:1px solid var(--ink)}
+.meta-k{font-size:var(--fs-label);color:var(--ink-3);margin-bottom:4px}
+.meta-v{font-size:13px;font-weight:500}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.main a.ov{background:var(--card);border-radius:var(--r);padding:16px 16px 18px;display:flex;flex-direction:column;gap:28px;min-height:148px;transition:transform .15s;text-decoration:none}
+.ov:hover{transform:translateY(-2px)}
+.ov .n{font-size:var(--fs-label);color:var(--ink-3)}
+.ov .t{font-size:14px;font-weight:600;line-height:1.3;margin-top:6px}
+.ov .d{font-size:12px;color:var(--ink-3);line-height:1.4;margin-top:auto}
+
+.sec{padding-top:88px}
+.sec-head{display:grid;grid-template-columns:72px 1fr auto;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;font-size:var(--fs-small)}
+.sec-head .num{font-weight:500}
+.sec-head .r{color:var(--ink-3)}
+.main h2{font-size:var(--fs-h2);line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:32px 0 16px !important;max-width:680px}
+.main h3{font-size:var(--fs-h3);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:56px 0 10px !important}
+.main h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.main p{max-width:680px}
+.main p + p{margin-top:10px !important}
+.thesis{font-size:var(--fs-body);line-height:1.6;color:var(--ink);max-width:680px}
+.thesis + .thesis{margin-top:8px !important}
+
+.aside{display:grid;grid-template-columns:16px 1fr;gap:10px;margin-top:14px;font-size:var(--fs-small);line-height:1.5;color:var(--ink-3);max-width:680px}
+.aside svg{width:16px;height:16px;fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.aside b{font-weight:600;color:var(--ink-2)}
+.aside code{background:transparent;padding:0;color:var(--ink-2)}
+
+.cmp{margin-top:24px;background:var(--card);color:var(--ink);border-radius:var(--r);padding:6px 20px}
+.cmp + .cmp{margin-top:10px}
+.cmp + .aside{margin-top:16px}
+.aside + .cmp{margin-top:16px}
+.cmp-t{font-size:var(--fs-small);color:var(--ink-3);padding:12px 0 2px}
+.cmp-row{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;align-items:baseline}
+.cmp-row + .cmp-row{border-top:1px solid var(--hair-2)}
+.cmp-k{font-size:var(--fs-small);color:var(--ink-3)}
+.cmp.w .cmp-row{grid-template-columns:170px 1fr}
+.cmp.n .cmp-row{grid-template-columns:28px 1fr}
+.cmp .kb{font-weight:600;font-size:var(--fs-body);color:var(--ink)}
+.cmp .cmp-k{display:flex;align-items:baseline;gap:8px}
+.nd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:10px;font-weight:600;transform:translateY(2px)}
+.cmp .sub{font-size:var(--fs-small);color:var(--ink-3);margin-top:4px}
+.cmp .sub b{color:var(--ink-2)}
+.cmp .g{color:var(--ink-3)}
+.ref{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);background:none;padding:0;white-space:normal}
+
+/* таблиці */
+.tw{margin-top:16px;background:var(--card);border-radius:var(--r);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair-2)}
+tr:last-child>*{border-bottom:0}
+thead th{font-size:var(--fs-label);color:var(--ink-3);font-weight:500;white-space:nowrap}
+tbody th{font-weight:600}
+.matrix{min-width:1120px}
+.matrix td{min-width:180px}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:120px;box-shadow:inset -1px 0 0 var(--hair-2)}
+.who td:first-child,.who th{white-space:nowrap}
+.scores{min-width:680px}
+.scores td{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scores thead th{text-align:center;white-space:normal}
+.scores thead th:first-child{text-align:left}
+.scores .ours{background:var(--tint)}
+.scores tr.avg>*{font-weight:600;border-top:1px solid var(--ink)}
+.scores .nd-v{color:var(--ink-3);font-size:12px;white-space:normal}
+.scores sup{color:var(--ink-3);font-size:10px;margin-left:2px}
+.tw-note{margin-top:10px;font-size:var(--fs-small);color:var(--ink-3);max-width:680px}
+
+/* списки й джерела */
+.ul{list-style:none;max-width:680px;margin-top:10px !important}
+.ul li{position:relative;padding-left:16px;margin-top:6px}
+.ul li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.src{margin-top:64px;padding-top:12px;border-top:1px solid var(--ink);font-size:var(--fs-small);color:var(--ink-3);display:grid;grid-template-columns:72px 1fr}
+.src-l{font-size:13px;color:var(--ink-2)}
+.src-l li{margin-top:4px}
+.src-l a{word-break:break-word}
+
+@media (max-width:1240px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:900px){
+  .main{padding:40px 20px 80px}
+  .main h1{font-size:40px}
+  .main h2{font-size:26px}
+  .overview,.meta{grid-template-columns:1fr 1fr}
+  .cmp-row,.cmp.w .cmp-row{grid-template-columns:1fr;gap:2px}
+  .cmp.n .cmp-row{grid-template-columns:28px 1fr}
+  .src{grid-template-columns:1fr;gap:6px}
+}
+
+/* навігатор у темних кольорах, лише на цій сторінці */
+html .hbnav{--hbnav-bg:#0F1012;--hbnav-card:#1E2024;--hbnav-ink:#E7E7EA;--hbnav-ink-3:#8E9199;--hbnav-hair:#2A2C31}
+html .hbnav .hbnav-mark{color:#0F1012}
+html .hbnav .hbnav-link:hover{background:#17181B}
+
+/* позначки */
+.q,.hyp,.pri,.secd{display:inline-block;font-size:11px;line-height:1.35;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.q{font-family:'JetBrains Mono',monospace;font-weight:400;color:var(--ink);border:1px dashed var(--ink-3)}
+.hyp{color:var(--warn);background:var(--warn-bg);border:1px solid #57482A}
+.pri{color:#0F1012;background:var(--accent);border:1px solid var(--accent)}
+.secd{color:var(--ink-3);border:1px solid var(--hair);font-weight:500}
+
+/* персони */
+.persona{background:var(--card);border:1px solid var(--hair-2);border-radius:var(--r);padding:24px;margin-top:16px}
+.persona.is-primary{border-color:var(--accent)}
+.persona header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.persona header .n{font-size:var(--fs-small);color:var(--ink-3)}
+.main .persona h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0 !important}
+.task{color:var(--ink-3);font-size:var(--fs-small);margin:4px 0 14px !important}
+.task b{color:var(--ink-2)}
+.note{font-size:var(--fs-small);color:var(--ink-3)}
+.note b{color:var(--ink-2)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px;margin-top:20px;padding-top:18px;border-top:1px solid var(--hair-2)}
+.pg .ul{font-size:13px;color:var(--ink-2);margin-top:0 !important}
+.persona blockquote{margin:20px 0 0;padding-left:14px;border-left:2px solid var(--hair)}
+.persona.is-primary blockquote{border-left-color:var(--accent)}
+.persona cite{display:block;margin-top:6px;font-style:normal;font-size:var(--fs-small);color:var(--ink-3)}
+
+/* ієрархія jobs */
+.mainjob{background:var(--accent-bg);border:1px solid var(--accent);border-radius:var(--r);padding:22px 24px;margin-top:24px}
+.mainjob .st{font-size:19px;line-height:1.45;font-weight:500;letter-spacing:-.01em;margin:12px 0 !important}
+.jh{display:flex;align-items:center;gap:10px}
+.main .jh h4{margin:0}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);flex:0 0 auto}
+.gh .code{color:var(--warn)}
+.who{margin-left:auto;display:flex;gap:4px;flex:0 0 auto}
+.main .chip{font-size:11px;line-height:1.35;color:var(--ink-2);border:1px solid var(--hair);border-radius:999px;padding:1px 7px;text-decoration:none}
+.main .chip.c1{color:var(--accent);border-color:var(--accent)}
+.tree,.jobs{list-style:none}
+.tree{margin-left:24px !important;border-left:1px solid var(--hair)}
+.grp{position:relative;padding:32px 0 0 28px}
+.grp::before{content:"";position:absolute;left:0;top:44px;width:18px;border-top:1px solid var(--hair)}
+.grp:last-child::after{content:"";position:absolute;left:-1px;top:45px;bottom:0;width:1px;background:var(--bg)}
+.main .grp h3{margin:0 !important}
+.gd{font-size:var(--fs-small);color:var(--ink-3)}
+.job{background:var(--card);border-radius:12px;padding:14px 16px;margin-top:8px}
+.gh .job{background:transparent;border:1px dashed var(--hair)}
+.job p{margin-top:6px !important}
+
+/* матриця */
+.matrix{min-width:1500px}
+.matrix tbody th,.matrix thead th:first-child{min-width:190px;max-width:190px}
+.matrix td{font-size:12.5px;color:var(--ink-2)}
+.matrix td b{color:var(--ink)}
+.matrix .p1{background:var(--accent-bg)}
+.lv{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-weight:600;font-size:12px}
+.lv.l3{background:var(--accent);color:#0F1012}
+.lv.l2{color:var(--accent);border:1px solid var(--accent)}
+.tw:focus-visible,.main a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:900px){
+  .pg{grid-template-columns:1fr}
+  .persona,.mainjob{padding:18px}
+  .tree{margin-left:0 !important}
+  .grp{padding-left:16px}
+  .grp::before{width:10px}
+  .matrix tbody th,.matrix thead th:first-child{min-width:130px;max-width:130px}
+}
+@media (max-width:480px){
+  .overview,.meta{grid-template-columns:1fr}
+  .main a.ov{min-height:0;gap:10px}
+  .jh{flex-wrap:wrap}
+}
+</style>
+</head>
+<body data-root="./">
+<div class="app">
+
+<main class="main">
+  <div class="crumb">Персони / <b>Персони і jobs</b></div>
+  <h1>Персони і jobs</h1>
+  <p class="lead">Для кого робимо HobbyBoard і заради чого люди ним користуватимуться. Чотири персони за поведінкою, ієрархія jobs і матриця.</p>
+  <div class="meta">
+    <div><div class="meta-k">Дата</div><div class="meta-v">21–22.12.2026</div></div>
+    <div><div class="meta-k">Джерело</div><div class="meta-v"><a href="personas.md">personas.md</a> · <a href="jtbd.md">jtbd.md</a></div></div>
+  </div>
+  <div class="overview" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+    <a class="ov" href="#s1"><div><div class="n">01</div><div class="t">Персони</div></div><div class="d">Одна primary і три secondary</div></a>
+    <a class="ov" href="#s2"><div><div class="n">02</div><div class="t">Ієрархія jobs</div></div><div class="d">Main job, 13 jobs під ним і 7 гіпотез</div></a>
+    <a class="ov" href="#s3"><div><div class="n">03</div><div class="t">JTBD-матриця</div></div><div class="d">Важливість для персон, функції, конкуренти</div></a>
+  </div>
+
+  <div class="cmp w" id="how">
+    <div class="cmp-t">Як читати. Інтерв'ю ще не було, тому всі персони — гіпотези, а не опис реальної аудиторії</div>
+    <div class="cmp-row"><span class="cmp-k"><span class="q" title="Даних немає">[?]</span></span><div>Даних немає. Це питання для інтерв'ю, прототипу або тесту.</div></div>
+    <div class="cmp-row"><span class="cmp-k"><span class="hyp">гіпотеза</span></span><div>Твердження спирається на бриф, аналіз або слабкий сигнал і ще не підтверджене.</div></div>
+    <div class="cmp-row"><span class="cmp-k"><span class="pri">primary</span></span><div>Головна персона: єдина, в якої запис і вибір в одному циклі.</div></div>
+    <div class="cmp-row"><span class="cmp-k"><code>R:52</code> <code>Л5</code></span><div>Рядок у <a href="research/research.md">research.md</a> і спостереження в <a href="research/notes/people.md">people.md</a>. 🔒 власні кадри, 🌐 публічне джерело, 📄 бриф або рішення PM.</div></div>
+  </div>
+
+  <section class="sec" id="s1">
+    <div class="sec-head"><span class="num">01.</span><span></span><span class="r"><a href="personas.md">personas.md</a></span></div>
+    <h2>Персони</h2>
+    <p class="thesis">Людей поділено за поведінкою в момент запису й вибору, а не за віком, статтю чи побутом.</p>
+    <article class="persona is-primary" id="p1">
+      <header><span class="n">П1</span><h3>Закладки без повернення</h3><span class="pri">primary</span></header>
+      <p class="task">Ключова задача: <b>Запис → вибір</b></p>
+      <p>Багато зберігає в різних місцях і майже не повертається до збереженого: «Збережене» в Instagram, нотатки «Фільми», «Куди піти», «Зробити». Коли з'являється вільний час, не пам'ятає, що там лежить.</p>
+      <p class="note"><b>Дані:</b> Кадри авторки, n=1 (<a href="research/research.md#L16">R:16</a>). Що так поводиться ширша аудиторія — <span class="hyp">гіпотеза</span>, її підтримують відгуки (Л6, Л20).</p>
+      <div class="pg">
+        <div><h4>Jobs</h4><ul class="ul"><li><b>Запис.</b> За кілька секунд зберегти цікаве разом з тим, звідки воно, щоб не загубити.</li><li><b>Вибір.</b> <span class="hyp">гіпотеза</span> Побачити своє збережене, а не згадувати його.</li></ul></div>
+        <div><h4>Болі теперішніх способів</h4><ul class="ul"><li><b>Instagram:</b> вибору немає, лише сітка, а відкритий reel веде назад у стрічку (<a href="research/research.md#L52">R:52</a>, <a href="research/research.md#L69">R:69</a>).</li><li><b>Нотатки:</b> записати швидко, але далі людина гортає сама (<a href="research/research.md#L52">R:52</a>).</li><li><b>mymind:</b> вхід, онбординг і paywall перед стартом (<a href="research/research.md#L50">R:50</a>).</li><li><b>Notion:</b> з телефона незручний або повільний. Що заважає структура дошки — <span class="q" title="Даних немає">[?]</span> <span class="hyp">гіпотеза</span></li></ul></div>
+        <div><h4>Заспокоює</h4><ul class="ul"><li>Запис без обов'язкових полів, лише назва.</li><li>Старт без входу й онбордингу.</li><li><span class="hyp">гіпотеза</span> Експорт і резервна копія.</li></ul></div>
+        <div><h4>Насторожує</h4><ul class="ul"><li>Лічильники провини: «never completed», «0 of 3». Реакція людей — <span class="q" title="Даних немає">[?]</span></li><li>Збережене, яке веде назад у стрічку.</li></ul></div>
+      </div>
+      <blockquote><p lang="en">«I don't have to hope I remember when someone gives me a movie or book suggestion. I just add it to the pile and go on with my day»</p><cite><code>Sofa · us · 2023-11-21 · ★5 · id10610414131</code></cite></blockquote>
+    </article>
+    <article class="persona" id="p2">
+      <header><span class="n">П2</span><h3>Вечір без сил</h3><span class="secd">secondary</span></header>
+      <p class="task">Ключова задача: <b>Вибір</b></p>
+      <p><span class="hyp">гіпотеза</span> Після роботи, на дивані чи в транспорті. Вільний час є, сил мало, кожне рішення втомлює, і найлегше відкрити стрічку.</p>
+      <p class="note"><b>Дані:</b> <span class="q" title="Даних немає">[?]</span> У research.md немає даних про людей у цій ситуації, є лише бриф (<a href="research/research.md#L153">R:153</a>).</p>
+      <div class="pg">
+        <div><h4>Jobs</h4><ul class="ul"><li>Одним тапом побачити кілька своїх варіантів. Що з трьох вибирають швидше — <span class="q" title="Даних немає">[?]</span> <span class="hyp">гіпотеза</span></li><li><span class="hyp">гіпотеза</span> Звузити вибір під стан («мало сил», «вдома») без опитування.</li></ul></div>
+        <div><h4>Болі теперішніх способів</h4><ul class="ul"><li><b>Someday:</b> трійку вибирає застосунок, нова лише щосереди (<a href="research/research.md#L52">R:52</a>).</li><li><b>FritterPop:</b> 1 пункт, без «ще раз» і без пам'яті, тому є повтори (<a href="research/research.md#L52">R:52</a>).</li><li><b>Нотатки й Instagram:</b> лише гортання. Що воно втомлює так само, як рішення, — <span class="hyp">гіпотеза</span></li></ul></div>
+        <div><h4>Заспокоює</h4><ul class="ul"><li>Вибір запускає людина, застосунок нічого не надсилає.</li><li>Після вибору нічого не питає.</li></ul></div>
+        <div><h4>Насторожує</h4><ul class="ul"><li>Бажана частота для кожного заняття, «16 to go», добірка за розкладом.</li><li>Чи насторожує це саме людей у такому стані — <span class="q" title="Даних немає">[?]</span> <span class="hyp">гіпотеза</span></li></ul></div>
+      </div>
+      <blockquote><p lang="en">«Honestly making decisions makes my anxious. This has helped remove that anxiety and make a quick decision when there is too many possible options.»</p><cite><code>Choice Maker · us · 2020-02-17 · ★5 · id5545578861</code></cite></blockquote>
+    </article>
+    <article class="persona" id="p3">
+      <header><span class="n">П3</span><h3>Вибір на двох</h3><span class="secd">secondary</span></header>
+      <p class="task">Ключова задача: <b>Вибір з контекстом «з ким»</b></p>
+      <p>Часто вибирає не для себе, а для «нас»: фільм удвох, заняття з дітьми, місце з друзями. Вибір залежить від того, хто поруч і скільки є часу.</p>
+      <p class="note"><b>Дані:</b> Сила середня: кількість людей і час — 4 голоси, каталог для себе й для «нас» — 6 відгуків і 2 голоси на Reddit. Для україномовної аудиторії — <span class="q" title="Даних немає">[?]</span></p>
+      <div class="pg">
+        <div><h4>Jobs</h4><ul class="ul"><li><span class="hyp">гіпотеза</span> Швидко показати кілька варіантів, які підходять обом.</li><li>Відкинути те, що не підходить на стільки людей і часу.</li><li>Позначити під час запису, з ким це робити. Частково підтверджено.</li><li>Збирати ідеї разом. <b>MVP цього не закриває.</b></li></ul></div>
+        <div><h4>Болі теперішніх способів</h4><ul class="ul"><li><b>Нотатки й Instagram:</b> вибирати разом означає гортати разом (<a href="research/research.md#L52">R:52</a>).</li><li><b>FritterPop:</b> 1 результат, одному з двох він може не підійти — <span class="hyp">гіпотеза</span></li><li><b>Каталог в одному телефоні:</b> друга людина не може додати своє. Цей біль є і в HobbyBoard.</li><li>«Сперечаємось і гаємо час» — <span class="q" title="Даних немає">[?]</span></li></ul></div>
+        <div><h4>Заспокоює</h4><ul class="ul"><li><span class="hyp">гіпотеза</span> Не треба реєструвати партнера, дані на пристрої. Але тоді каталог недоступний іншим — <span class="q" title="Даних немає">[?]</span></li><li>Теги необов'язкові.</li></ul></div>
+        <div><h4>Насторожує</h4><ul class="ul"><li><span class="hyp">гіпотеза</span> Лічильники, які перетворюють спільне дозвілля на план.</li><li>Як ця поведінка реагує на тиск — <span class="q" title="Даних немає">[?]</span></li></ul></div>
+      </div>
+      <blockquote><p lang="en">«today I have 6 people and 90 mins find me a game to put on the table»</p><cite><code>Game Shelf · us · 2026-07-07 · ★5 · id14274625304</code></cite></blockquote>
+    </article>
+    <article class="persona" id="p4">
+      <header><span class="n">П4</span><h3>Вихід з рутини</h3><span class="secd">secondary</span></header>
+      <p class="task">Ключова задача: <b>Вибір з «хочу спробувати»</b></p>
+      <p><span class="hyp">гіпотеза</span> З енергією, наприклад у суботу зранку. Помічає, що крутиться в тому самому колі. Має список «колись спробувати», але часто вибирає знайоме. Чому саме знайоме — <span class="q" title="Даних немає">[?]</span></p>
+      <p class="note"><b>Дані:</b> <span class="q" title="Даних немає">[?]</span> У research.md немає даних про людей з такою поведінкою. Є підказки у відгуках (Л8, Л9).</p>
+      <div class="pg">
+        <div><h4>Jobs</h4><ul class="ul"><li>Вибрати з того, що давно відкладала, а не з того, що робить завжди.</li><li>Після спроби одним рухом перенести в «перевірене» або прибрати, без оцінок. Що люди переносять дії — <span class="hyp">гіпотеза</span></li></ul></div>
+        <div><h4>Болі теперішніх способів</h4><ul class="ul"><li><b>Someday:</b> «Get Inspired» підкидає чужі ідеї (<a href="research/research.md#L51">R:51</a>).</li><li><b>Нотатки й Instagram:</b> нове й улюблене змішані (<a href="research/research.md#L52">R:52</a>). Що це заважає пробувати нове — <span class="hyp">гіпотеза</span></li><li><b>mymind:</b> випадковий показ є, але для прибирання (<a href="research/research.md#L52">R:52</a>).</li></ul></div>
+        <div><h4>Заспокоює</h4><ul class="ul"><li>Перехід між групами — рішення людини, а не оцінка.</li><li>Вибір не підлаштовується під історію.</li></ul></div>
+        <div><h4>Насторожує</h4><ul class="ul"><li>«never completed» перетворює бажання на борг.</li><li>Прогрес і статистика.</li><li>Як реагує саме ця поведінка — <span class="q" title="Даних немає">[?]</span></li></ul></div>
+      </div>
+      <blockquote><p lang="en">«use the app to pick random 3 choices for me to play because I was tending to replay the same few games over and over»</p><cite><code>Choice Maker · us · 2021-03-02 · ★2 · id7058752135</code></cite></blockquote>
+    </article>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="sec-head"><span class="num">02.</span><span></span><span class="r"><a href="jtbd.md">jtbd.md</a></span></div>
+    <h2>Ієрархія jobs</h2>
+    <p class="thesis">Main job тримає все інше: без запису нема з чого вибирати, без вибору записане не стає заняттям.</p>
+    <div class="mainjob" id="main-job">
+      <div class="jh"><span class="code">Main job</span><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+      <p class="st">Коли в мене з'являється вільний час, я хочу дістати щось із того, що колись мене зачепило або що я давно люблю, щоб провести цей час цікаво для себе.</p>
+      <p class="note"><b>Сила даних:</b> сильна (Л20, Л6), середня (Л7). П3 і П4 — та сама людина в інший момент вибору (середня), П2 — <span class="q" title="Даних немає">[?]</span> Чи «провести час цікаво» для людей важливіше, ніж «не забути», — <span class="q" title="Даних немає">[?]</span></p>
+    </div>
+    <ol class="tree">
+      <li class="grp" id="g1"><h3>Related jobs</h3><p class="gd">Кроки на шляху до main job</p><ol class="jobs">
+        <li class="job" id="R1"><div class="jh"><span class="code">R1</span><h4>Зберегти, не відриваючись</h4><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+          <p>Коли я натрапляю на щось цікаве або мені щось радять, я хочу зберегти це за кілька секунд, не відриваючись від того, що роблю, щоб воно не загубилось.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л5, Л17). Чи вкладається наш шлях у секунди без «Поділитись» — <span class="q" title="Даних немає">[?]</span></p></li>
+        <li class="job" id="R2"><div class="jh"><span class="code">R2</span><h4>Пам'ятати, навіщо зберегла</h4><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+          <p>Коли я зберігаю ідею, я хочу лишити поруч, звідки вона і чим зачепила, щоб згодом згадати, навіщо вона мені.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л21). </p></li>
+        <li class="job" id="R3"><div class="jh"><span class="code">R3</span><h4>Тримати все разом</h4><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+          <p>Коли мої ідеї розкидані по нотатках, збереженому в соцмережах і скріншотах, я хочу тримати їх разом, щоб пам'ятати, що в мене вже є.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л6). </p></li>
+        <li class="job" id="R4"><div class="jh"><span class="code">R4</span><h4>Вибрати під свій момент</h4><span class="who"><a class="chip" href="#p3">П3</a><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли в мене є вільний час, але не все підходить до того, скільки часу є, де я і з ким, я хочу одразу відкинути те, що зараз не підходить, щоб не перебирати все підряд.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л10, Л1). П2 — частково, див. Г1. Чи теги «з ким» працюють для випадкового вибору — <span class="q" title="Даних немає">[?]</span></p></li>
+        <li class="job" id="R5"><div class="jh"><span class="code">R5</span><h4>Вибрати між знайомим і новим</h4><span class="who"><a class="chip" href="#p4">П4</a></span></div>
+          <p>Коли я помічаю, що крутяться ті самі заняття, я хочу бачити окремо те, що давно хочу спробувати, і те, що вже люблю, щоб свідомо вибрати, чи сьогодні знайоме, чи нове.</p>
+          <p class="note"><b>Сила даних:</b> середня (Л9, Л8). Поділ «спробувати» і «повторити» видно лише в одному продукті, Mapstr.</p></li>
+        <li class="job" id="R6"><div class="jh"><span class="code">R6</span><h4>Побачити кілька своїх ідей, а не згадувати</h4><span class="who"><a class="chip c1" href="#p1">П1</a><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли нічого не спадає на думку, я хочу побачити кілька своїх ідей, а не згадувати їх і не перебирати все підряд, щоб упізнати, чого хочеться зараз.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л25). Чи так швидше і чому саме 3 — <span class="q" title="Даних немає">[?]</span></p></li>
+        <li class="job" id="R7"><div class="jh"><span class="code">R7</span><h4>Своє замість стрічки</h4><span class="who"><a class="chip c1" href="#p1">П1</a><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли беру телефон у вільну хвилину, я хочу вибрати щось своє замість стрічки, щоб не залипнути.</p>
+          <p class="note"><b>Сила даних:</b> середня (Л26). Чи людина після вибору йде до заняття — <span class="q" title="Даних немає">[?]</span></p></li>
+      </ol></li>
+      <li class="grp" id="g2"><h3>Emotional jobs</h3><p class="gd">Критерії для кожного екрана, а не окремі функції</p><ol class="jobs">
+        <li class="job" id="E1"><div class="jh"><span class="code">E1</span><h4>Без боргу й провини</h4><span class="who"><a class="chip c1" href="#p1">П1</a><a class="chip" href="#p2">П2</a><a class="chip" href="#p4">П4</a></span></div>
+          <p>Коли я повертаюсь до своїх відкладених ідей, я хочу почуватися спокійно, без відчуття боргу за незроблене, щоб повертатись до них із бажання, а не з обов'язку.</p>
+          <p class="note"><b>Сила даних:</b> середня (Л11, Л2). Як люди реагують на «never completed» — <span class="q" title="Даних немає">[?]</span></p></li>
+        <li class="job" id="E3"><div class="jh"><span class="code">E3</span><h4>Не боятись втратити зібране</h4><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+          <p>Коли я довго збираю свої ідеї, я хочу бути певною, що вони не зникнуть, щоб не шкодувати про вкладений час.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л12). </p></li>
+        <li class="job" id="E4"><div class="jh"><span class="code">E4</span><h4>Щоб дозвілля не ставало системою</h4><span class="who"><a class="chip c1" href="#p1">П1</a><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли я впорядковую своє дозвілля, я хочу, щоб це лишалось легким і не вимагало догляду, щоб відпочинок не перетворювався на ще одну роботу.</p>
+          <p class="note"><b>Сила даних:</b> середня (Л13, Л11). </p></li>
+      </ol></li>
+      <li class="grp" id="g3"><h3>Social jobs</h3><p class="gd">Вибір і каталог для «нас»</p><ol class="jobs">
+        <li class="job" id="S1"><div class="jh"><span class="code">S1</span><h4>Вибрати разом</h4><span class="who"><a class="chip" href="#p3">П3</a></span></div>
+          <p>Коли ми з партнером, дітьми чи друзями маємо спільний вільний час, я хочу швидко дійти до того, що підходить усім, щоб провести цей час разом, а не на вибір.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л1). Працює, коли каталог веде одна людина.</p></li>
+        <li class="job" id="S2"><div class="jh"><span class="code">S2</span><h4>Поділитись ідеєю з близькими</h4><span class="who"><a class="chip" href="#p3">П3</a></span></div>
+          <p>Коли я знаходжу щось, що сподобається комусь із близьких, я хочу легко передати це їм, щоб ми зробили це разом.</p>
+          <p class="note"><b>Сила даних:</b> сильна (Л1). <b>Поза MVP.</b> Наскільки цього бракуватиме — <span class="q" title="Даних немає">[?]</span></p></li>
+        <li class="job" id="S3"><div class="jh"><span class="code">S3</span><h4>Збирати разом</h4><span class="who"><a class="chip" href="#p3">П3</a></span></div>
+          <p>Коли ми з близькими разом збираємо, що хочемо робити, я хочу, щоб кожен міг додати своє й бачив те саме, що я, щоб спільні ідеї не жили лише в моєму телефоні.</p>
+          <p class="note"><b>Сила даних:</b> сильна (12 відгуків у 3 продуктах). <b>Поза MVP.</b> Яка частка людей веде каталог удвох — <span class="q" title="Даних немає">[?]</span></p></li>
+      </ol></li>
+      <li class="grp gh" id="g4"><h3>Гіпотези</h3><p class="gd">Немає спостережень із силою «середня» або «сильна», тому в основний список не входять</p><ol class="jobs">
+        <li class="job" id="Г1"><div class="jh"><span class="code">Г1</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли маю вільний вечір, але зовсім мало сил, я хочу, щоб мені не довелось нічого вигадувати, щоб провести вечір не гірше, ніж міг би.</p><p class="note"><b>Бракує:</b> Даних про людей саме в цій ситуації немає: <span class="q" title="Даних немає">[?]</span><br><b>Перевіряємо:</b> Інтерв'ю: «що ти робила останнього вечора, коли не було сил?»</p></li>
+        <li class="job" id="Г3"><div class="jh"><span class="code">Г3</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли раптом з'являється пів години, я хочу за кілька секунд знайти, чим їх зайняти, щоб вони не пропали.</p><p class="note"><b>Бракує:</b> У відгуках «вікон» немає: <span class="q" title="Даних немає">[?]</span><br><b>Перевіряємо:</b> Інтерв'ю: як виглядає вільний час людини</p></li>
+        <li class="job" id="Г5"><div class="jh"><span class="code">Г5</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip" href="#p4">П4</a></span></div>
+          <p>Коли я вже спробувала нове, я хочу сама вирішити, лишити його серед свого чи відпустити, щоб список відповідав тому, що мені справді подобається.</p><p class="note"><b>Бракує:</b> Чи справді переносять після спроби: <span class="q" title="Даних немає">[?]</span> (<a href="research/research.md#L175">R:175</a>). Чи хочуть без оцінок, змішано: Л11 проти тих, хто просить зірки<br><b>Перевіряємо:</b> Тест через 4 тижні: людина сама показує свою дошку</p></li>
+        <li class="job" id="Г6"><div class="jh"><span class="code">Г6</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip c1" href="#p1">П1</a></span></div>
+          <p>Коли зберігаю свої інтереси, я хочу знати, що їх ніхто не бачить, щоб записувати чесно, а не «для показу».</p><p class="note"><b>Бракує:</b> Сила слабка<br><b>Перевіряємо:</b> Інтерв'ю</p></li>
+        <li class="job" id="Г7"><div class="jh"><span class="code">Г7</span><span class="hyp">гіпотеза</span><span class="who"><span class="chip">усі</span></span></div>
+          <p>Коли відпочиваю, я хочу, щоб усе говорило зі мною рідною мовою, щоб не напружуватись.</p><p class="note"><b>Бракує:</b> Сила слабка; голосів про нашу задачу українською майже немає<br><b>Перевіряємо:</b> Інтерв'ю: що людина назве причиною спробувати (<a href="research/research.md#L178">R:178</a>)</p></li>
+        <li class="job" id="Г8"><div class="jh"><span class="code">Г8</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip c1" href="#p1">П1</a><a class="chip" href="#p3">П3</a></span></div>
+          <p>Коли мені щось радить близька людина, я хочу потім повернутись до неї з враженнями, щоб показати, що її порада не загубилась.</p><p class="note"><b>Бракує:</b> Соціальний результат «повернутись з враженнями»: <span class="q" title="Даних немає">[?]</span><br><b>Перевіряємо:</b> Інтерв'ю: що людина робить з порадою після спроби</p></li>
+        <li class="job" id="Г10"><div class="jh"><span class="code">Г10</span><span class="hyp">гіпотеза</span><span class="who"><a class="chip" href="#p2">П2</a></span></div>
+          <p>Коли мені треба вирішити, чим зайнятись, я хочу, щоб рішення не викликало тривоги, щоб вибір не забирав сил, яких і так мало.</p><p class="note"><b>Бракує:</b> Про тривогу саме від вибору — 2 голоси, сила слабка, тому лишається гіпотезою<br><b>Перевіряємо:</b> Інтерв'ю: як людина почувається, коли треба вибрати, чим зайнятись</p></li>
+      </ol></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="sec-head"><span class="num">03.</span><span></span><span class="r"><a href="jtbd.md">jtbd.md</a></span></div>
+    <h2>JTBD-матриця</h2>
+    <p class="thesis">Важливість стоїть лише там, де в research.md є факт про поведінку людей. Тому більшість клітинок — <span class="q" title="Даних немає">[?]</span>, і це очікувано.</p>
+    <div class="aside" style="grid-template-columns:1fr"><div><span class="lv l3">3</span> ключова задача персони &nbsp; <span class="lv l2">2</span> job є, але частково &nbsp; <span class="q" title="Даних немає">[?]</span> важливість невідома. «Поза: Л…» — підказка з people.md, а не оцінка. Таблиця гортається вбік.</div></div>
+    <h3 id="m-main">Основні jobs</h3>
+    <div class="tw" tabindex="0" role="region" aria-label="Матриця основних jobs"><table class="matrix">
+<thead><tr><th scope="col">Job</th><th scope="col" class=p1>П1 Закладки без повернення <span class="pri">primary</span></th><th scope="col">П2 Вечір без сил</th><th scope="col">П3 Вибір на двох</th><th scope="col">П4 Вихід з рутини</th><th scope="col">Функція</th><th scope="col">Конкуренти</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Main.</b> Дістати у вільний час щось із того, що зачепило або що люблю</th><td class="p1"><span class="lv l3">3</span> · 🔒 збережене не веде до заняття: сітка з 803 постів, список нотаток (<a href="research/research.md#L52">R:52</a>), n=1</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Вибір: дія → 3 випадкові варіанти → «Інші три», разом зі швидким записом</td><td><b>Частково.</b> Someday дає трійку, але сам і лише щосереди. FritterPop дає на вимогу 1 пункт. Нотатки, Instagram, mymind вибору не мають (<a href="research/research.md#L52">R:52</a>, <a href="research/research.md#L67">R:67</a>)</td></tr>
+<tr><th scope="row"><b>R1.</b> Зберегти за секунди, не відриваючись</th><td class="p1"><span class="lv l3">3</span> · 🔒 зберігає багато й швидко: 803 пости в «Home», закріплені «Фільми», «Куди піти» (<a href="research/research.md#L50">R:50</a>, <a href="research/research.md#L52">R:52</a>), n=1</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Швидкий запис з головного екрана, обов'язкова лише назва</td><td><b>Так, усі п'ять — усередині застосунку.</b> Запис займає один тап або одне поле, планка — 2 тапи й ~3 с (<a href="research/research.md#L59">R:59</a>). <b>З іншого застосунку</b> mymind і Sofa приймають «Поділитись», і люди за це хвалять; без нього скаржаться на тертя (розділ 5, П-3). У HobbyBoard як PWA «Поділитись» немає</td></tr>
+<tr><th scope="row"><b>R2.</b> Пам'ятати, навіщо зберегла</th><td class="p1"><span class="q" title="Даних немає">[?]</span> · поза: Л21</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Зміст варіанта: посилання, нотатка, фото, локація (бриф §11)</td><td><b>Частково.</b> Instagram зберігає сам пост, mymind додає автоназву й обкладинку (<a href="research/research.md#L54">R:54</a>). Чи можна лишити «хто порадив і чому» в Someday чи FritterPop, у research.md не розбирали: <span class="q" title="Даних немає">[?]</span></td></tr>
+<tr><th scope="row"><b>R3.</b> Тримати все разом</th><td class="p1"><span class="lv l3">3</span> · 🔒 ідеї лежать окремо в Нотатках і «Збереженому» Instagram (<a href="research/research.md#L50">R:50</a>, <a href="research/research.md#L52">R:52</a>), n=1</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Один каталог дій і варіантів на пристрої</td><td><b>Частково.</b> mymind збирає все, але через «Поділитись», вхід і paywall (<a href="research/research.md#L42">R:42</a>, <a href="research/research.md#L50">R:50–51</a>). Нотатки й Instagram тримають лише свою частину (<a href="research/research.md#L50">R:50</a>, <a href="research/research.md#L52">R:52</a>)</td></tr>
+<tr><th scope="row"><b>R4.</b> Вибрати під свій момент</th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="q" title="Даних немає">[?]</span> · <a href="research/research.md#L111">R:111</a>: +34 голоси за випадковий вибір з фільтром (розділ 5, П-2), але фільтр за жанром і тегом. Reddit: стан враховують 3 голоси, тегом — ніхто; поза: Л10</td><td><span class="lv l3">3</span> (було <span class="q" title="Даних немає">[?]</span>, потім 2) · 🌐 теги «з ким» ставлять і за ними знаходять 3 голоси, Sofa і Mapstr (розділ 5, «Ризик 4», Г), тож голоси вже не лише про настільні ігри; ключова задача П3. За кількістю людей і часом фільтрують або хочуть фільтрувати 4 голоси, Game Shelf і Choice Maker (розділ 5, П-2, И). Поза: Л1 (окремі списки)</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Власні теги + фільтр вибору за тегом</td><td><b>Ні, серед п'яти ніхто.</b> У бенчмарку таке є лише в Game Shelf (<a href="research/research.md#L109">R:109</a>, <a href="research/research.md#L172">R:172</a>)</td></tr>
+<tr><th scope="row"><b>R5.</b> Вибрати між знайомим і новим</th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="q" title="Даних немає">[?]</span> · поза: Л9, Л8</td><td>Групи «перевірене» і «хочу спробувати»</td><td><b>Ні.</b> У матриці поділу немає ні в кого з п'яти. Someday «Get Inspired» підкидає чужі ідеї, а не відкладені свої (<a href="research/research.md#L50">R:50–52</a>)</td></tr>
+<tr><th scope="row"><b>R6.</b> Побачити кілька своїх ідей, а не згадувати (було Г4)</th><td class="p1"><span class="lv l2">2</span> · 🌐 люди з довгими списками самі звужують їх до кількох пунктів і вибирають з них, близько 20 голосів (розділ 5, П-2, Reddit); job — частина вибору, а ключова задача П1 — «запис → вибір», тому 2, а не 3. Поза: Л25</td><td><span class="q" title="Даних немає">[?]</span> · про ситуацію «мало сил» у цих голосах даних немає</td><td><span class="q" title="Даних немає">[?]</span> · 1 голос: «generate three, then tell my girlfriend to decide» (розділ 5, П-2)</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Вибір: 3 випадкові варіанти з дії, «Інші три»</td><td><b>Ні на вимогу.</b> Someday показує 3 свої заняття, але сам і раз на тиждень. FritterPop дає 1 пункт (<a href="research/research.md#L52">R:52</a>, <a href="research/research.md#L67">R:67</a>)</td></tr>
+<tr><th scope="row"><b>R7.</b> Своє замість стрічки (було Г2)</th><td class="p1"><span class="lv l2">2</span> · 🌐 коли не можуть вибрати, гортають стрічку, а список своїх занять тримають, щоб цього уникнути, 4 голоси (розділ 5, П-1, В, Ґ, Reddit); 🔒 збережене в Instagram веде назад у стрічку (<a href="research/research.md#L69">R:69</a>), n=1; job — момент входу у вибір, а не ключова задача П1, тому 2. Поза: Л26</td><td><span class="q" title="Даних немає">[?]</span> · про втому в цих голосах лише порада «when you are tired, the cheapest option wins», не про себе; поза: Л26</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Вибір на вимогу; застосунок на початковому екрані</td><td><b>Ні.</b> Instagram веде назад у стрічку (<a href="research/research.md#L54">R:54</a>, <a href="research/research.md#L69">R:69</a>). FritterPop — частково, 1 пункт на вимогу (<a href="research/research.md#L52">R:52</a>)</td></tr>
+<tr><th scope="row"><b>E1.</b> Без боргу й провини</th><td class="p1"><span class="q" title="Даних немає">[?]</span> · поза: Л11, Л2</td><td><span class="q" title="Даних немає">[?]</span> · поза: Л2</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Не функція, а принцип «полиця, а не тренер»: без нагадувань, серій і лічильників провини</td><td><b>Частково.</b> FritterPop, Нотатки й Instagram показують лише нейтральні кількості. Someday («never completed», частота) і mymind («0 of 3», «16 to go») — ні (<a href="research/research.md#L53">R:53</a>, <a href="research/research.md#L60">R:60</a>)</td></tr>
+<tr><th scope="row"><b>E3.</b> Не боятись втратити зібране</th><td class="p1"><span class="q" title="Даних немає">[?]</span> · поза: Л12</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Експорт та імпорт резервної копії</td><td><span class="q" title="Даних немає">[?]</span> — експорт у research.md не розбирали</td></tr>
+<tr><th scope="row"><b>E4.</b> Щоб дозвілля не ставало системою</th><td class="p1"><span class="q" title="Даних немає">[?]</span> · поза: Л13</td><td><span class="q" title="Даних немає">[?]</span> · поза: Л11</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Не функція, а принцип мінімуму: необов'язкові теги й поля</td><td><b>Частково.</b> mymind — «збережи й не впорядковуй» (<a href="research/research.md#L42">R:42</a>), FritterPop — одне поле (<a href="research/research.md#L51">R:51</a>). Someday вимагає задати частоту для кожного заняття (<a href="research/research.md#L53">R:53</a>)</td></tr>
+<tr><th scope="row"><b>S1.</b> Вибрати разом</th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="lv l3">3</span> (було <span class="q" title="Даних немає">[?]</span>) · 🌐 каталог ведуть для себе й для «нас» і вибирають з нього разом (розділ 5, «Ризик 4», А, Г); ключова задача П3. Поза: Л1</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Частково: теги на кшталт «з дітьми» + 3 варіанти</td><td><b>Ні, серед п'яти ніхто.</b> У бенчмарку Game Shelf питає кількість гравців (<a href="research/research.md#L109">R:109</a>)</td></tr>
+<tr><th scope="row"><b>S2.</b> Поділитись ідеєю з близькими</th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="q" title="Даних немає">[?]</span> · поза: Л1</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><b>Немає в MVP</b> (бриф §6)</td><td><b>Частково.</b> Instagram дає «Copy link», але це голий URL з відстеженням (<a href="research/research.md#L54">R:54</a>). Інших у research.md не розбирали: <span class="q" title="Даних немає">[?]</span></td></tr>
+<tr><th scope="row"><b>S3.</b> Збирати разом</th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="lv l2">2</span> · 🌐 12 відгуків у 3 продуктах хочуть вести каталог удвох (розділ 5, «Ризик 4», Ґ); не ключова задача П3, тому 2</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td><b>Немає в MVP</b> (бриф §6, §10)</td><td><span class="q" title="Даних немає">[?]</span> — у п'яти з матриці спільне ведення не розбирали</td></tr>
+</tbody></table></div>
+    <h3 id="m-hyp">Гіпотези</h3>
+    <div class="tw" tabindex="0" role="region" aria-label="Матриця гіпотез"><table class="matrix">
+<thead><tr><th scope="col">Job</th><th scope="col" class=p1>П1 <span class="pri">primary</span></th><th scope="col">П2</th><th scope="col">П3</th><th scope="col">П4</th><th scope="col">Функція</th><th scope="col">Конкуренти</th></tr></thead>
+<tbody>
+<tr><th scope="row"><b>Г1.</b> Мало сил, нічого не вигадувати <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Теги на кшталт «мало сил» + вибір</td><td><b>Ні</b>, як і в R4 (<a href="research/research.md#L172">R:172</a>)</td></tr>
+<tr><th scope="row"><b>Г3.</b> Зайняти раптові пів години <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Вибір на вимогу</td><td><b>Частково.</b> Вибір на вимогу є лише у FritterPop. Someday — ні, трійка щосереди (<a href="research/research.md#L52">R:52</a>, <a href="research/research.md#L158">R:158</a>)</td></tr>
+<tr><th scope="row"><b>Г5.</b> Самій вирішити, лишити нове чи відпустити <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Перехід «Сподобалось» / «Виключити зі списку»; архів з поверненням</td><td><b>Частково.</b> «Forget» / «Keep» у mymind — для прибирання, а не після спроби. Someday і FritterPop лише позначають виконане (<a href="research/research.md#L52">R:52</a>, <a href="research/research.md#L54">R:54</a>)</td></tr>
+<tr><th scope="row"><b>Г6.</b> Знати, що ніхто не бачить <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Без реєстрації, дані лише на пристрої (бриф §10)</td><td><b>Частково.</b> Someday і FritterPop працюють без акаунта, mymind вимагає входу (<a href="research/research.md#L50">R:50</a>). Приватність вмісту не розбирали: <span class="q" title="Даних немає">[?]</span></td></tr>
+<tr><th scope="row"><b>Г7.</b> Рідною мовою <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Інтерфейс українською</td><td><b>Ні.</b> Українського інтерфейсу немає в жодного з п'яти (<a href="research/research.md#L55">R:55</a>, <a href="research/research.md#L178">R:178</a>)</td></tr>
+<tr><th scope="row"><b>Г8.</b> Повернутись до того, хто порадив, з враженнями <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Частково: рефлексія (нотатка з фото у варіанті)</td><td><span class="q" title="Даних немає">[?]</span> — у research.md даних немає</td></tr>
+<tr><th scope="row"><b>Г10 (було E2).</b> Вибрати без тривоги <span class="hyp">гіпотеза</span></th><td class="p1 nil"><span class="q" title="Даних немає">[?]</span></td><td><span class="q" title="Даних немає">[?]</span> · 2 голоси, слабка: Л8 і Spin The Wheel (розділ 5, П-2, К)</td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td class="nil"><span class="q" title="Даних немає">[?]</span></td><td>Вибір з 3 варіантів, «Інші три», пам'ять показів, вибір закінчується карткою варіанта</td><td><b>Частково.</b> Someday і FritterPop знімають рішення випадковістю, але дають 1 пункт або трійку раз на тиждень (<a href="research/research.md#L52">R:52</a>). Чи це знімає тривогу: <span class="q" title="Даних немає">[?]</span></td></tr>
+</tbody></table></div>
+  </section>
+
+  <div class="src" id="src"><span>Джерела</span><ul class="ul src-l" style="margin-top:0 !important">
+    <li><a href="personas.md">personas.md</a> — повні персони з джерелами</li>
+    <li><a href="jtbd.md">jtbd.md</a> — jobs, докази, матриця й висновки з неї</li>
+    <li><a href="research/research.md">research/research.md</a> · <a href="research/notes/people.md">research/notes/people.md</a></li>
+  </ul></div>
+</main>
+
+<nav class="toc" aria-label="На сторінці">
+  <div class="toc-t">На сторінці</div>
+  <ol>
+    <li class="l2"><a href="#how">Як читати</a></li>
+    <li class="l2"><a href="#s1">01 Персони</a></li>
+    <li class="l3"><a href="#p1">П1 Закладки без повернення</a></li>
+    <li class="l3"><a href="#p2">П2 Вечір без сил</a></li>
+    <li class="l3"><a href="#p3">П3 Вибір на двох</a></li>
+    <li class="l3"><a href="#p4">П4 Вихід з рутини</a></li>
+    <li class="l2"><a href="#s2">02 Ієрархія jobs</a></li>
+    <li class="l3"><a href="#main-job">Main job</a></li>
+    <li class="l3"><a href="#g1">Related</a></li>
+    <li class="l3"><a href="#g2">Emotional</a></li>
+    <li class="l3"><a href="#g3">Social</a></li>
+    <li class="l3"><a href="#g4">Гіпотези</a></li>
+    <li class="l2"><a href="#s3">03 JTBD-матриця</a></li>
+    <li class="l3"><a href="#m-main">Основні jobs</a></li>
+    <li class="l3"><a href="#m-hyp">Гіпотези</a></li>
+    <li class="l2"><a href="#src">Джерела</a></li>
+  </ol>
+</nav>
+</div>
+
+<script>
+{
+  const links=[...document.querySelectorAll('.toc a')];
+  const targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  function spy(){
+    const y=window.scrollY+120; let c=null;
+    targets.forEach(t=>{ if(t.getBoundingClientRect().top+window.scrollY<=y) c=t; });
+    links.forEach(a=>a.classList.toggle('on',!!c && a.getAttribute('href')==='#'+c.id));
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  spy();
+}
+</script>
+</body>
+</html>

@@ -16,5 +16,8 @@ window.NAV_TREE = [
   { branch: "Дослідження", pages: [
     { title: "Ресерч", path: "research/research.html" },
     { title: "Конкуренти", path: "research/competitors.html" }
+  ] },
+  { branch: "Персони", pages: [
+    { title: "Персони і jobs", path: "personas.html" }
   ] }
 ];
