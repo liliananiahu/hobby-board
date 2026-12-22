@@ -45,7 +45,7 @@
 - «I create a list for each of my friends… all of the movies and shows we want to watch together» — `Sofa · au · 2023-01-31 · ★5 · id9567357206`
 - «my partner and I… so many we couldn't keep track… we use the app to help decide what to watch next» — `Choice Maker · us · 2023-09-22 · ★5 · id10396773262`
 - «My girlfriend and I… we realized that we had completed no more than 10% of what can be done in life» — `Check Marks · us · 2021-03-23 · ★5 · id7134827221`
-- Звідси прохання про спільні списки: `Sofa · ca · 2024-11-20 · id11972855447`, `Sofa · us · 2024-11-14 · id11947452726`, `Choice Maker · us · 2021-05-06 · id7306268915`.
+- Звідси прохання про спільні списки: `Sofa · ca · 2024-11-20 · id11972855447`, `Sofa · us · 2021-03-16 · id7110974759`, `Choice Maker · us · 2021-05-06 · id7306268915`.
 
 **В2. Люди з СДУГ і нейровідмінністю самі називають себе в відгуках, і їх видно.**
 - Sofa — 11 відгуків зі словами ADHD / OCD / neurodivergent / burnout, mymind — 4, Choice Maker — 2 (орієнтовно).
