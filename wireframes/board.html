@@ -4,7 +4,7 @@
 
   Крок main flow (flows.md, «Main job: дістати своє у вільний час»):
   вузол «Дошка» після «На дошці є дії? — так». Звідси перший крок main job — «тап по дії»:
-    є активні варіанти  → Трійка (trio.html)
+    є активні варіанти  → Трійка · завантаження (trio-loading.html), потім Трійка
     активних немає      → Дія (action.html), результат вибору — сама дія
 
   Персона: П1 «Закладки без повернення». Застосунок уже встановлено,
@@ -62,10 +62,10 @@
         <section data-zone="3" aria-labelledby="known">
           <h2 id="known">Перевірене</h2>
           <ul>
-            <li><article><a href="trio.html"><h3>Кіно</h3><p>5 варіантів</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Кіно</h3><p>5 варіантів</p></a></article></li>
             <li><article><a href="action.html"><h3>Акварель</h3></a></article></li>
-            <li><article><a href="trio.html"><h3>Прогулянка</h3><p>2 варіанти</p></a></article></li>
-            <li><article><a href="trio.html"><h3>Читання</h3><p>3 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Прогулянка</h3><p>2 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Читання</h3><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
@@ -73,7 +73,7 @@
           <h2 id="try">Хочу спробувати</h2>
           <ul>
             <li><article><a href="action.html"><h3>Кераміка</h3></a></article></li>
-            <li><article><a href="trio.html"><h3>Настільні ігри</h3><p>2 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Настільні ігри</h3><p>2 варіанти</p></a></article></li>
             <li><article><a href="action.html"><h3>Виставка в Мистецькому арсеналі</h3></a></article></li>
             <li><article><a href="action.html"><h3>instagram.com/<wbr>p/DH4mRt…</h3></a></article></li>
           </ul>
@@ -98,7 +98,7 @@
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
       <li><strong>Чипи тегів</strong> Головна дія: тап по тегу лишає дії з ним. Необов'язково, видно лише тим, хто має теги.</li>
-      <li><strong>Перевірене</strong> Головна дія: тап по дії, перший крок main job. З варіантами відкриває Трійку, без них — Дію.</li>
+      <li><strong>Перевірене</strong> Головна дія: тап по дії, перший крок main job. З варіантами відкриває Трійку (через завантаження), без них — Дію. У вайрфреймі картки з варіантами ведуть на один приклад, «Кіно», а без варіантів — на «Акварель».</li>
       <li><strong>Хочу спробувати</strong> Головна дія: та сама, тап по дії. Група рівноцінна: та сама ширина й та сама висота початку.</li>
       <li><strong>Глобальна навігація</strong> Головна дія: «Записати» нову ідею в один тап. «Ще» відкриває меню: Виконано, Архів, Теги, Резервна копія, Приватність.</li>
     </ol>

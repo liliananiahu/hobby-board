@@ -1,0 +1,105 @@
+<!doctype html>
+<!--
+  Варіант — базова сторінка. Приклад — «Амелі» з дії «Кіно», одноразовий.
+
+  flows.md, main job: Трійка → тап по варіанту → Варіант → «Підходить?»
+    ні  → «Назад» → та сама Трійка
+    так → «Для початку потрібне посилання?»
+      ні  → job закрито просто на картці
+      так → «Посилання відкрилось?»: так → job закрито, ні → Варіант · помилка
+
+  Тут вибір закінчується. Фінального екрана, похвали й запитань після немає (рішення PM 21.12.2026).
+  Завантаження теж немає: картка відкривається без очікування.
+  R2 (jtbd.md): нотатка стоїть одразу під шапкою з назвою, щоб згадати, навіщо зберегла.
+  Порожніх полів (фото, локація, рефлексія) не показуємо й заповнити не пропонуємо.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варіант</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Варіант">
+    <ul>
+      <li><span aria-current="page">Робочий вигляд</span></li>
+      <li><a href="variant-error.html">Помилка</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="trio.html">Назад</a>
+      <h1 id="subject">Амелі</h1>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="subject">
+        <section data-zone="2" aria-labelledby="note">
+          <h2 id="note">Нотатка</h2>
+          <p>Радила Оля, добре йде під плед і чай</p>
+        </section>
+
+        <section data-zone="3" aria-labelledby="link">
+          <h2 id="link">Посилання</h2>
+          <!-- У продукті відкриває сайт. У вайрфреймі показує гілку «не відкрилось» -->
+          <a href="variant-error.html">imdb.com/title/…</a>
+        </section>
+
+        <section data-zone="4" aria-labelledby="tags">
+          <h2 id="tags">Теги</h2>
+          <ul class="tags">
+            <li>вдома</li>
+            <li>мало сил</li>
+          </ul>
+        </section>
+      </article>
+
+      <div class="actions" data-zone="5">
+        <button type="button">Виконано</button>
+        <button type="button">Прибрати з дії</button>
+        <button type="button">Редагувати</button>
+      </div>
+    </main>
+
+    <footer data-zone="6">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> Назва варіанта замість назви екрана. «Назад» повертає ту саму Трійку, а не нову.</li>
+      <li><strong>Нотатка</strong> Нагадує, навіщо це збережено. Дії немає, лише читання.</li>
+      <li><strong>Посилання</strong> Головна дія екрана, якщо для початку потрібне посилання: відкриває його поза застосунком.</li>
+      <li><strong>Теги</strong> Лише для читання. Змінити їх можна в редагуванні.</li>
+      <li><strong>Дії з варіантом</strong> Другорядні, тому внизу. «Виконано» є лише в одноразового варіанта, як цей. «Прибрати з дії» і «Редагувати» — у будь-якого. Що після них — крок 08, поки кнопки нікуди не ведуть.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. Звідси на неї один тап.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Підходить, посилання не потрібне: job закрито просто тут, людина йде до заняття.</li>
+        <li>Підходить, посилання відкрилось: job закрито, людина вже на іншому сайті.</li>
+        <li>Посилання не відкрилось: <a href="variant-error.html">Варіант · помилка</a>. У вайрфреймі тап по посиланню показує саме цю гілку.</li>
+        <li>Не підходить, «Назад»: <a href="trio.html">Трійка</a>, та сама</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

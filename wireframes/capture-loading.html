@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  Запис · завантаження: зберігаємо на пристрої. Основа — capture.html.
+
+  flows.md, R1: «Зберегти» → Запис · loading → «Збережено?»
+    так → Дошка · дію щойно записано (capture-success.html)
+    ні  → Запис · помилка (capture-error.html)
+  Замість сірих смуг — сам текст людини: він уже є, ховати його не треба.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запис · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Запис">
+    <ul>
+      <li><a href="capture.html">Робочий вигляд</a></li>
+      <li><a href="capture-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="capture-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a role="link" aria-disabled="true">Скасувати</a>
+      <h1>Запис</h1>
+    </header>
+
+    <main>
+      <form>
+        <div class="fields" data-zone="2">
+          <p id="enough">Досить назви або посилання.</p>
+          <label for="name">Назва</label>
+          <input id="name" type="text" aria-describedby="enough" value="Ліплення з глини" readonly>
+          <label for="link">Посилання</label>
+          <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…" readonly>
+        </div>
+
+        <div class="save" data-zone="3">
+          <p role="status">Зберігаємо…</p>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="more">
+          <h2 id="more">За бажанням</h2>
+          <label for="note">Нотатка</label>
+          <textarea id="note" rows="3" readonly></textarea>
+          <label for="place">Локація</label>
+          <input id="place" type="text" readonly>
+          <h3>Фото</h3>
+          <button type="button" disabled>Додати фото</button>
+          <h3 id="tags">Теги</h3>
+          <ul class="chips" aria-labelledby="tags">
+            <li><button type="button" aria-pressed="false" disabled>вдома</button></li>
+            <li><button type="button" aria-pressed="false" disabled>мало сил</button></li>
+            <li><button type="button" aria-pressed="false" disabled>з дітьми</button></li>
+            <li><button type="button" disabled>Новий тег</button></li>
+          </ul>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Скасувати» на місці, але поки не натискається: запис уже зберігається.</li>
+      <li><strong>Назва й посилання</strong> Введене видно, змінити його в цю мить не можна.</li>
+      <li><strong>Збереження</strong> На місці кнопки — короткий текст, що відбувається. Дії немає: стан минає сам.</li>
+      <li><strong>За бажанням</strong> Без змін, поля тимчасово недоступні.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Збережено: <a href="capture-success.html">Запис · успіх</a></li>
+        <li>Не збережено: <a href="capture-error.html">Запис · помилка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

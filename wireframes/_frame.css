@@ -138,7 +138,7 @@ body {
   background: var(--w-fill);
 }
 
-.device article h3 {
+.device article :is(h2, h3) {
   font-size: 16px;
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -164,12 +164,163 @@ body {
   text-align: center;
 }
 
-.device .state a {
+.device :is(.state, .save, .actions, .card) a {
   display: grid;
   place-items: center;
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--w-line);
+}
+
+/* Трійка: назва дії в шапці веде в Дію */
+.device h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.device h1 a {
+  text-decoration: underline;
+}
+
+.device .trio {
+  margin-top: 20px;
+}
+
+.device .trio ul {
+  display: grid;
+  gap: 12px;
+}
+
+.device .trio :is(article a, .stub) {
+  min-height: 104px;
+}
+
+.device .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.device .actions.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.device .actions > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Картка варіанта чи дії */
+.device .card {
+  display: grid;
+  gap: 20px;
+}
+
+.device .card section {
+  display: grid;
+  gap: 6px;
+}
+
+.device .card h2 {
+  color: var(--w-mute);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.device .card p {
+  color: inherit;
+  font-size: 16px;
+}
+
+.device .card section > a {
+  border-color: var(--w-ink);
+  font-weight: 700;
+}
+
+.device .card .variants a {
+  border-color: var(--w-line);
+  background: var(--w-paper);
+  font-weight: 400;
+}
+
+.device .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Форма: поля, збереження, необов'язкове */
+.device > header a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+}
+
+.device [aria-disabled="true"],
+.device button:disabled {
+  color: var(--w-mute);
+  cursor: default;
+}
+
+.device form {
+  display: grid;
+  gap: 24px;
+}
+
+.device .fields {
+  display: grid;
+  gap: 8px;
+}
+
+.device :is(label, .fields h3) {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.device .fields > p {
+  color: var(--w-mute);
+  font-size: 14px;
+}
+
+.device :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--w-mute);
+  border-radius: 0;
+  background: var(--w-paper);
+  color: inherit;
+  font: inherit;
+}
+
+.device :is(input, textarea):read-only {
+  background: var(--w-fill);
+}
+
+.device :is(input, textarea):focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device .save {
+  display: grid;
+  gap: 12px;
+  min-height: 44px;
+  align-items: center;
+  text-align: center;
+}
+
+.device .save a {
+  border-color: var(--w-ink);
+  font-weight: 700;
+}
+
+/* Повідомлення на Дошці */
+.device .message {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--w-ink);
 }
 
 /* Заглушки завантаження */
@@ -277,7 +428,15 @@ main [data-zone]::before {
   font-size: 13px;
 }
 
-.notes ol {
+.notes nav {
+  margin-top: 24px;
+}
+
+.notes a {
+  color: inherit;
+}
+
+.notes :is(ol, ul) {
   margin: 0;
   padding: 0 0 0 20px;
 }

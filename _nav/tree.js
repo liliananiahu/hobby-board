@@ -31,6 +31,23 @@ window.NAV_TREE = [
         { title: "Порожній", path: "wireframes/board-empty.html" },
         { title: "Помилка", path: "wireframes/board-error.html" },
         { title: "Завантаження", path: "wireframes/board-loading.html" }
+      ] },
+      { title: "Трійка", path: "wireframes/trio.html", pages: [
+        { title: "Помилка", path: "wireframes/trio-error.html" },
+        { title: "Завантаження", path: "wireframes/trio-loading.html" }
+      ] },
+      { title: "Варіант", path: "wireframes/variant.html", pages: [
+        { title: "Помилка", path: "wireframes/variant-error.html" }
+      ] }
+    ] },
+    { section: "Запис", pages: [
+      { title: "Запис", path: "wireframes/capture.html", pages: [
+        { title: "Помилка", path: "wireframes/capture-error.html" },
+        { title: "Завантаження", path: "wireframes/capture-loading.html" },
+        { title: "Успіх", path: "wireframes/capture-success.html" }
+      ] },
+      { title: "Дія", path: "wireframes/action.html", pages: [
+        { title: "Помилка", path: "wireframes/action-error.html" }
       ] }
     ] }
   ] }

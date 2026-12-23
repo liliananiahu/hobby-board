@@ -1,0 +1,114 @@
+<!doctype html>
+<!--
+  Дія · помилка: немає мережі, посилання не відкрилось. Основа — action.html.
+
+  flows.md, main job: «Посилання відкрилось? — ні» → Дія · error:
+    «Спробувати ще раз»       → знову «Посилання відкрилось?»
+    назви й нотатки досить    → job закрито
+    «Назад», вибрати інше     → Дошка
+  Без мережі не працює лише посилання, тому решта картки на місці.
+  Збій збереження чи перенесення — крок 08.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дія · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Дія">
+    <ul>
+      <li><a href="action.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject">Акварель</h1>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="subject">
+        <p data-zone="2">Багаторазова, у «Перевіреному»</p>
+
+        <section data-zone="3" aria-labelledby="note">
+          <h2 id="note">Нотатка</h2>
+          <p>Папір і фарби в нижній шухляді</p>
+        </section>
+
+        <section data-zone="4" aria-labelledby="link">
+          <h2 id="link">Посилання</h2>
+          <p>youtube.com/watch?v=…</p>
+          <div class="state" role="alert">
+            <p><strong>Посилання не відкрилось</strong></p>
+            <p>Немає інтернету. Решта картки доступна і без нього.</p>
+            <a href="action.html">Спробувати ще раз</a>
+          </div>
+        </section>
+
+        <section data-zone="5" aria-labelledby="tags">
+          <h2 id="tags">Теги</h2>
+          <ul class="tags">
+            <li>вдома</li>
+          </ul>
+        </section>
+
+        <section class="variants" data-zone="6" aria-labelledby="variants">
+          <h2 id="variants">Варіанти</h2>
+          <a href="capture.html">Додати варіант</a>
+        </section>
+      </article>
+
+      <div class="actions stack" data-zone="7">
+        <button type="button">Редагувати</button>
+        <button type="button">Перенести в іншу дію як варіант</button>
+        <button type="button">Повернути в «хочу спробувати»</button>
+        <button type="button">Виключити зі списку</button>
+      </div>
+    </main>
+
+    <footer data-zone="8">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> Назва дії замість назви екрана. «Назад» повертає туди, звідки прийшла людина: на Дошку або в ту саму Трійку. У вайрфреймі веде на Дошку.</li>
+      <li><strong>Тип і група</strong> Без змін.</li>
+      <li><strong>Нотатка</strong> Без змін. Назви й нотатки часто досить, щоб почати без посилання.</li>
+      <li><strong>Посилання</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. Повідомлення стоїть біля того, що не спрацювало.</li>
+      <li><strong>Теги</strong> Лише для читання. Змінити їх можна в редагуванні.</li>
+      <li><strong>Варіанти</strong> У цієї дії їх немає, тому тут лише «Додати варіант», веде в Запис. У дії з варіантами над кнопкою стоїть їхній список.</li>
+      <li><strong>Дії з дією</strong> Другорядні, тому внизу. Видно лише те, що їй підходить: «Перенести…» — без варіантів, «Повернути…» — з «перевіреного». Замість неї багаторазова з «хочу спробувати» має «Сподобалось», одноразова має ще «Виконано». Що після них — крок 08, поки кнопки нікуди не ведуть.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. «Записати» створює нову дію, а не варіант цієї.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз», відкрилось: людина на іншому сайті, а в застосунку знову звичайна картка: <a href="action.html">Дія</a></li>
+        <li>«Спробувати ще раз», не відкрилось: лишається ця сторінка.</li>
+        <li>Назви й нотатки досить: job закрито просто тут.</li>
+        <li>Вибрати інше, «Назад»: <a href="board.html">Дошка</a>. Якщо Дію відкрили з назви в Трійці, повертає туди: <a href="trio.html">Трійка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

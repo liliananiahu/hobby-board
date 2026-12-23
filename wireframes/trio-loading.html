@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  Трійка · завантаження: збираємо варіанти. Основа — trio.html.
+
+  flows.md, main job: тап по дії з варіантами або «Інші три» → Трійка · loading → «Трійку зібрано?»
+    так → Трійка (trio.html)
+    ні  → Трійка · помилка (trio-error.html)
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трійка · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Трійка">
+    <ul>
+      <li><a href="trio.html">Робочий вигляд</a></li>
+      <li><a href="trio-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject"><a href="action.html">Кіно</a></h1>
+    </header>
+
+    <main>
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <ul class="chips">
+          <li><button type="button" aria-pressed="false">вдома</button></li>
+          <li><button type="button" aria-pressed="false">мало сил</button></li>
+          <li><button type="button" aria-pressed="false">з дітьми</button></li>
+        </ul>
+      </aside>
+
+      <section class="trio" data-zone="3" aria-labelledby="subject">
+        <ul aria-hidden="true">
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+        </ul>
+        <div class="state" role="status">
+          <p>Збираємо варіанти…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» працює: чекати не обов'язково. Назва дії замість назви екрана: тап по ній відкриває Дію, у вайрфреймі це приклад «Акварель».</li>
+      <li><strong>Чипи тегів</strong> Уже відомі з Дошки, тому видно одразу.</li>
+      <li><strong>Варіанти</strong> Заглушки того самого розміру, що й картки. Під ними — короткий текст, що відбувається. Стан минає сам.</li>
+      <li><strong>Дії під трійкою</strong> З'являться разом з варіантами: доти невідомо, чи потрібні «Інші три».</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Трійка належить їй. «Записати» створює нову дію, а не варіант.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Трійку зібрано: <a href="trio.html">Трійка</a></li>
+        <li>Не зібрано: <a href="trio-error.html">Трійка · помилка</a></li>
+        <li>«Назад», не чекаючи: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

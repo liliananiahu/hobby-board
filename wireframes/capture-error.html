@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Запис · помилка: не вдалося зберегти. Основа — capture.html.
+
+  flows.md, R1: «Збережено? — ні» → Запис · error:
+    «Спробувати ще раз»              → Запис · завантаження
+    «Скопіювати текст», «Скасувати»  → ідея в буфері, людина виходить на Дошку
+  Введене лишається в полях. Причину називаємо; тут приклад — заповнена пам'ять.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запис · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Запис">
+    <ul>
+      <li><a href="capture.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="capture-loading.html">Завантаження</a></li>
+      <li><a href="capture-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board-loading.html">Скасувати</a>
+      <h1>Запис</h1>
+    </header>
+
+    <main>
+      <form>
+        <div class="fields" data-zone="2">
+          <p id="enough">Досить назви або посилання.</p>
+          <label for="name">Назва</label>
+          <input id="name" type="text" aria-describedby="enough" value="Ліплення з глини">
+          <label for="link">Посилання</label>
+          <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…">
+        </div>
+
+        <div class="save" data-zone="3">
+          <div role="alert">
+            <p><strong>Не вдалося зберегти</strong></p>
+            <p>На телефоні закінчилось місце. Текст лишився в полях.</p>
+          </div>
+          <a href="capture-loading.html">Спробувати ще раз</a>
+          <button type="button">Скопіювати текст</button>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="more">
+          <h2 id="more">За бажанням</h2>
+          <label for="note">Нотатка</label>
+          <textarea id="note" rows="3"></textarea>
+          <label for="place">Локація</label>
+          <input id="place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="tags">Теги</h3>
+          <ul class="chips" aria-labelledby="tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+            <li><button type="button">Новий тег</button></li>
+          </ul>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Скасувати» виходить на Дошку без збереження.</li>
+      <li><strong>Назва й посилання</strong> Усе введене на місці, його можна змінити.</li>
+      <li><strong>Збереження</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. Запасна: «Скопіювати текст», щоб вставити ідею деінде. Копіює на місці, сторінку не змінює.</li>
+      <li><strong>За бажанням</strong> Без змін.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз»: <a href="capture-loading.html">Запис · завантаження</a></li>
+        <li>«Скасувати», за потреби спершу скопіювавши текст: <a href="board-loading.html">Дошка · завантаження</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>
