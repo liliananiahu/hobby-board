@@ -60,12 +60,14 @@ window.NAV_TREE = [
       { title: "Виконано", path: "wireframes/done.html", pages: [
         { title: "Порожній", path: "wireframes/done-empty.html" },
         { title: "Помилка", path: "wireframes/done-error.html" },
-        { title: "Завантаження", path: "wireframes/done-loading.html" }
+        { title: "Завантаження", path: "wireframes/done-loading.html" },
+        { title: "Успіх", path: "wireframes/done-success.html" }
       ] },
       { title: "Архів", path: "wireframes/archive.html", pages: [
         { title: "Порожній", path: "wireframes/archive-empty.html" },
         { title: "Помилка", path: "wireframes/archive-error.html" },
-        { title: "Завантаження", path: "wireframes/archive-loading.html" }
+        { title: "Завантаження", path: "wireframes/archive-loading.html" },
+        { title: "Успіх", path: "wireframes/archive-success.html" }
       ] }
     ] },
     { section: "Дошка й дані", pages: [

@@ -1,0 +1,120 @@
+<!doctype html>
+<!--
+  Архів · успіх: дію щойно повернено. Структура Дошки, основа — board.html (_conventions.md, §7).
+
+  flows.md, R5 «Після спроби»: «Повернути» → loading «повертаємо» → «Повернено? — так» → Дошка з повідомленням.
+  Без похвали й лічби. «Повернути» в повідомленні немає: це вже повернення.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архів · успіх</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Архів">
+    <ul>
+      <li><a href="archive.html">Робочий вигляд</a></li>
+      <li><a href="archive-empty.html">Порожній</a></li>
+      <li><a href="archive-error.html">Помилка</a></li>
+      <li><a href="archive-loading.html">Завантаження</a></li>
+      <li><span aria-current="page">Успіх</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <h1>Дошка</h1>
+    </header>
+
+    <main>
+      <p class="message" role="status" data-zone="6">«Серіали» знову в «Перевіреному», разом з варіантами.</p>
+
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <ul class="chips">
+          <li><button type="button" aria-pressed="false">вдома</button></li>
+          <li><button type="button" aria-pressed="false">мало сил</button></li>
+          <li><button type="button" aria-pressed="false">з дітьми</button></li>
+        </ul>
+      </aside>
+
+      <div class="groups">
+        <section data-zone="3" aria-labelledby="known">
+          <h2 id="known">Перевірене</h2>
+          <ul>
+            <li><article><a href="trio-loading.html"><h3>Серіали</h3><p>3 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Кіно</h3><p>5 варіантів</p></a></article></li>
+            <li><article><a href="action.html"><h3>Акварель</h3></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Прогулянка</h3><p>2 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Читання</h3><p>3 варіанти</p></a></article></li>
+          </ul>
+        </section>
+
+        <section data-zone="4" aria-labelledby="try">
+          <h2 id="try">Хочу спробувати</h2>
+          <ul>
+            <li><article><a href="action.html"><h3>Кераміка</h3></a></article></li>
+            <li><article><a href="trio-loading.html"><h3>Настільні ігри</h3><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h3>Виставка в Мистецькому арсеналі</h3></a></article></li>
+            <li><article><a href="action.html"><h3>instagram.com/<wbr>p/DH4mRt…</h3></a></article></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="page">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> Це вже Дошка, тому й назва її.</li>
+      <li><strong>Чипи тегів</strong> Без змін.</li>
+      <li><strong>Перевірене</strong> «Серіали» знову тут, першими в групі, з усіма варіантами.</li>
+      <li><strong>Хочу спробувати</strong> Без змін. Дія, яку виключили чи виконали з цієї групи, повернулася б сюди.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка.</li>
+      <li><strong>Повідомлення</strong> Каже, куди повернулось. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Тап по «Серіалах»: <a href="trio-loading.html">Трійка · завантаження</a>. У вайрфреймі приклад там — «Кіно».</li>
+        <li>Наступний крок, повідомлення зникло: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Той самий вигляд для дії з «хочу спробувати», наприклад «Бокс»: вона стоїть у своїй групі, повідомлення «… знову в «Хочу спробувати»». Якщо варіантів немає, про них не згадуємо.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

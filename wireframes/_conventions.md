@@ -160,7 +160,7 @@
 - Базова сторінка — робочий вигляд екрана з даними. Для екрана введення — форма.
 - Структура та сама, що в базовій: ті самі шапка, зони й навігація. Різний лише вміст.
 - Стан з «—» у sitemap.md сторінки не має.
-- `-success` — лише в екрана дії, тобто там, де людина щось вносить. текст, теги чи файл. Це Запис, Дія й Варіант (редагування), Теги, Резервна копія.
+- `-success` — лише там, де людина щось вносить (текст, теги чи файл), переносить або повертає. Це Запис, Дія, Варіант, Виконано, Архів, Теги, Резервна копія (рішення PM 23.12.2026).
 
 | Екран | Базова | empty | error | loading | success |
 |---|---|---|---|---|---|
@@ -169,16 +169,16 @@
 | Варіант | `variant.html` | — | `variant-error.html` | `variant-loading.html` | `variant-success.html` |
 | Запис | `capture.html` | — | `capture-error.html` | `capture-loading.html` | `capture-success.html` |
 | Дія | `action.html` | `action-empty.html` | `action-error.html` | `action-loading.html` | `action-success.html` |
-| Виконано | `done.html` | `done-empty.html` | `done-error.html` | `done-loading.html` | — |
-| Архів | `archive.html` | `archive-empty.html` | `archive-error.html` | `archive-loading.html` | — |
+| Виконано | `done.html` | `done-empty.html` | `done-error.html` | `done-loading.html` | `done-success.html` |
+| Архів | `archive.html` | `archive-empty.html` | `archive-error.html` | `archive-loading.html` | `archive-success.html` |
 | Теги | `tags.html` | `tags-empty.html` | `tags-error.html` | `tags-loading.html` | `tags-success.html` |
 | Резервна копія | `backup.html` | `backup-empty.html` | `backup-error.html` | `backup-loading.html` | `backup-success.html` |
 
-Разом 39 сторінок: 9 базових і 30 станів.
+Разом 41 сторінка: 9 базових і 32 стани.
 
 **Уточнення до станів:**
 
-- **`capture-success.html` має структуру Дошки**, а не форми: за sitemap.md підтвердження з'являється на Дошці. «Ліплення з глини» вже стоїть у «хочу спробувати», таб-бар видно. Так само `action-success.html` і `variant-success.html`: після перенесення людина на Дошці, повідомлення має «Повернути» (flows.md, спільне правило 3). Інших винятків з правила «структура та сама» немає.
+- **`capture-success.html` має структуру Дошки**, а не форми: за sitemap.md підтвердження з'являється на Дошці. «Ліплення з глини» вже стоїть у «хочу спробувати», таб-бар видно. Так само `action-success.html` і `variant-success.html`: після перенесення людина на Дошці, повідомлення має «Повернути» (flows.md, спільне правило 3). `archive-success.html` і `done-success.html` теж мають структуру Дошки, але без «Повернути»: це вже повернення. Інших винятків з правила «структура та сама» немає.
 - **`capture-error.html`** показує збій збереження (рішення PM 23.12.2026): текст лишається в полі, є «Спробувати ще раз» і «Скопіювати текст». «Немає ні назви, ні посилання» — `#empty` на тій самій сторінці.
 - **`capture-loading.html`** — замість сірих смуг видно введений текст, поля й «Скасувати» тимчасово недоступні.
 - **`board-empty.html`** — без прикладів і підказок, що записати (рішення PM 21.12.2026). Під обома групами є кнопка «Записати», веде туди ж, куди й пункт таб-бару (рішення PM 23.12.2026).

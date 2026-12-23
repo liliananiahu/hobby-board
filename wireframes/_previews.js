@@ -49,7 +49,7 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дошка · не вдалося повернути", page: "wireframes/board-error.html#return" },
     { node: "Дошка · під цей тег дій немає", page: "wireframes/board-empty.html#tag" },
     { node: "Дошка · у «хочу спробувати» порожньо", page: "wireframes/board-empty.html#group" },
-    { node: "Дошка · дію повернено в її групу", page: "wireframes/board.html#restored" },
+    { node: "Дошка · дію повернено в її групу", page: "wireframes/archive-success.html" },
     { node: "Дошка · каталог відновлено", page: "wireframes/board.html#backup" },
     { node: "Трійка · фільтр нічого не лишив", page: "wireframes/trio-empty.html" },
     { node: "Варіант · переносимо у «Виконано»", page: "wireframes/variant-loading.html" },

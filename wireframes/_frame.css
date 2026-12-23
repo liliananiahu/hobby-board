@@ -482,6 +482,7 @@ body {
 .device:not(:has(#import:target)) [data-with="import"],
 .device:has(#import:target) [data-without="import"],
 .device:not(:has(#variant:target)) [data-with="variant"],
+.device:has(#variant:target) [data-without="variant"],
 .device:not(:has(#title:target)) [data-with="title"],
 .device:not(:has(#added:target)) [data-with="added"] {
   display: none;
