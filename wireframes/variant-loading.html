@@ -1,0 +1,130 @@
+<!doctype html>
+<!--
+  Варіант · завантаження: переносимо у «Виконано». Основа — variant.html.
+
+  flows.md, «Варіант: «Виконано» і «Прибрати з дії»»: тап → Варіант · loading → «Вдалося?»
+    так → Дошка з повідомленням (variant-success.html, #removed)
+    ні  → Варіант · помилка (variant-error.html#move)
+  Інші випадки: #remove — прибираємо з дії; #save — зберігаємо зміни (R4) → variant.html або variant-error.html#save.
+  Сама картка відкривається без очікування.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Варіант · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Варіант">
+    <ul>
+      <li><a href="variant.html">Робочий вигляд</a></li>
+      <li><a href="variant-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="variant-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="trio.html">Назад</a>
+      <h1 id="subject">Амелі</h1>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="subject">
+        <section data-zone="2" aria-labelledby="note">
+          <h2 id="note">Нотатка</h2>
+          <p>Радила Оля, добре йде під плед і чай</p>
+        </section>
+
+        <section data-zone="3" aria-labelledby="link">
+          <h2 id="link">Посилання</h2>
+          <a role="link" aria-disabled="true">imdb.com/title/…</a>
+        </section>
+
+        <section data-zone="4" aria-labelledby="tags">
+          <h2 id="tags">Теги</h2>
+          <ul class="tags">
+            <li>вдома</li>
+            <li>мало сил</li>
+          </ul>
+        </section>
+      </article>
+
+      <div class="state base" role="status">
+        <p>Переносимо у «Виконано»…</p>
+      </div>
+      <div class="state view" id="remove" role="status">
+        <p>Прибираємо з дії…</p>
+      </div>
+      <div class="state view" id="save" role="status">
+        <p>Зберігаємо зміни…</p>
+      </div>
+
+      <div class="actions" data-zone="5">
+        <button type="button" disabled>Виконано</button>
+        <button type="button" disabled>Прибрати з дії</button>
+        <button type="button" disabled>Редагувати</button>
+      </div>
+    </main>
+
+    <footer data-zone="6">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> Назва варіанта замість назви екрана. «Назад» працює: людина виходить у Трійку, а збереження чи перенесення завершується саме. Воно нічого не скасовує.</li>
+      <li><strong>Нотатка</strong> Без змін.</li>
+      <li><strong>Посилання</strong> Видно, але тимчасово недоступне.</li>
+      <li><strong>Теги</strong> Без змін.</li>
+      <li><strong>Дії з варіантом</strong> Недоступні, доки триває перенесення. Над ними — короткий текст, що відбувається. Стан минає сам.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. Звідси на неї один тап.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Перенесено у «Виконано»: <a href="variant-success.html">Варіант · успіх</a>, повідомлення на Дошці</li>
+        <li>Прибрано з дії: <a href="variant-success.html#removed">Варіант · успіх, прибрано</a></li>
+        <li>Зміни збережено: <a href="variant.html">Варіант</a>, картка з новими даними</li>
+        <li>Не вдалося перенести чи прибрати: <a href="variant-error.html#move">Варіант · помилка</a>, варіант лишився на місці</li>
+        <li>Не вдалося зберегти: <a href="variant-error.html#save">Варіант · помилка</a>, введене лишається</li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="variant-loading.html#remove">Прибираємо з дії</a></li>
+        <li><a href="variant-loading.html#save">Зберігаємо зміни</a> після редагування</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

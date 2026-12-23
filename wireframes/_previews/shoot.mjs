@@ -1,5 +1,7 @@
-// Знімає рамку .device кожного вайрфрейму з wireframes/_previews.js у wireframes/_previews/<ім'я>.png.
+// Знімає рамку .device кожного вайрфрейму з wireframes/_previews.js у wireframes/_previews/<ім'я>.png,
+// інший випадок сторінки (адреса з #id) — у <ім'я>--<id>.png.
 // Запуск з кореня репо: node wireframes/_previews/shoot.mjs
+// Лише деякі сторінки: node wireframes/_previews/shoot.mjs tags action-loading
 // Потрібні лише Node 22+ і Google Chrome, без npm-пакетів: Chrome керуємо через DevTools Protocol.
 import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -15,7 +17,8 @@ const CHROME = process.env.CHROME ||
 
 const sandbox = { window: {} };
 vm.runInNewContext(readFileSync(join(root, "wireframes/_previews.js"), "utf8"), sandbox);
-const pages = [...new Set(sandbox.window.WIREFRAME_PREVIEWS.nodes.map(n => n.page))];
+const pages = [...new Set(sandbox.window.WIREFRAME_PREVIEWS.nodes.map(n => n.page))]
+  .filter(p => process.argv.length < 3 || process.argv.slice(2).some(a => basename(p).startsWith(a)));
 
 const profile = mkdtempSync(join(tmpdir(), "hb-shoot-"));
 const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--hide-scrollbars", "about:blank"]);
@@ -45,11 +48,15 @@ try {
   const { targetId } = await send("Target.createTarget", { url: "about:blank" });
   const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
   await send("Page.enable", {}, sessionId);
-  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 1000, deviceScaleFactor: 2, mobile: false }, sessionId);
+  await send("Emulation.setDeviceMetricsOverride", { width: 1280, height: 2400, deviceScaleFactor: 2, mobile: false }, sessionId);
   for (const page of pages) {
-    const done = loaded(sessionId);
-    await send("Page.navigate", { url: pathToFileURL(join(root, page)).href }, sessionId);
-    await done;
+    const [file, view] = page.split("#");
+    // Через about:blank: перехід між #id тієї самої сторінки не дає події load.
+    for (const url of ["about:blank", pathToFileURL(join(root, file)).href + (view ? "#" + view : "")]) {
+      const done = loaded(sessionId);
+      await send("Page.navigate", { url }, sessionId);
+      await done;
+    }
     const { result } = await send("Runtime.evaluate", {
       expression: `new Promise(r => requestAnimationFrame(() => { const b = document.querySelector('.device').getBoundingClientRect();
         r(JSON.stringify({ x: b.left + scrollX, y: b.top + scrollY, width: b.width, height: b.height })); }))`,
@@ -57,7 +64,7 @@ try {
     }, sessionId);
     const clip = { ...JSON.parse(result.value), scale: 1 };
     const { data } = await send("Page.captureScreenshot", { format: "png", clip, captureBeyondViewport: true }, sessionId);
-    const out = join(here, basename(page, ".html") + ".png");
+    const out = join(here, basename(file, ".html") + (view ? "--" + view : "") + ".png");
     writeFileSync(out, Buffer.from(data, "base64"));
     console.log("✓", page, "→", out.slice(root.length + 1));
   }

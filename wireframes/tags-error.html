@@ -1,0 +1,251 @@
+<!doctype html>
+<!--
+  Теги · помилка. Основний випадок — не вдалося відкрити теги. Основа — tags.html.
+
+  flows.md, «Теги: створити, перейменувати, видалити» (підтримка R4):
+    «Теги прочитано? — ні»                     → ця сторінка
+    «Назва не порожня й не повторюється? — ні» → #name, виправити на місці
+    «Збережено? — ні»                          → #save, тег лишився, як був
+  .view тут form, бо обіймає дві зони. Тому поля всередині не мають власних form.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Теги">
+    <ul>
+      <li><a href="tags.html">Робочий вигляд</a></li>
+      <li><a href="tags-empty.html">Порожній</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="tags-loading.html">Завантаження</a></li>
+      <li><a href="tags-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Теги</h1>
+    </header>
+
+    <main class="blocks">
+      <section class="base" data-zone="2" aria-labelledby="add">
+        <h2 id="add">Новий тег</h2>
+        <form>
+          <div class="fields">
+            <label for="new">Назва тегу</label>
+            <input id="new" type="text" autocomplete="off" disabled>
+          </div>
+          <div class="save">
+            <button type="button" disabled>Додати</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="base" data-zone="3" aria-labelledby="list">
+        <h2 id="list">Твої теги</h2>
+        <div class="state" role="alert">
+          <p><strong>Не вдалося відкрити теги</strong></p>
+          <p>Спробуй ще раз або повернись пізніше.</p>
+          <a href="tags-loading.html">Спробувати ще раз</a>
+        </div>
+      </section>
+
+      <form class="view" id="name">
+        <section data-zone="2" aria-labelledby="n-add">
+          <h2 id="n-add">Новий тег</h2>
+          <div class="fields">
+              <label for="n-new">Назва тегу</label>
+              <input id="n-new" type="text" autocomplete="off" value="вдома" aria-invalid="true" aria-describedby="n-err">
+              <p id="n-err" role="alert"><strong>Такий тег уже є</strong></p>
+            </div>
+            <div class="save">
+              <a href="tags-loading.html#save">Додати</a>
+            </div>
+        </section>
+
+        <section data-zone="3" aria-labelledby="n-list">
+          <h2 id="n-list">Твої теги</h2>
+          <ul class="list">
+            <li>
+              <article aria-labelledby="n-t1">
+                <h3 id="n-t1">вдома</h3>
+                <details>
+                  <summary aria-describedby="n-t1">Змінити</summary>
+                  <div class="fields">
+                    <label for="n-t1n">Назва тегу</label>
+                    <input id="n-t1n" type="text" value="вдома" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="n-t1d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="n-t1d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="n-t2">
+                <h3 id="n-t2">мало сил</h3>
+                <details>
+                  <summary aria-describedby="n-t2">Змінити</summary>
+                  <div class="fields">
+                    <label for="n-t2n">Назва тегу</label>
+                    <input id="n-t2n" type="text" value="мало сил" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="n-t2d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="n-t2d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="n-t3">
+                <h3 id="n-t3">з дітьми</h3>
+                <details>
+                  <summary aria-describedby="n-t3">Змінити</summary>
+                  <div class="fields">
+                    <label for="n-t3n">Назва тегу</label>
+                    <input id="n-t3n" type="text" value="з дітьми" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="n-t3d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="n-t3d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </form>
+
+      <form class="view" id="save">
+        <section data-zone="2" aria-labelledby="s-add">
+          <h2 id="s-add">Новий тег</h2>
+          <div class="fields">
+              <label for="s-new">Назва тегу</label>
+              <input id="s-new" type="text" autocomplete="off" value="на свіжому повітрі">
+            </div>
+            <div class="save">
+              <a href="tags-loading.html#save">Додати</a>
+            </div>
+        </section>
+
+        <div class="message" role="alert" data-zone="5">
+          <p><strong>Не вдалося зберегти</strong></p>
+          <p>Теги лишились, як були. Назва досі в полі.</p>
+          <a href="tags-loading.html#save">Спробувати ще раз</a>
+        </div>
+
+        <section data-zone="3" aria-labelledby="s-list">
+          <h2 id="s-list">Твої теги</h2>
+          <ul class="list">
+            <li>
+              <article aria-labelledby="s-t1">
+                <h3 id="s-t1">вдома</h3>
+                <details>
+                  <summary aria-describedby="s-t1">Змінити</summary>
+                  <div class="fields">
+                    <label for="s-t1n">Назва тегу</label>
+                    <input id="s-t1n" type="text" value="вдома" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="s-t1d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="s-t1d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="s-t2">
+                <h3 id="s-t2">мало сил</h3>
+                <details>
+                  <summary aria-describedby="s-t2">Змінити</summary>
+                  <div class="fields">
+                    <label for="s-t2n">Назва тегу</label>
+                    <input id="s-t2n" type="text" value="мало сил" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="s-t2d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="s-t2d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="s-t3">
+                <h3 id="s-t3">з дітьми</h3>
+                <details>
+                  <summary aria-describedby="s-t3">Змінити</summary>
+                  <div class="fields">
+                    <label for="s-t3n">Назва тегу</label>
+                    <input id="s-t3n" type="text" value="з дітьми" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                    <p id="s-t3d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="s-t3d">Видалити</a></div>
+                  </div>
+                </details>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </form>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html" aria-current="page">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Новий тег</strong> Якщо теги не відкрились, поле недоступне: не можна перевірити, чи такий тег уже є. У двох інших випадках воно працює, введене лишається.</li>
+      <li><strong>Твої теги</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. В інших випадках список такий, як був.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Повідомлення</strong> Лише у випадку «не вдалося зберегти». Стоїть над списком, там само, де й підтвердження.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, не вдалося відкрити: <a href="tags-error.html">tags-error.html</a></li>
+        <li>Такий тег уже є: <a href="tags-error.html#name">#name</a>. Якщо поле порожнє, на тому ж місці «Напиши назву тегу». Під час перейменування текст стоїть біля поля у «Змінити».</li>
+        <li>Не вдалося зберегти: <a href="tags-error.html#save">#save</a>. Після «Видалити» текст «Не вдалося видалити», тег лишається у списку. Після «Повернути» — «Не вдалося повернути», «Спробувати ще раз» повторює повернення.</li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз», теги не відкрились: <a href="tags-loading.html">Теги · завантаження</a></li>
+        <li>«Спробувати ще раз», зміни не збереглись: <a href="tags-loading.html#save">Теги · зберігаємо</a></li>
+        <li>Назву виправлено, «Додати»: <a href="tags-loading.html#save">Теги · зберігаємо</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a>, теги не змінились.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

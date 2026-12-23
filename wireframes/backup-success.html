@@ -1,0 +1,112 @@
+<!doctype html>
+<!--
+  Резервна копія · успіх: копія готова. Основа — backup.html.
+
+  flows.md, E3: «Файл готовий? — так» → експорт готовий
+    зберегла файл            → job закрито, копія поза застосунком
+    закрила вікно збереження → Резервна копія
+  Успіх імпорту тут не показуємо: він на Дошці, board.html#backup.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резервна копія · успіх</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Резервна копія">
+    <ul>
+      <li><a href="backup.html">Робочий вигляд</a></li>
+      <li><a href="backup-empty.html">Порожній</a></li>
+      <li><a href="backup-error.html">Помилка</a></li>
+      <li><a href="backup-loading.html">Завантаження</a></li>
+      <li><span aria-current="page">Успіх</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Резервна копія</h1>
+    </header>
+
+    <main class="blocks">
+      <section data-zone="2" aria-labelledby="export">
+        <h2 id="export">Зберегти копію</h2>
+        <p>Файл з усіма діями, варіантами, тегами, нотатками й фото. Збережи його поза застосунком, наприклад у Файлах або на диску.</p>
+        <div class="message" role="status">
+          <p><strong>Копія готова</strong></p>
+          <p>hobbyboard-2026-12-23.json</p>
+        </div>
+        <div class="actions stack">
+          <button type="button">Зберегти файл</button>
+          <a href="backup.html">Готово</a>
+        </div>
+      </section>
+
+      <section data-zone="3" aria-labelledby="import-h">
+        <h2 id="import-h">Відновити з копії</h2>
+        <p>Файл замінить усе, що зараз на дошці. Якщо там уже є дії, спершу спитаємо.</p>
+        <div class="actions stack">
+          <a href="backup-loading.html#check">Вибрати файл</a>
+        </div>
+      </section>
+
+      <section id="privacy" data-zone="4" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Приватність</h2>
+        <p>Дошка зберігається лише на цьому пристрої. Ми її не бачимо, і вона нікуди не надсилається. Тому копія — єдиний спосіб не втратити зібране, якщо з телефоном щось станеться.</p>
+        <p>Анонімна аналітика рахує лише встановлення й відвідування. Хто ти і що на дошці, вона не знає.</p>
+      </section>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html" aria-current="page">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Зберегти копію</strong> Головна дія стану: «Зберегти файл», відкриває системне вікно збереження. Дата є лише в назві файлу. «Готово» прибирає повідомлення.</li>
+      <li><strong>Відновити з копії</strong> Без змін.</li>
+      <li><strong>Приватність</strong> Без змін. Пункт «Приватність» у меню «Ще» веде на робочий вигляд, одразу до цього блоку.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Зберегти файл»: системне вікно. Файл збережено — job закрито, копія поза застосунком.</li>
+        <li>Вікно закрито без збереження або «Готово»: <a href="backup.html">Резервна копія</a></li>
+        <li>«Вибрати файл»: <a href="backup-loading.html#check">перевіряємо файл</a></li>
+        <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

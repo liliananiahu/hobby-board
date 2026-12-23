@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Архів · порожній: у списку нічого немає. Основа — archive.html.
+
+  flows.md, R5 «Після спроби», гілка «помітила згодом, Ще → Виконано чи Архів»:
+  список відкрито, але він порожній. Вихід — «Назад» або таб-бар.
+  Без докору, підказок і заклику щось сюди додати (sitemap.md).
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Архів · порожній</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Архів">
+    <ul>
+      <li><a href="archive.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Порожній</span></li>
+      <li><a href="archive-error.html">Помилка</a></li>
+      <li><a href="archive-loading.html">Завантаження</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Архів</h1>
+    </header>
+
+    <main>
+      <p class="lead" data-zone="2">Дії, виключені зі списку. Повертаються разом з варіантами туди, де були.</p>
+
+      <div class="state" data-zone="3">
+        <p>В архіві нічого немає</p>
+      </div>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html" aria-current="page">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» закриває екран і повертає туди, звідки відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Пояснення</strong> Без змін: що тут лежить.</li>
+      <li><strong>Виключені дії</strong> Списку немає, лише короткий факт. Дії тут немає, і екран нічого не пропонує зробити.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a></li>
+        <li>«Записати»: <a href="capture.html">Запис</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

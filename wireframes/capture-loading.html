@@ -5,6 +5,7 @@
   flows.md, R1: «Зберегти» → Запис · loading → «Збережено?»
     так → Дошка · дію щойно записано (capture-success.html)
     ні  → Запис · помилка (capture-error.html)
+  Інший випадок: #title — підтягуємо назву з посилання, форма доступна.
   Замість сірих смуг — сам текст людини: він уже є, ховати його не треба.
 -->
 <html lang="uk">
@@ -31,12 +32,13 @@
 
   <div class="device">
     <header data-zone="1">
-      <a role="link" aria-disabled="true">Скасувати</a>
+      <a class="base" role="link" aria-disabled="true">Скасувати</a>
+      <a data-with="title" href="board-loading.html">Скасувати</a>
       <h1>Запис</h1>
     </header>
 
     <main>
-      <form>
+      <form class="base">
         <div class="fields" data-zone="2">
           <p id="enough">Досить назви або посилання.</p>
           <label for="name">Назва</label>
@@ -62,8 +64,48 @@
             <li><button type="button" aria-pressed="false" disabled>вдома</button></li>
             <li><button type="button" aria-pressed="false" disabled>мало сил</button></li>
             <li><button type="button" aria-pressed="false" disabled>з дітьми</button></li>
-            <li><button type="button" disabled>Новий тег</button></li>
           </ul>
+          <button type="button" disabled>Новий тег</button>
+        </section>
+      </form>
+
+      <!-- Підтягуємо назву з посилання. Чекати не треба: поля й «Зберегти» доступні -->
+      <form class="view" id="title">
+        <div class="fields" data-zone="2">
+          <p id="title-enough">Досить назви або посилання.</p>
+          <label for="title-name">Назва</label>
+          <input id="title-name" type="text" aria-describedby="title-enough">
+          <p role="status">Підтягуємо назву…</p>
+          <label for="title-link">Посилання</label>
+          <input id="title-link" type="url" aria-describedby="title-enough" value="https://www.youtube.com/watch?v=…">
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="title-more">
+          <h2 id="title-more">За бажанням</h2>
+          <label for="title-note">Нотатка</label>
+          <textarea id="title-note" rows="3"></textarea>
+          <label for="title-place">Локація</label>
+          <input id="title-place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="title-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="title-tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+          </ul>
+          <details>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="title-new-tag">Назва тегу</label>
+              <input id="title-new-tag" type="text">
+              <button type="button">Додати</button>
+            </div>
+          </details>
         </section>
       </form>
     </main>
@@ -83,6 +125,16 @@
       <ul>
         <li>Збережено: <a href="capture-success.html">Запис · успіх</a></li>
         <li>Не збережено: <a href="capture-error.html">Запис · помилка</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Новий варіант збережено: людина там, звідки відкрила Запис, у <a href="trio.html#added">Трійці</a> або <a href="action.html#added">Дії</a>, а не на Дошці.</li>
+        <li>Підтягуємо назву з посилання: <a href="capture-loading.html#title">#title</a>. Поля, «Зберегти» і «Скасувати» доступні.</li>
+        <li>Назва прийшла, а поле ще порожнє: вона з'являється в «Назві», форма далі та сама: <a href="capture.html">Запис</a>. Якщо людина вже пише свою, її текст лишається.</li>
+        <li>Назва не прийшла: <a href="capture-error.html#title">Запис · помилка</a></li>
+        <li>Не чекає і тисне «Зберегти»: <a href="capture-loading.html">Запис · завантаження</a></li>
       </ul>
     </nav>
   </aside>

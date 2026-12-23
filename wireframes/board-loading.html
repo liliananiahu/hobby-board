@@ -5,6 +5,9 @@
   flows.md, main job: тап по іконці → Дошка · loading → «Дошку прочитано?»
     так → Дошка (board.html) або порожня (board-empty.html)
     ні  → помилка (board-error.html)
+  Інший випадок, #return: «Повернути» в повідомленні на Дошці → «Повернено?»
+    так → Дошка (дія: board.html#restored)
+    ні  → board-error.html#return
 -->
 <html lang="uk">
 <head>
@@ -63,8 +66,13 @@
           </ul>
         </section>
 
-        <div class="state" role="status">
+        <div class="state base" role="status">
           <p>Відкриваємо дошку…</p>
+        </div>
+
+        <!-- Після «Повернути» в повідомленні -->
+        <div class="state view" id="return" role="status">
+          <p>Повертаємо…</p>
         </div>
       </div>
     </main>
@@ -74,7 +82,18 @@
         <ul>
           <li><a href="board.html" aria-current="page">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>
@@ -96,6 +115,15 @@
         <li>Дошку прочитано, дії є: <a href="board.html">Дошка</a></li>
         <li>Дошку прочитано, дій немає: <a href="board-empty.html">Дошка · порожній</a></li>
         <li>Дошку не прочитано: <a href="board-error.html">Дошка · помилка</a></li>
+        <li>Дію повернено: <a href="board.html#restored">Дошка з повідомленням</a>, приклад — «Серіали»</li>
+        <li>Варіант повернено: <a href="board.html">Дошка</a>, «Амелі» знову серед 5 варіантів дії «Кіно»</li>
+        <li>Не повернено: <a href="board-error.html#return">Дошка · помилка</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="board-loading.html#return">Повертаємо дію чи варіант</a> після «Повернути» в повідомленні</li>
       </ul>
     </nav>
   </aside>

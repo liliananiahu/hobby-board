@@ -4,9 +4,12 @@
 
   sitemap.md, реєстр: Архів, група «Прибране», job E3 — не втратити зібране.
   Вхід: Ще → Архів, 2 кліки. Повернення — 3 кліки: Ще → Архів → «Повернути».
-  Після повернення людина на Дошці з повідомленням (sitemap.md, «Виконано, Архів»).
 
-  Окремого flow в flows.md немає, тож «Повернути» поки веде на стан завантаження, якого ще немає (data-todo).
+  Місце у flow: flows.md, R5 «Після спроби», гілка «помітила згодом, Ще → Виконано чи Архів»:
+    «Повернути» → Архів · loading «повертаємо» → «Повернено?»
+      так → Дошка з повідомленням (board.html#restored)
+      ні  → Архів · error «не вдалося повернути» (archive-error.html#return)
+
   Без дат, давності й лічби архіву: E1, принцип «полиця, а не тренер». Нейтральна кількість варіантів дозволена.
   Варіанти окремо в архів не йдуть, тому в списку лише дії.
 -->
@@ -26,6 +29,9 @@
   <nav class="states" aria-label="Стани екрана Архів">
     <ul>
       <li><span aria-current="page">Робочий вигляд</span></li>
+      <li><a href="archive-empty.html">Порожній</a></li>
+      <li><a href="archive-error.html">Помилка</a></li>
+      <li><a href="archive-loading.html">Завантаження</a></li>
     </ul>
   </nav>
 
@@ -43,21 +49,21 @@
           <article aria-labelledby="a1">
             <h2 id="a1">Серіали</h2>
             <p>Повернеться в «перевірене» · 3 варіанти</p>
-            <a data-todo="archive-loading.html" aria-describedby="a1">Повернути</a>
+            <a href="archive-loading.html#return" aria-describedby="a1">Повернути</a>
           </article>
         </li>
         <li>
           <article aria-labelledby="a2">
             <h2 id="a2">Бокс</h2>
             <p>Повернеться в «хочу спробувати»</p>
-            <a data-todo="archive-loading.html" aria-describedby="a2">Повернути</a>
+            <a href="archive-loading.html#return" aria-describedby="a2">Повернути</a>
           </article>
         </li>
         <li>
           <article aria-labelledby="a3">
             <h2 id="a3">Квест-кімната</h2>
             <p>Повернеться в «хочу спробувати» · 2 варіанти</p>
-            <a data-todo="archive-loading.html" aria-describedby="a3">Повернути</a>
+            <a href="archive-loading.html#return" aria-describedby="a3">Повернути</a>
           </article>
         </li>
       </ul>
@@ -68,7 +74,18 @@
         <ul>
           <li><a href="board.html">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false" aria-current="true">Ще</button></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html" aria-current="page">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>
@@ -86,9 +103,9 @@
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
-        <li>«Повернути»: Архів · завантаження «повертаємо», далі Дошка з повідомленням, де тепер дія. Обох сторінок ще немає — крок 08.</li>
-        <li>Не вдалося повернути: Архів · помилка, дія лишилась у списку. Крок 08.</li>
-        <li>Архів порожній: Архів · порожній. Крок 08.</li>
+        <li>«Повернути»: <a href="archive-loading.html#return">Архів · завантаження, повертаємо</a>, далі <a href="board.html#restored">Дошка з повідомленням</a>, де тепер дія.</li>
+        <li>Не вдалося повернути: <a href="archive-error.html#return">Архів · помилка, не вдалося повернути</a>. Дія лишилась у списку.</li>
+        <li>Архів порожній: <a href="archive-empty.html">Архів · порожній</a></li>
         <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a></li>
       </ul>
     </nav>

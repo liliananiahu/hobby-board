@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Теги · завантаження. Основний випадок — читаємо теги. Основа — tags.html.
+
+  flows.md, «Теги: створити, перейменувати, видалити» (підтримка R4):
+    Ще → Теги → читаємо теги → «Теги прочитано?» → «Теги вже є?»
+    «Додати», «Зберегти» чи «Видалити» → #save, зберігаємо → «Збережено?»
+  .view тут form, бо обіймає дві зони.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Теги">
+    <ul>
+      <li><a href="tags.html">Робочий вигляд</a></li>
+      <li><a href="tags-empty.html">Порожній</a></li>
+      <li><a href="tags-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="tags-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Теги</h1>
+    </header>
+
+    <main class="blocks">
+      <section class="base" data-zone="2" aria-labelledby="add">
+        <h2 id="add">Новий тег</h2>
+        <form>
+          <div class="fields">
+            <label for="new">Назва тегу</label>
+            <input id="new" type="text" autocomplete="off" disabled>
+          </div>
+          <div class="save">
+            <button type="button" disabled>Додати</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="base" data-zone="3" aria-labelledby="list">
+        <h2 id="list">Твої теги</h2>
+        <ul class="list" aria-hidden="true">
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+        </ul>
+        <div class="state" role="status">
+          <p>Відкриваємо теги…</p>
+        </div>
+      </section>
+
+      <form class="view" id="save">
+        <section data-zone="2" aria-labelledby="s-add">
+          <h2 id="s-add">Новий тег</h2>
+          <div class="fields">
+              <label for="s-new">Назва тегу</label>
+              <input id="s-new" type="text" autocomplete="off" value="на свіжому повітрі" readonly>
+            </div>
+            <div class="save">
+              <button type="button" disabled>Додати</button>
+            </div>
+        </section>
+
+        <p class="message" role="status" data-zone="5">Зберігаємо…</p>
+
+        <section data-zone="3" aria-labelledby="s-list">
+          <h2 id="s-list">Твої теги</h2>
+          <ul class="list">
+            <li>
+              <article aria-labelledby="s-t1">
+                <h3 id="s-t1">вдома</h3>
+                <button type="button" disabled aria-describedby="s-t1">Змінити</button>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="s-t2">
+                <h3 id="s-t2">мало сил</h3>
+                <button type="button" disabled aria-describedby="s-t2">Змінити</button>
+              </article>
+            </li>
+            <li>
+              <article aria-labelledby="s-t3">
+                <h3 id="s-t3">з дітьми</h3>
+                <button type="button" disabled aria-describedby="s-t3">Змінити</button>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </form>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html" aria-current="page">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку. Збереження при цьому завершується саме.</li>
+      <li><strong>Новий тег</strong> Поле й «Додати» тимчасово недоступні. Під час збереження введена назва лишається на очах.</li>
+      <li><strong>Твої теги</strong> Поки читаємо, на місці тегів сірі заглушки, їхня кількість умовна. Поки зберігаємо, список видно, але «Змінити» недоступне.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Повідомлення</strong> Лише під час збереження, над списком. Стан минає сам, кнопки немає.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, читаємо теги: <a href="tags-loading.html">tags-loading.html</a></li>
+        <li>Зберігаємо: <a href="tags-loading.html#save">#save</a>. Показано новий тег. Для перейменування, видалення й повернення те саме, лише поле нового тегу порожнє.</li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Прочитано, теги є: <a href="tags.html">Теги</a></li>
+        <li>Прочитано, тегів немає: <a href="tags-empty.html">Теги · порожній</a></li>
+        <li>Не прочитано: <a href="tags-error.html">Теги · помилка</a></li>
+        <li>Збережено: <a href="tags-success.html">тег додано</a>, <a href="tags-success.html#renamed">перейменовано</a> <a href="tags-success.html#deleted">видалено</a> або <a href="tags-success.html#returned">повернено</a></li>
+        <li>Не збережено: <a href="tags-error.html#save">Теги · не вдалося зберегти</a></li>
+        <li>«Назад», поки читаємо: <a href="board.html">Дошка</a>, теги не змінились.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

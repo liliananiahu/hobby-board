@@ -33,11 +33,14 @@ window.NAV_TREE = [
         { title: "Завантаження", path: "wireframes/board-loading.html" }
       ] },
       { title: "Трійка", path: "wireframes/trio.html", pages: [
+        { title: "Порожній", path: "wireframes/trio-empty.html" },
         { title: "Помилка", path: "wireframes/trio-error.html" },
         { title: "Завантаження", path: "wireframes/trio-loading.html" }
       ] },
       { title: "Варіант", path: "wireframes/variant.html", pages: [
-        { title: "Помилка", path: "wireframes/variant-error.html" }
+        { title: "Помилка", path: "wireframes/variant-error.html" },
+        { title: "Завантаження", path: "wireframes/variant-loading.html" },
+        { title: "Успіх", path: "wireframes/variant-success.html" }
       ] }
     ] },
     { section: "Запис", pages: [
@@ -47,14 +50,37 @@ window.NAV_TREE = [
         { title: "Успіх", path: "wireframes/capture-success.html" }
       ] },
       { title: "Дія", path: "wireframes/action.html", pages: [
-        { title: "Помилка", path: "wireframes/action-error.html" }
+        { title: "Порожній", path: "wireframes/action-empty.html" },
+        { title: "Помилка", path: "wireframes/action-error.html" },
+        { title: "Завантаження", path: "wireframes/action-loading.html" },
+        { title: "Успіх", path: "wireframes/action-success.html" }
       ] }
     ] },
     { section: "Прибране", pages: [
-      { title: "Архів", path: "wireframes/archive.html" }
+      { title: "Виконано", path: "wireframes/done.html", pages: [
+        { title: "Порожній", path: "wireframes/done-empty.html" },
+        { title: "Помилка", path: "wireframes/done-error.html" },
+        { title: "Завантаження", path: "wireframes/done-loading.html" }
+      ] },
+      { title: "Архів", path: "wireframes/archive.html", pages: [
+        { title: "Порожній", path: "wireframes/archive-empty.html" },
+        { title: "Помилка", path: "wireframes/archive-error.html" },
+        { title: "Завантаження", path: "wireframes/archive-loading.html" }
+      ] }
     ] },
     { section: "Дошка й дані", pages: [
-      { title: "Резервна копія", path: "wireframes/backup.html" }
+      { title: "Теги", path: "wireframes/tags.html", pages: [
+        { title: "Порожній", path: "wireframes/tags-empty.html" },
+        { title: "Помилка", path: "wireframes/tags-error.html" },
+        { title: "Завантаження", path: "wireframes/tags-loading.html" },
+        { title: "Успіх", path: "wireframes/tags-success.html" }
+      ] },
+      { title: "Резервна копія", path: "wireframes/backup.html", pages: [
+        { title: "Порожній", path: "wireframes/backup-empty.html" },
+        { title: "Помилка", path: "wireframes/backup-error.html" },
+        { title: "Завантаження", path: "wireframes/backup-loading.html" },
+        { title: "Успіх", path: "wireframes/backup-success.html" }
+      ] }
     ] }
   ] }
 ];

@@ -23,6 +23,7 @@
   <nav class="states" aria-label="Стани екрана Трійка">
     <ul>
       <li><a href="trio.html">Робочий вигляд</a></li>
+      <li><a href="trio-empty.html">Порожній</a></li>
       <li><span aria-current="page">Помилка</span></li>
       <li><a href="trio-loading.html">Завантаження</a></li>
     </ul>
@@ -56,7 +57,18 @@
         <ul>
           <li><a href="board.html" aria-current="true">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>

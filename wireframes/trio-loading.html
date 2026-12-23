@@ -4,6 +4,7 @@
 
   flows.md, main job: тап по дії з варіантами або «Інші три» → Трійка · loading → «Трійку зібрано?»
     так → Трійка (trio.html)
+    так, але під тегом нічого немає → Трійка · порожній (trio-empty.html)
     ні  → Трійка · помилка (trio-error.html)
 -->
 <html lang="uk">
@@ -22,6 +23,7 @@
   <nav class="states" aria-label="Стани екрана Трійка">
     <ul>
       <li><a href="trio.html">Робочий вигляд</a></li>
+      <li><a href="trio-empty.html">Порожній</a></li>
       <li><a href="trio-error.html">Помилка</a></li>
       <li><span aria-current="page">Завантаження</span></li>
     </ul>
@@ -59,7 +61,18 @@
         <ul>
           <li><a href="board.html" aria-current="true">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>
@@ -79,6 +92,7 @@
       <h2>Далі за flow</h2>
       <ul>
         <li>Трійку зібрано: <a href="trio.html">Трійка</a></li>
+        <li>Зібрано, але під увімкненим тегом варіантів немає: <a href="trio-empty.html">Трійка · порожній</a></li>
         <li>Не зібрано: <a href="trio-error.html">Трійка · помилка</a></li>
         <li>«Назад», не чекаючи: <a href="board.html">Дошка</a></li>
       </ul>
