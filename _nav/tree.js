@@ -82,6 +82,16 @@ window.NAV_TREE = [
         { title: "Помилка", path: "wireframes/backup-error.html" },
         { title: "Завантаження", path: "wireframes/backup-loading.html" },
         { title: "Успіх", path: "wireframes/backup-success.html" }
+      ] },
+      { title: "Вхід", path: "wireframes/login.html", pages: [
+        { title: "Помилка", path: "wireframes/login-error.html" },
+        { title: "Завантаження", path: "wireframes/login-loading.html" },
+        { title: "Успіх", path: "wireframes/login-success.html" }
+      ] },
+      { title: "Акаунт", path: "wireframes/account.html", pages: [
+        { title: "Помилка", path: "wireframes/account-error.html" },
+        { title: "Завантаження", path: "wireframes/account-loading.html" },
+        { title: "Успіх", path: "wireframes/account-success.html" }
       ] }
     ] }
   ] }

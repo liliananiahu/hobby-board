@@ -95,6 +95,24 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Резервна копія · експорт готовий", page: "wireframes/backup-success.html" },
     { node: "Резервна копія · не вдалося створити файл", page: "wireframes/backup-error.html" },
     { node: "Резервна копія · файл не підійшов, каталог не змінився", page: "wireframes/backup-error.html#file" },
-    { node: "Резервна копія · імпорт обірвався, каталог лишився, як був", page: "wireframes/backup-error.html#import" }
+    { node: "Резервна копія · імпорт обірвався, каталог лишився, як був", page: "wireframes/backup-error.html#import" },
+    { node: "Вхід", page: "wireframes/login.html" },
+    { node: "Акаунт", page: "wireframes/account.html" },
+    { node: "Вхід · пошта не схожа на адресу", page: "wireframes/login-error.html#mail" },
+    { node: "Вхід · надсилаємо код", page: "wireframes/login-loading.html" },
+    { node: "Вхід · код не надіслано, пошта лишається в полі", page: "wireframes/login-error.html" },
+    { node: "Вхід · код надіслано, поле для коду", page: "wireframes/login-success.html" },
+    { node: "Вхід · перевіряємо код", page: "wireframes/login-loading.html#check" },
+    { node: "Вхід · код не підійшов або його не перевірено", page: "wireframes/login-error.html#code" },
+    { node: "Акаунт · об'єднуємо каталоги", page: "wireframes/account-loading.html" },
+    { node: "Акаунт · не синхронізовано, усе є на пристрої", page: "wireframes/account-error.html" },
+    { node: "Акаунт · каталог збережено в акаунті", page: "wireframes/account-success.html" },
+    { node: "Акаунт · попередження: каталог лишиться на цьому пристрої", page: "wireframes/account.html#leave" },
+    { node: "Акаунт · попередження: копія на сервері зникне назавжди", page: "wireframes/account.html#delete" },
+    { node: "Акаунт · видаляємо акаунт", page: "wireframes/account-loading.html#delete" },
+    { node: "Акаунт · не вдалося видалити, нічого не змінилось", page: "wireframes/account-error.html#delete" },
+    { node: "Дошка · вихід виконано, каталог на місці", page: "wireframes/board.html#signed-out" },
+    { node: "Дошка · акаунт видалено, каталог на місці", page: "wireframes/board.html#account-deleted" },
+    { node: "Дошка · каталог на місці", page: "wireframes/board.html#signed-out" }
   ]
 };

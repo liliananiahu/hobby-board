@@ -483,6 +483,10 @@ body {
 .device:has(#import:target) [data-without="import"],
 .device:not(:has(#variant:target)) [data-with="variant"],
 .device:has(#variant:target) [data-without="variant"],
+.device:has(#pending:target) [data-without="pending"],
+.device:has(#leave:target) [data-without="leave"],
+.device:has(#delete:target) [data-without="delete"],
+.device:not(:has(#delete:target)) [data-with="delete"],
 .device:not(:has(#title:target)) [data-with="title"],
 .device:not(:has(#added:target)) [data-with="added"] {
   display: none;

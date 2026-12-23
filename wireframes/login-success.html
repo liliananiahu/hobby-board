@@ -1,0 +1,103 @@
+<!doctype html>
+<!--
+  Вхід · успіх: код надіслано, чекаємо на нього. Основа — login.html.
+
+  flows.md, «Акаунт», «Увійти»: «Код надіслано? — так» → поле для коду
+    «Увійти»               → перевіряємо код
+    «Надіслати новий код»  → знову надсилаємо
+    «Змінити пошту»        → login.html
+  Сам вхід видно вже на екрані Акаунт: account-success.html.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вхід · успіх</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Вхід">
+    <ul>
+      <li><a href="login.html">Робочий вигляд</a></li>
+      <li><a href="login-error.html">Помилка</a></li>
+      <li><a href="login-loading.html">Завантаження</a></li>
+      <li><span aria-current="page">Успіх</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Вхід</h1>
+    </header>
+
+    <main>
+      <p class="lead" data-zone="2">Акаунт необов'язковий. З ним дошка є ще й на іншому твоєму пристрої. На нашому сервері зберігатимуться пошта й усе, що на дошці. Якщо в акаунті вже є дошка, вони об'єднаються.</p>
+      <form>
+        <div class="fields" data-zone="3">
+          <p role="status">Код надіслано на poshta@example.com. Якщо листа немає, перевір спам.</p>
+          <label for="code">Код з листа</label>
+          <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code">
+        </div>
+
+        <div class="save" data-zone="4">
+          <a href="login-loading.html#check">Увійти</a>
+        </div>
+
+        <div class="actions stack">
+          <a href="login-loading.html">Надіслати новий код</a>
+          <a href="login.html">Змінити пошту</a>
+        </div>
+      </form>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html" aria-current="page">Акаунт</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Пояснення</strong> Без змін.</li>
+      <li><strong>Код з листа</strong> Видно, на яку пошту пішов лист. iPhone може підставити код сам.</li>
+      <li><strong>Увійти</strong> Головна дія. Нижче — «Надіслати новий код» і «Змінити пошту».</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Увійти»: <a href="login-loading.html#check">перевіряємо код</a></li>
+        <li>«Надіслати новий код»: <a href="login-loading.html">надсилаємо код</a></li>
+        <li>«Змінити пошту»: <a href="login.html">Вхід</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>
