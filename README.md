@@ -19,6 +19,7 @@
 | [flows.md](flows.md) | User flows: main job, запис, теги, групи, резервна копія |
 | [ia.html](ia.html) · [на сайті](https://liliananiahu.github.io/hobby-board/ia.html) | Знімок IA однією сторінкою: дерево екранів, схеми flows, трасування |
 | [wireframes/_conventions.md](wireframes/_conventions.md) | Правила вайрфреймів: рамка, навігація, розмітка, дані, стани |
+| [wireframes/_previews.js](wireframes/_previews.js) · [_previews/shoot.mjs](wireframes/_previews/shoot.mjs) | Прев'ю вайрфреймів на схемах ia.html: вузол → сторінка й скрипт знімків |
 | [wireframes/board.html](wireframes/board.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/board.html) | Вайрфрейм головного екрана, Дошка |
 | [wireframes/trio.html](wireframes/trio.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/trio.html) | Вайрфрейм екрана Трійка |
 | [wireframes/variant.html](wireframes/variant.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/variant.html) | Вайрфрейм екрана Варіант |
