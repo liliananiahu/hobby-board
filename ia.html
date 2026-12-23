@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="_nav/nav.css">
 <script src="_nav/tree.js" defer></script>
 <script src="_nav/nav.js" defer></script>
+<script src="wireframes/_previews.js"></script>
 <!-- Знімок IA, зібраний із sitemap.md і flows.md. Зміни спершу вносимо туди, потім сюди.
      Леяут — як у personas.html, палітра теж.
      Схеми flows намальовано за скілом diagram-design (github.com/cathrynlavery/diagram-design), світлий стиль із зеленим акцентом. -->
@@ -35,6 +36,13 @@
   --fs-h3:17px;
   --fs-h2:32px;
   --fs-h1:56px;
+  --sp-1:4px;
+  --sp-2:8px;
+  --sp-3:12px;
+  --sp-4:16px;
+  --sp-5:24px;
+  --r-pill:999px;
+  --scrim:rgba(17,17,17,.48);
 }
 .app *,.app *::before,.app *::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
@@ -232,6 +240,29 @@ tbody th{font-weight:600}
 .tw:focus-visible,.main a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media (max-width:900px){.stree ul{margin-left:4px !important}.stree ul>li{padding-left:14px}.stree ul>li::after{width:14px}.trace th:first-child{min-width:150px}}
 @media (max-width:480px){.overview,.meta{grid-template-columns:1fr}.main a.ov{min-height:0;gap:10px}}
+
+/* прев'ю вайрфреймів: кнопка на вузлі й діалог. Відповідність вузол → файл — wireframes/_previews.js */
+.wf-btn,.fv .wf-btn{display:inline-grid;place-items:center;flex:0 0 auto;width:44px;min-width:44px;height:44px;padding:0;margin:0;border:0;border-radius:var(--r-pill);background:none;color:var(--ink-2);cursor:pointer}
+.wf-btn>span{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--hair);border-radius:var(--r-pill);background:var(--card)}
+.wf-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.wf-btn:hover>span{border-color:var(--ink-2);color:var(--ink)}
+.wf-btn:focus-visible,.fv .wf-btn:focus-visible{outline:none}
+.wf-btn:focus-visible>span{outline:2px solid var(--accent);outline-offset:2px}
+.nh .wf-btn{margin:calc(-1*var(--sp-2)) calc(-1*var(--sp-3)) calc(-1*var(--sp-2)) 0}
+.wf-layer{position:absolute;inset:0;pointer-events:none}
+.wf-layer .wf-btn{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
+.wf-dlg{width:min(440px,calc(100vw - 2*var(--sp-5)));max-width:none;max-height:calc(100dvh - 2*var(--sp-5));padding:0;border:0;border-radius:var(--r);background:var(--card);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:var(--fs-body);overflow:hidden}
+.wf-dlg[open]{display:flex;flex-direction:column}
+.wf-dlg::backdrop{background:var(--scrim)}
+.wf-dlg-h{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5);border-bottom:1px solid var(--hair-2)}
+.wf-dlg-h h2{flex:1;margin:0;font-size:var(--fs-h3);line-height:1.3;font-weight:600}
+.wf-dlg .wf-x>span{border-color:transparent;background:none}
+.wf-dlg-b{flex:1 1 auto;min-height:0;overflow:auto;padding:var(--sp-4);background:var(--bg)}
+.wf-dlg-b img{display:block;width:100%;max-width:390px;height:auto;margin:0 auto;border:1px solid var(--hair);background:var(--card)}
+.wf-dlg-a{display:block;padding:var(--sp-3) var(--sp-5);border-top:1px solid var(--hair-2);color:var(--accent);font-weight:500;text-underline-offset:2px}
+.wf-dlg-a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:600px){.wf-dlg{width:100vw;height:100dvh;max-height:none;margin:0;border-radius:0}}
+@media print{.wf-btn,.wf-layer{display:none}}
 </style>
 </head>
 <body data-root="./">
@@ -1298,7 +1329,7 @@ function readGraph(svg){
     if(e) e.els.push(...els);
   });
   nodes.forEach(n=>n.els.forEach(el=>el.classList.add('fv-node')));
-  return {nodes,edges,focus:null};
+  return svg.fvGraph={nodes,edges,focus:null};
 }
 // Фокус на шляху: предки й нащадки вузла за суцільними стрілками. Пунктир — це повернення назад,
 // за ним не йдемо (інакше цикли відкрили б усю схему), але показуємо, якщо обидва його кінці видимі.
@@ -1360,7 +1391,7 @@ document.querySelectorAll('.fv').forEach(fv=>{
     zoom(c.k*Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*.01),e.clientX-r.left,e.clientY-r.top);
   },{passive:false});
   const pts=new Map(); let gap=0, from=null, moved=false;
-  v.addEventListener('pointerdown',e=>{ if(e.button) return; v.setPointerCapture(e.pointerId); if(pts.size) moved=true; else { from=e; moved=false; } pts.set(e.pointerId,e); gap=0; v.classList.add('drag'); });
+  v.addEventListener('pointerdown',e=>{ if(e.button||e.target.closest('.wf-btn')) return; v.setPointerCapture(e.pointerId); if(pts.size) moved=true; else { from=e; moved=false; } pts.set(e.pointerId,e); gap=0; v.classList.add('drag'); });
   v.addEventListener('pointermove',e=>{
     const o=pts.get(e.pointerId); if(!o) return; pts.set(e.pointerId,e);
     if(Math.hypot(e.clientX-from.clientX,e.clientY-from.clientY)>4) moved=true;
@@ -1378,7 +1409,7 @@ document.querySelectorAll('.fv').forEach(fv=>{
     const node=hit&&c.g.nodes.find(n=>n.els.includes(hit));
     focusPath(c.g,node&&node!==c.g.focus?node:null);
   });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') Object.values(st).forEach(x=>{ if(x.g.focus) focusPath(x.g,null); }); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!document.querySelector('dialog[open]')) Object.values(st).forEach(x=>{ if(x.g.focus) focusPath(x.g,null); }); });
   v.addEventListener('keydown',e=>{
     if(e.ctrlKey||e.metaKey||e.altKey) return;
     const m={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[e.key];
@@ -1386,6 +1417,8 @@ document.querySelectorAll('.fv').forEach(fv=>{
     else if(e.key==='+'||e.key==='=') zoom(c.k*1.25); else if(e.key==='-') zoom(c.k/1.25); else if(e.key==='0') one(); else return;
     e.preventDefault();
   });
+  // Фокус на кнопці прев'ю прокручує .fv-v, щоб показати її. Перекладаємо прокрутку в зсув схеми.
+  v.addEventListener('scroll',()=>{ c.x-=v.scrollLeft; c.y-=v.scrollTop; v.scrollLeft=v.scrollTop=0; draw(); });
   // Навігатор звужує сторінку, тож перший кадр малюємо, коли відома ширина, і тримаємо центр при зміні.
   let W=0;
   new ResizeObserver(()=>{ const n=v.clientWidth; if(!n) return; if(!c.k) one(); else { c.x+=(n-W)/2; draw(); } W=n; }).observe(v);
@@ -1403,6 +1436,77 @@ document.querySelectorAll('.fv').forEach(fv=>{
   window.addEventListener('scroll',spy,{passive:true});
   spy();
 }
+</script>
+<script>
+// Прев'ю вайрфреймів: кнопка на вузлі карти екранів і flows, яким wireframes/_previews.js дає файл.
+// Чекаємо DOMContentLoaded, бо назви екранів беремо з _nav/tree.js, а він підключений з defer.
+document.addEventListener('DOMContentLoaded',()=>{
+  const data=window.WIREFRAME_PREVIEWS; if(!data) return;
+  const S=data.strings, rows=new Map(data.nodes.map(r=>[r.node,r.page]));
+  const root=new URL(document.body.dataset.root||'./',location.href), url=p=>new URL(p,root).href;
+  // Назва з навігатора: стан вкладено в екран, тож «Дошка · Завантаження».
+  function title(page){
+    let t=null;
+    (function walk(list,parent){ (list||[]).forEach(x=>{
+      if(x.path===page) t=parent&&parent.path?parent.title+' · '+x.title:x.title;
+      walk(x.pages,x.path?x:parent);
+    }); })(window.NAV_TREE);
+    return t;
+  }
+  const icon={
+    eye:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="2"/></svg>',
+    x:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>'
+  };
+
+  const dlg=document.createElement('dialog');
+  dlg.className='wf-dlg'; dlg.setAttribute('aria-labelledby','wf-dlg-t');
+  dlg.innerHTML='<div class="wf-dlg-h"><h2 id="wf-dlg-t"></h2><button type="button" class="wf-btn wf-x"><span>'+icon.x+'</span></button></div><div class="wf-dlg-b"><img alt=""></div><a class="wf-dlg-a"></a>';
+  const [dh,dx,img,da]=['h2','.wf-x','img','a'].map(q=>dlg.querySelector(q));
+  dx.setAttribute('aria-label',S.close); da.textContent=S.open;
+  document.body.append(dlg);
+  let opener=null;
+  dx.addEventListener('click',()=>dlg.close());
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',()=>{ if(opener) opener.focus(); opener=null; });
+
+  function button(page){
+    const name=title(page)||page, b=document.createElement('button');
+    b.type='button'; b.className='wf-btn'; b.dataset.page=page;
+    b.setAttribute('aria-label',S.button+': '+name); b.setAttribute('aria-haspopup','dialog');
+    b.innerHTML='<span>'+icon.eye+'</span>';
+    b.addEventListener('click',e=>{
+      e.stopPropagation();
+      opener=b; dh.textContent=name; da.href=url(page);
+      img.src=url(page.replace(/([^/]+)\.html$/,'_previews/$1.png')); img.alt=S.image+': '+name;
+      dlg.showModal(); dlg.querySelector('.wf-dlg-b').scrollTop=0; dx.focus();
+    });
+    return b;
+  }
+
+  // Карта екранів: вузол підписано назвою екрана.
+  document.querySelectorAll('.stree .node').forEach(n=>{
+    const page=rows.get(n.querySelector('h4').textContent.trim());
+    if(page) n.querySelector('.nh').append(button(page));
+  });
+
+  // Flows: плашка типу, назва, підпис. Екран шукаємо за назвою, стан — за «назва · підпис».
+  document.querySelectorAll('.fv-p').forEach(p=>{
+    const svg=p.querySelector('svg'), g=svg.fvGraph; if(!g) return;
+    const box=svg.viewBox.baseVal, layer=document.createElement('div');
+    layer.className='wf-layer';
+    g.nodes.forEach(n=>{
+      if(!n.els.some(el=>el.hasAttribute('fill-opacity'))) return;
+      const [tag,name,...sub]=n.els.filter(el=>el.tagName==='text').map(el=>el.textContent.trim());
+      const page=rows.get(tag==='ЕКРАН'?name:name+' · '+sub.join(' '));
+      if(!page) return;
+      const b=button(page);
+      b.style.left=(n.b.x+n.b.width)/box.width*100+'%';
+      b.style.top=n.b.y/box.height*100+'%';
+      layer.append(b); n.els.push(b);
+    });
+    if(layer.children.length) p.append(layer);
+  });
+});
 </script>
 </body>
 </html>
