@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Дошка · завантаження: читаємо дошку з пристрою. Основа — board.html.
+
+  flows.md, main job: тап по іконці → Дошка · loading → «Дошку прочитано?»
+    так → Дошка (board.html) або порожня (board-empty.html)
+    ні  → помилка (board-error.html)
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дошка · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Дошка">
+    <ul>
+      <li><a href="board.html">Робочий вигляд</a></li>
+      <li><a href="board-empty.html">Порожній</a></li>
+      <li><a href="board-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <h1>Дошка</h1>
+    </header>
+
+    <main>
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <ul class="chips" aria-hidden="true">
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+          <li><span class="stub"></span></li>
+        </ul>
+      </aside>
+
+      <div class="groups">
+        <section data-zone="3" aria-labelledby="known">
+          <h2 id="known">Перевірене</h2>
+          <ul aria-hidden="true">
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+          </ul>
+        </section>
+
+        <section data-zone="4" aria-labelledby="try">
+          <h2 id="try">Хочу спробувати</h2>
+          <ul aria-hidden="true">
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+            <li><span class="stub"></span></li>
+          </ul>
+        </section>
+
+        <div class="state" role="status">
+          <p>Відкриваємо дошку…</p>
+        </div>
+      </div>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="page">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
+      <li><strong>Чипи тегів</strong> Сірі заглушки на місці чипів. Натиснути їх не можна.</li>
+      <li><strong>Перевірене</strong> Назва групи вже є, на місці дій — заглушки того самого розміру, що й картки. Їхня кількість умовна.</li>
+      <li><strong>Хочу спробувати</strong> Так само. Під обома групами — короткий текст, що відбувається. Дії тут немає: стан минає сам і веде в робочий вигляд, порожній або помилку.</li>
+      <li><strong>Глобальна навігація</strong> Без змін. Записати можна, не чекаючи, доки дошка відкриється.</li>
+    </ol>
+  </aside>
+
+</body>
+</html>

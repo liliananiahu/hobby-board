@@ -27,7 +27,11 @@ window.NAV_TREE = [
   ] },
   { branch: "Екрани", pages: [
     { section: "Вибір", pages: [
-      { title: "Дошка", path: "wireframes/board.html" }
+      { title: "Дошка", path: "wireframes/board.html", pages: [
+        { title: "Порожній", path: "wireframes/board-empty.html" },
+        { title: "Помилка", path: "wireframes/board-error.html" },
+        { title: "Завантаження", path: "wireframes/board-loading.html" }
+      ] }
     ] }
   ] }
 ];

@@ -149,6 +149,41 @@ body {
   font-size: 13px;
 }
 
+/* Зона чипів тримає висоту й тоді, коли чипів немає */
+.device main > aside {
+  min-height: 44px;
+}
+
+/* Стан екрана: повідомлення й вихід під обома групами */
+.device .state {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.device .state a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-line);
+}
+
+/* Заглушки завантаження */
+.device .stub {
+  display: block;
+  min-height: 72px;
+  background: var(--w-fill);
+}
+
+.device .chips .stub {
+  width: 80px;
+  min-height: 44px;
+}
+
 /* Глобальна навігація: таб-бар */
 .device > footer {
   position: sticky;
@@ -172,6 +207,34 @@ body {
 
 .device > footer [aria-current] {
   background: var(--w-fill);
+  font-weight: 700;
+}
+
+/* Перемикач станів над рамкою, поза продуктом */
+.states {
+  flex: 1 0 100%;
+  color: var(--w-mute);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+.states ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.states :is(a, span) {
+  display: block;
+  padding: 8px 0;
+  color: inherit;
+}
+
+.states [aria-current] {
+  color: var(--w-ink);
   font-weight: 700;
 }
 
