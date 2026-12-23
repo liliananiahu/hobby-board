@@ -15,6 +15,9 @@
 | [personas.md](personas.md) | Чотири персони за поведінкою, primary — «Закладки без повернення» |
 | [jtbd.md](jtbd.md) | Jobs to be done: main job, related, emotional, social, гіпотези й матриця |
 | [personas.html](personas.html) · [на сайті](https://liliananiahu.github.io/hobby-board/personas.html) | Персони, ієрархія jobs і JTBD-матриця однією сторінкою |
+| [sitemap.md](sitemap.md) | Карта сайту: сутності, реєстр екранів, навігація, матриця «jobs × екрани» |
+| [flows.md](flows.md) | User flows: main job, запис, теги, групи, резервна копія |
+| [ia.html](ia.html) · [на сайті](https://liliananiahu.github.io/hobby-board/ia.html) | Знімок IA однією сторінкою: дерево екранів, схеми flows, трасування |
 | [research/](research/) | Дослідження |
 | [research/research.md](research/research.md) | Висновки ресерчу: конкуренти, бенчмарк, патерни, висновки (кроки 03–06) |
 | [research/research.html](research/research.html) · [на сайті](https://liliananiahu.github.io/hobby-board/research/research.html) | Те саме однією сторінкою: таблиці порівняння й скріни |

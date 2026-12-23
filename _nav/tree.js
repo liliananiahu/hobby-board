@@ -19,5 +19,8 @@ window.NAV_TREE = [
   ] },
   { branch: "Персони", pages: [
     { title: "Персони і jobs", path: "personas.html" }
+  ] },
+  { branch: "Структура", pages: [
+    { title: "Карта, flows і трасування", path: "ia.html" }
   ] }
 ];

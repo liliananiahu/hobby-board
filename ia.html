@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карта, flows і трасування · HobbyBoard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_nav/nav.css">
+<script src="_nav/tree.js" defer></script>
+<script src="_nav/nav.js" defer></script>
+<!-- Знімок IA, зібраний із sitemap.md і flows.md. Зміни спершу вносимо туди, потім сюди.
+     Леяут — як у personas.html, палітра темна. Кольори classDef у схемах підібрано під темне тло. -->
+<style>
+:root{
+  color-scheme:dark;
+  --accent:#8FB4FF;
+  --accent-bg:#18233B;
+  --warn:#F0C35A;
+  --warn-bg:#33290F;
+  --bg:#111214;
+  --card:#1A1C1F;
+  --ink:#F1F0EC;
+  --ink-2:#C4C3BF;
+  --ink-3:#96969A;
+  --hair:#3A3C41;
+  --hair-2:#292B2F;
+  --tint:#24262A;
+  --r:16px;
+  --fs-body:14px;
+  --fs-small:12px;
+  --fs-label:11px;
+  --fs-h3:17px;
+  --fs-h2:32px;
+  --fs-h1:56px;
+}
+.app *,.app *::before,.app *::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--bg)}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;font-size:var(--fs-body);line-height:1.55;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+.app h1,.app h2,.app h3,.app h4,.app p,.app ul,.app ol,.app figure,.app table{margin:0;padding:0}
+.app a{color:inherit}
+.main a{text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+.main a:hover{text-decoration-color:var(--ink)}
+b,strong{font-weight:600}
+code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--hair-2);padding:1px 5px;border-radius:4px}
+
+.app{display:grid;grid-template-columns:minmax(0,1fr) 232px;min-height:100vh}
+.main{padding:48px 56px 120px;max-width:1080px;width:100%;justify-self:center}
+.toc{position:sticky;top:0;height:100vh;overflow-y:auto;padding:48px 24px 40px 8px}
+.toc-t{font-size:var(--fs-label);color:var(--ink-3);margin-bottom:12px}
+.toc ol{list-style:none}
+.toc li a{display:block;font-size:12px;line-height:1.35;color:var(--ink-3);padding:4px 0 4px 12px;border-left:1px solid var(--hair);text-decoration:none}
+.toc li.l2 a{color:var(--ink-2);font-weight:500;margin-top:8px}
+.toc li.l3 a{padding-left:22px}
+.toc li a:hover{color:var(--ink)}
+.toc li a.on{color:var(--ink);border-left-color:var(--ink)}
+
+.crumb{font-size:var(--fs-small);color:var(--ink-3);margin-bottom:28px}
+.crumb b{color:var(--ink);font-weight:500}
+.main h1{font-size:var(--fs-h1);line-height:1;font-weight:500;letter-spacing:-.04em;margin-bottom:24px !important;max-width:760px}
+.lead{font-size:16px;line-height:1.5;color:var(--ink-2);max-width:620px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:14px;border-top:1px solid var(--ink)}
+.meta-k{font-size:var(--fs-label);color:var(--ink-3);margin-bottom:4px}
+.meta-v{font-size:13px;font-weight:500}
+.overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:28px}
+.main a.ov{background:var(--card);border-radius:var(--r);padding:16px 16px 18px;display:flex;flex-direction:column;gap:28px;min-height:148px;transition:transform .15s;text-decoration:none}
+.ov:hover{transform:translateY(-2px)}
+.ov .n{font-size:var(--fs-label);color:var(--ink-3)}
+.ov .t{font-size:14px;font-weight:600;line-height:1.3;margin-top:6px}
+.ov .d{font-size:12px;color:var(--ink-3);line-height:1.4;margin-top:auto}
+
+.sec{padding-top:88px}
+.sec-head{display:grid;grid-template-columns:72px 1fr auto;align-items:baseline;border-top:1px solid var(--ink);padding-top:12px;font-size:var(--fs-small)}
+.sec-head .num{font-weight:500}
+.sec-head .r{color:var(--ink-3)}
+.main h2{font-size:var(--fs-h2);line-height:1.08;font-weight:500;letter-spacing:-.03em;margin:32px 0 16px !important;max-width:680px}
+.main h3{font-size:var(--fs-h3);line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:56px 0 10px !important}
+.main h4{font-size:14px;font-weight:600;margin-bottom:6px}
+.main p{max-width:680px}
+.main p + p{margin-top:10px !important}
+.thesis{font-size:var(--fs-body);line-height:1.6;color:var(--ink);max-width:680px}
+.thesis + .thesis{margin-top:8px !important}
+
+.aside{display:grid;grid-template-columns:16px 1fr;gap:10px;margin-top:14px;font-size:var(--fs-small);line-height:1.5;color:var(--ink-3);max-width:680px}
+.aside svg{width:16px;height:16px;fill:none;stroke:var(--ink-3);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.aside b{font-weight:600;color:var(--ink-2)}
+.aside code{background:transparent;padding:0;color:var(--ink-2)}
+
+.cmp{margin-top:24px;background:var(--card);color:var(--ink);border-radius:var(--r);padding:6px 20px}
+.cmp + .cmp{margin-top:10px}
+.cmp + .aside{margin-top:16px}
+.aside + .cmp{margin-top:16px}
+.cmp-t{font-size:var(--fs-small);color:var(--ink-3);padding:12px 0 2px}
+.cmp-row{display:grid;grid-template-columns:72px 1fr;gap:16px;padding:12px 0;align-items:baseline}
+.cmp-row + .cmp-row{border-top:1px solid var(--hair-2)}
+.cmp-k{font-size:var(--fs-small);color:var(--ink-3)}
+.cmp.w .cmp-row{grid-template-columns:170px 1fr}
+.cmp.n .cmp-row{grid-template-columns:28px 1fr}
+.cmp .kb{font-weight:600;font-size:var(--fs-body);color:var(--ink)}
+.cmp .cmp-k{display:flex;align-items:baseline;gap:8px}
+.nd{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;display:inline-grid;place-items:center;font-size:10px;font-weight:600;transform:translateY(2px)}
+.cmp .sub{font-size:var(--fs-small);color:var(--ink-3);margin-top:4px}
+.cmp .sub b{color:var(--ink-2)}
+.cmp .g{color:var(--ink-3)}
+.ref{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-3);background:none;padding:0;white-space:normal}
+
+/* таблиці */
+.tw{margin-top:16px;background:var(--card);border-radius:var(--r);overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.5}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--hair-2)}
+tr:last-child>*{border-bottom:0}
+thead th{font-size:var(--fs-label);color:var(--ink-3);font-weight:500;white-space:nowrap}
+tbody th{font-weight:600}
+.matrix{min-width:1120px}
+.matrix td{min-width:180px}
+.matrix tbody th,.matrix thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);min-width:120px;box-shadow:inset -1px 0 0 var(--hair-2)}
+.who td:first-child,.who th{white-space:nowrap}
+.scores{min-width:680px}
+.scores td{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scores thead th{text-align:center;white-space:normal}
+.scores thead th:first-child{text-align:left}
+.scores .ours{background:var(--tint)}
+.scores tr.avg>*{font-weight:600;border-top:1px solid var(--ink)}
+.scores .nd-v{color:var(--ink-3);font-size:12px;white-space:normal}
+.scores sup{color:var(--ink-3);font-size:10px;margin-left:2px}
+.tw-note{margin-top:10px;font-size:var(--fs-small);color:var(--ink-3);max-width:680px}
+
+/* списки й джерела */
+.ul{list-style:none;max-width:680px;margin-top:10px !important}
+.ul li{position:relative;padding-left:16px;margin-top:6px}
+.ul li::before{content:"";position:absolute;left:2px;top:.7em;width:5px;height:5px;border-radius:50%;background:var(--ink-3)}
+.src{margin-top:64px;padding-top:12px;border-top:1px solid var(--ink);font-size:var(--fs-small);color:var(--ink-3);display:grid;grid-template-columns:72px 1fr}
+.src-l{font-size:13px;color:var(--ink-2)}
+.src-l li{margin-top:4px}
+.src-l a{word-break:break-word}
+
+@media (max-width:1240px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .toc{display:none}
+}
+@media (max-width:900px){
+  .main{padding:40px 20px 80px}
+  .main h1{font-size:40px}
+  .main h2{font-size:26px}
+  .overview,.meta{grid-template-columns:1fr 1fr}
+  .cmp-row,.cmp.w .cmp-row{grid-template-columns:1fr;gap:2px}
+  .cmp.n .cmp-row{grid-template-columns:28px 1fr}
+  .src{grid-template-columns:1fr;gap:6px}
+}
+
+/* позначки */
+.q,.hyp,.pri,.secd{display:inline-block;font-size:11px;line-height:1.35;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.q{font-family:'JetBrains Mono',monospace;font-weight:400;color:var(--ink);border:1px dashed var(--ink-3)}
+.hyp{color:var(--warn);background:var(--warn-bg);border:1px solid #E6CF94}
+.pri{color:#111214;background:var(--accent);border:1px solid var(--accent)}
+.secd{color:var(--ink-3);border:1px solid var(--hair);font-weight:500}
+
+
+/* навігатор на темній сторінці: лише кольори, _nav/nav.css не змінено */
+html .hbnav{--hbnav-bg:#111214;--hbnav-card:#24262A;--hbnav-ink:#F1F0EC;--hbnav-ink-3:#96969A;--hbnav-hair:#3A3C41}
+html .hbnav .hbnav-mark{color:#111214}
+html .hbnav .hbnav-link:not([aria-current]):hover{background:#1A1C1F}
+
+/* дерево екранів */
+.stree,.stree ul{list-style:none;margin:0;padding:0}
+.stree{margin-top:24px !important}
+.stree ul{margin-left:18px !important}
+.stree>li+li{margin-top:28px}
+.stree ul>li{position:relative;padding:10px 0 0 26px}
+.stree ul>li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:1px solid var(--hair)}
+.stree ul>li:last-child::before{bottom:auto;height:34px}
+.stree ul>li::after{content:"";position:absolute;left:0;top:34px;width:26px;border-top:1px solid var(--hair)}
+.entry{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.entry b{font-size:17px}
+.entry span{font-size:var(--fs-small);color:var(--ink-3)}
+.node{position:relative;background:var(--card);border:1px solid var(--hair-2);border-radius:12px;padding:13px 16px;max-width:680px}
+.node.is-main{border-color:var(--accent);background:var(--accent-bg)}
+.nh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.main .nh h4{margin:0;font-size:15px}
+.nh code{margin-left:auto}
+.node p{font-size:13px;color:var(--ink-2);margin-top:3px}
+.nf{display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;margin-top:10px}
+.how,.cl{font-size:var(--fs-small);color:var(--ink-3)}
+.chips{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.cl{margin-right:4px}
+.main .chip{font-size:11px;line-height:1.35;color:var(--ink-2);border:1px solid var(--hair);border-radius:999px;padding:1px 7px;text-decoration:none}
+.main .chip.c1{color:var(--accent);border-color:var(--accent)}
+
+/* flows */
+.flow{padding-top:8px}
+.flow blockquote{margin:0 0 12px;padding-left:14px;border-left:2px solid var(--hair);color:var(--ink-2);max-width:680px}
+.note{font-size:var(--fs-small);color:var(--ink-3)}
+.note b{color:var(--ink-2)}
+.main .subf{margin:28px 0 0}
+.lg{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-size:var(--fs-small);color:var(--ink-2)}
+.lg span{display:inline-flex;align-items:center;gap:8px}
+.lg i{width:22px;height:14px;border-radius:4px;border:1px solid}
+.dg{margin-top:16px;background:var(--card);border:1px solid var(--hair-2);border-radius:var(--r);overflow:hidden}
+.dg-bar[hidden]{display:none !important}
+.dg-bar{display:flex;justify-content:flex-end;padding:10px 12px;border-bottom:1px solid var(--hair-2)}
+.dg-bar button{font:inherit;font-size:12px;color:var(--ink-2);background:none;border:1px solid var(--hair);border-radius:999px;padding:4px 12px;cursor:pointer}
+.dg-bar button:hover{color:var(--ink);border-color:var(--ink-3)}
+.dg-v{overflow:auto;padding:20px}
+.dg-v svg{display:block;margin:0 auto;height:auto}
+.dg:not(.fit) .dg-v:has(svg){max-height:85vh}
+.mmd{margin:0;font:11.5px/1.5 'JetBrains Mono',monospace;color:var(--ink-3);white-space:pre-wrap}
+.dg-e{color:var(--warn);font-size:12px;margin-bottom:12px !important}
+
+/* трасування */
+.trace{min-width:820px}
+.trace td,.trace thead th:not(:first-child){padding-left:7px;padding-right:7px}
+.trace td,.trace thead th{text-align:center;vertical-align:middle}
+.trace th:first-child{text-align:left;position:sticky;left:0;z-index:1;background:var(--card);min-width:200px;box-shadow:inset -1px 0 0 var(--hair-2)}
+.trace tbody th{font-weight:400}
+.trace .x{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.trace .ob,.trace tr.ob>*{background:var(--warn-bg)}
+.trace thead th.ob{color:var(--warn)}
+.orp{display:inline-block;font-size:11px;line-height:1.35;font-weight:600;padding:1px 7px;margin-left:8px;border-radius:999px;white-space:nowrap;color:var(--warn);border:1px solid #7A6226}
+.trace thead .orp{display:table;margin:4px auto 0}
+.dg-v:focus-visible,.tw:focus-visible,.main a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:900px){.stree ul{margin-left:4px !important}.stree ul>li{padding-left:14px}.stree ul>li::after{width:14px}.trace th:first-child{min-width:150px}}
+@media (max-width:480px){.overview,.meta{grid-template-columns:1fr}.main a.ov{min-height:0;gap:10px}}
+</style>
+</head>
+<body data-root="./">
+<div class="app">
+
+<main class="main">
+  <div class="crumb">Структура / <b>Карта, flows і трасування</b></div>
+  <h1>Карта, flows і трасування</h1>
+  <p class="lead">Знімок інформаційної архітектури HobbyBoard: які є екрани, як людина ними йде і який job кожен з них закриває.</p>
+  <div class="meta">
+    <div><div class="meta-k">Дата знімка</div><div class="meta-v">23.12.2026</div></div>
+    <div><div class="meta-k">Джерело</div><div class="meta-v"><a href="sitemap.md">sitemap.md</a> · <a href="flows.md">flows.md</a></div></div>
+  </div>
+  <div class="overview" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+    <a class="ov" href="#s1"><div><div class="n">01</div><div class="t">Карта екранів</div></div><div class="d">9 екранів, 3 пункти навігації</div></a>
+    <a class="ov" href="#s2"><div><div class="n">02</div><div class="t">Flows</div></div><div class="d">7 flows, 8 схем</div></a>
+    <a class="ov" href="#s3"><div><div class="n">03</div><div class="t">Трасування</div></div><div class="d">Jobs × екрани, сироти підсвічено</div></a>
+  </div>
+
+  <section class="sec" id="s1">
+    <div class="sec-head"><span class="num">01.</span><span></span><span class="r"><a href="sitemap.md">sitemap.md</a></span></div>
+    <h2>Карта екранів</h2>
+    <p class="thesis">Дерево йде за навігацією: з якого пункту таб-бару людина потрапляє на екран. Кліки рахуємо від Дошки. Біля екрана вказано його майбутній файл і jobs, які він закриває. Самих екранів ще немає.</p>
+    <ul class="stree"><li><div class="entry"><b>Дошка</b><span>пункт таб-бару, відкривається першим</span></div><ul><li><div class="node is-main"><div class="nh"><h4>Дошка</h4><span class="pri">головний</span><code>board.html</code></div><p>Обидві групи дій рівноцінно, вхід у запис одним тапом</p><div class="nf"><span class="how">0 кліків</span><span class="chips"><span class="cl">Job</span><a class="chip c1" href="personas.html#main-job">Main</a><a class="chip" href="personas.html#R7">R7</a><a class="chip" href="personas.html#R3">R3</a><a class="chip" href="personas.html#R5">R5</a><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a><a class="chip" href="personas.html#R1">R1</a><a class="chip" href="personas.html#E3">E3</a><a class="chip" href="personas.html#E1">E1</a></span></div></div><ul><li><div class="node"><div class="nh"><h4>Трійка</h4><code>trio.html</code></div><p>1–3 варіанти з вибраної дії, «Інші три»</p><div class="nf"><span class="how">1 клік: тап по дії з варіантами</span><span class="chips"><span class="cl">Job</span><a class="chip c1" href="personas.html#main-job">Main</a><a class="chip" href="personas.html#R6">R6</a><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a><a class="chip" href="personas.html#R7">R7</a><a class="chip" href="personas.html#R1">R1</a><a class="chip" href="personas.html#E1">E1</a></span></div></div><ul><li><div class="node"><div class="nh"><h4>Варіант</h4><code>variant.html</code></div><p>Картка варіанта. Тут вибір закінчується</p><div class="nf"><span class="how">2 кліки: тап по варіанту</span><span class="chips"><span class="cl">Job</span><a class="chip c1" href="personas.html#main-job">Main</a><a class="chip" href="personas.html#R2">R2</a><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a></span></div></div></li></ul></li><li><div class="node"><div class="nh"><h4>Дія</h4><code>action.html</code></div><p>Зміст дії, її варіанти, тип, теги. Без активних варіантів це кінець вибору</p><div class="nf"><span class="how">1 клік: тап по дії без варіантів. 2 кліки: назва дії в Трійці</span><span class="chips"><span class="cl">Job</span><a class="chip c1" href="personas.html#main-job">Main</a><a class="chip" href="personas.html#R1">R1</a><a class="chip" href="personas.html#R2">R2</a><a class="chip" href="personas.html#R3">R3</a><a class="chip" href="personas.html#R5">R5</a><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a><a class="chip" href="personas.html#E1">E1</a><a class="chip" href="personas.html#E4">E4</a></span></div></div></li></ul></li></ul></li><li><div class="entry"><b>Записати</b><span>пункт таб-бару на кожному екрані, крім самого Запису</span></div><ul><li><div class="node"><div class="nh"><h4>Запис</h4><code>capture.html</code></div><p>Поле назви, готове до вставлення. Досить назви або посилання</p><div class="nf"><span class="how">1 клік. Новий варіант: 2 кліки, через «Додати варіант» у Трійці чи Дії</span><span class="chips"><span class="cl">Job</span><a class="chip" href="personas.html#R1">R1</a><a class="chip" href="personas.html#R2">R2</a><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a><a class="chip" href="personas.html#E4">E4</a></span></div></div></li></ul></li><li><div class="entry"><b>Ще</b><span>пункт таб-бару: меню, а не екран</span></div><ul><li><div class="node"><div class="nh"><h4>Виконано</h4><code>done.html</code></div><p>Одноразові дії й варіанти, без лічби</p><div class="nf"><span class="how">2 кліки</span><span class="chips"><span class="cl">Job</span><a class="chip" href="personas.html#R3">R3</a></span></div></div></li><li><div class="node"><div class="nh"><h4>Архів</h4><code>archive.html</code></div><p>Виключені дії разом з варіантами</p><div class="nf"><span class="how">2 кліки</span><span class="chips"><span class="cl">Job</span><a class="chip" href="personas.html#E3">E3</a></span></div></div></li><li><div class="node"><div class="nh"><h4>Теги</h4><span class="secd">secondary</span><code>tags.html</code></div><p>Створити, перейменувати, видалити свої теги</p><div class="nf"><span class="how">2 кліки</span><span class="chips"><span class="cl">Job</span><a class="chip" href="personas.html#R4">R4</a><a class="chip" href="personas.html#S1">S1</a><a class="chip" href="personas.html#E4">E4</a></span></div></div></li><li><div class="node"><div class="nh"><h4>Резервна копія</h4><code>backup.html</code></div><p>Експорт, імпорт і блок «Приватність»</p><div class="nf"><span class="how">2 кліки: пункт «Резервна копія» або «Приватність»</span><span class="chips"><span class="cl">Job</span><a class="chip" href="personas.html#E3">E3</a></span></div></div></li></ul></li></ul>
+  </section>
+
+  <section class="sec" id="s2">
+    <div class="sec-head"><span class="num">02.</span><span></span><span class="r"><a href="flows.md">flows.md</a></span></div>
+    <h2>Flows</h2>
+    <p class="thesis">Прямокутник — екран або його стан, ромб — розвилка, підпис на стрілці — тап. Опис розвилок, станів і кінців — у <a href="flows.md">flows.md</a>.</p>
+    <div class="lg"><span><i style="background:#3A3112;border-color:#D9B23A"></i>loading</span><span><i style="background:#2E3036;border-color:#8D929C"></i>empty</span><span><i style="background:#43201F;border-color:#EC7A72"></i>error</span><span><i style="background:#173524;border-color:#58BC82"></i>успіх</span><span><i style="background:#1A2D4B;border-color:#6E9FEA"></i>нейтральний кінець</span></div>
+    <article class="flow" id="f1"><h3>Main job: дістати своє у вільний час</h3><blockquote>Коли в мене з'являється вільний час, я хочу дістати щось із того, що колись мене зачепило або що я давно люблю, щоб провести цей час цікаво для себе.</blockquote><p class="note"><b>Персона й обставини:</b> П1 «Закладки без повернення» (primary). Вечір після роботи, на дивані, втомлена, телефон в одній руці. Конкурент моменту — стрічка (R7). Застосунок встановлено на початковий екран.</p><p class="note">Глибина від Дошки: 1 тап до Дії без варіантів, 2 тапи до Варіанта (<a href="sitemap.md#навігація">sitemap.md, «Навігація»</a>).</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: Main job: дістати своє у вільний час"><pre class="mmd">flowchart TD
+  Start(["Вечір після роботи: П1 на дивані, тап по іконці HobbyBoard"]) --&gt; Load["Дошка · loading: читаємо дошку з пристрою"]
+  Load --&gt; Read{"Дошку прочитано?"}
+  Read --&gt;|ні| ErrLoad["Дошка · error: не вдалося відкрити дошку"]
+  ErrLoad --&gt;|"тап «Спробувати ще раз»"| Load
+  Read --&gt;|так| Has{"На дошці є дії?"}
+  Has --&gt;|ні| EmptyBoard["Дошка · empty: дій ще немає"]
+  EmptyBoard --&gt;|"тап «Записати» в таб-барі, flow R1"| Capture["Запис"]
+  Capture --&gt;|"«Зберегти» або «Скасувати»"| Load
+  Has --&gt;|так| Board["Дошка"]
+  Board --&gt;|тап по дії| HasVar{"Є активні варіанти?"}
+  HasVar --&gt;|ні| Action["Дія"]
+  Action --&gt; FitAction{"Підходить?"}
+  FitAction --&gt;|так| WinAction(["Job закрито: людина знає, чим зайнятись, і йде робити"])
+  FitAction --&gt;|"ні, «Назад»"| Board
+  HasVar --&gt;|так| Calc["Трійка · loading: збираємо варіанти"]
+  Calc --&gt; Got{"Трійку зібрано?"}
+  Got --&gt;|ні| ErrTrio["Трійка · error: не вдалося зібрати варіанти"]
+  ErrTrio --&gt;|"тап «Спробувати ще раз»"| Calc
+  ErrTrio --&gt;|"«Назад»"| Board
+  Got --&gt;|так| Trio["Трійка"]
+  Trio --&gt; Fit{"Щось із трійки підходить?"}
+  Fit --&gt;|ні| More{"Активних варіантів більше трьох?"}
+  More --&gt;|"так, тап «Інші три»"| Calc
+  More --&gt;|ні| Other{"Спробувати іншу дію?"}
+  Fit --&gt;|"ні, інша дія"| Other
+  Other --&gt;|"так, «Назад»"| Board
+  Other --&gt;|ні| Leave(["Нейтрально: людина сама вирішила закрити застосунок"])
+  Fit --&gt;|"так, тап по варіанту"| Variant["Варіант"]
+  Variant --&gt; FitVariant{"Підходить?"}
+  FitVariant --&gt;|"ні, «Назад»: та сама трійка"| Trio
+  FitVariant --&gt;|так| HasLink{"Для початку потрібне посилання?"}
+  HasLink --&gt;|ні| Win(["Job закрито: людина пішла до заняття"])
+  HasLink --&gt;|так| Opened{"Посилання відкрилось?"}
+  Opened --&gt;|так| Win
+  Opened --&gt;|ні| ErrLink["Варіант · error: немає мережі, посилання не відкрилось"]
+  ErrLink --&gt;|"тап «Спробувати ще раз»"| Opened
+  ErrLink --&gt;|"назви й нотатки досить"| Win
+  ErrLink --&gt;|"«Назад»: вибрати інше"| Trio
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Load,Calc loading
+  class EmptyBoard empty
+  class ErrLoad,ErrTrio,ErrLink error
+  class Win,WinAction win
+  class Leave neutral</pre></div></div></article><article class="flow" id="f2"><h3>Додати варіант (частина main job і R6)</h3><p class="note"><b>Персона й обставини:</b> П1. Згадала ще один фільм для дії «Кіно». Без варіантів Трійки немає, а бриф очікує 30 варіантів за 4 тижні, тож це часта дія.</p><p class="note">Глибина: дія → «Додати варіант» → «Зберегти», 3 тапи, набір і вставлення окремо.</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: Додати варіант (частина main job і R6)"><pre class="mmd">flowchart TD
+  Start(["П1 хоче додати ще один варіант до дії"]) --&gt; Board["Дошка"]
+  Board --&gt;|тап по дії| HasVar{"Є активні варіанти?"}
+  HasVar --&gt;|так| Trio["Трійка"]
+  HasVar --&gt;|ні| Action["Дія"]
+  Trio --&gt;|"тап «Додати варіант»"| Capture["Запис · новий варіант цієї дії"]
+  Action --&gt;|"тап «Додати варіант»"| Capture
+  Capture --&gt;|"«Скасувати»"| Cancel(["Нейтрально: людина передумала, вона там, звідки прийшла"])
+  Capture --&gt;|"тап «Зберегти»"| Named{"Є назва або посилання?"}
+  Named --&gt;|ні| ErrEmpty["Запис · error: немає ні назви, ні посилання"]
+  ErrEmpty --&gt;|"дописати або «Скасувати»"| Capture
+  Named --&gt;|так| Save["Запис · loading: зберігаємо на пристрої"]
+  Save --&gt; Saved{"Збережено?"}
+  Saved --&gt;|ні| ErrSave["Запис · error: не вдалося зберегти, текст лишається в полі"]
+  ErrSave --&gt;|"тап «Спробувати ще раз»"| Save
+  ErrSave --&gt;|"тап «Скопіювати текст», «Скасувати»"| Kept(["Нейтрально: текст у буфері, його можна вставити деінде"])
+  Saved --&gt;|так| From{"Звідки відкрили Запис?"}
+  From --&gt;|Трійка| TrioAdded["Трійка · варіант щойно додано"]
+  From --&gt;|Дія| ActionAdded["Дія · варіант щойно додано"]
+  TrioAdded --&gt; Win(["Варіант у дії й бере участь у її трійках"])
+  ActionAdded --&gt; Win
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Save loading
+  class ErrEmpty,ErrSave error
+  class Win win
+  class Cancel,Kept neutral</pre></div></div></article><article class="flow" id="f3"><h3>Варіант: «Виконано» і «Прибрати з дії» (частина main job)</h3><p class="note"><b>Персона й обставини:</b> П1. Одноразовий фільм подивилась або багаторазовий варіант більше не цікавий, і вона не хоче бачити його в трійках.</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: Варіант: «Виконано» і «Прибрати з дії» (частина main job)"><pre class="mmd">flowchart TD
+  Start(["П1 відкрила варіант, який у трійках більше не потрібен"]) --&gt; Variant["Варіант"]
+  Variant --&gt; What{"Що зробити?"}
+  What --&gt;|"«Назад»"| Trio["Трійка"]
+  Trio --&gt; Stay(["Нейтрально: варіант лишився активним"])
+  What --&gt;|"«Виконано», лише одноразовий"| SaveDone["Варіант · loading: переносимо у «Виконано»"]
+  What --&gt;|"«Прибрати з дії»"| SaveOut["Варіант · loading: прибираємо з дії"]
+  SaveDone --&gt; Ok{"Вдалося?"}
+  SaveOut --&gt; Ok
+  Ok --&gt;|ні| ErrMove["Варіант · error: не вдалося, варіант лишився на місці"]
+  ErrMove --&gt;|"повторити або «Назад»"| Variant
+  Ok --&gt;|так| Msg["Дошка · варіант щойно виконано або прибрано, «Повернути»"]
+  Msg --&gt; Mistake{"Помилково?"}
+  Mistake --&gt;|ні| Win(["Варіант більше не потрапляє в трійки цієї дії"])
+  Mistake --&gt;|"так, тап «Повернути»"| Undo["Дошка · loading: повертаємо"]
+  Undo --&gt; UndoOk{"Повернено?"}
+  UndoOk --&gt;|ні| ErrUndo["Дошка · error: не вдалося повернути"]
+  ErrUndo --&gt;|"тап «Спробувати ще раз»"| Undo
+  ErrUndo --&gt;|"закрити повідомлення"| Win
+  UndoOk --&gt;|так| Back(["Варіант знову активний у своїй дії"])
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class SaveDone,SaveOut,Undo loading
+  class ErrMove,ErrUndo error
+  class Win,Back win
+  class Stay neutral</pre></div></div></article><article class="flow" id="f4"><h3>R1. Зберегти, не відриваючись</h3><blockquote>Коли я натрапляю на щось цікаве або мені щось радять, я хочу зберегти це за кілька секунд, не відриваючись від того, що роблю, щоб воно не загубилось.</blockquote><p class="note"><b>Персона й обставини:</b> П1. У транспорті гортає Instagram і натрапляє на пост з ідеєю. Скопіювала посилання, руки й увага зайняті.</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: R1. Зберегти, не відриваючись"><pre class="mmd">flowchart TD
+  Start(["У транспорті П1 натрапила на пост в Instagram, скопіювала посилання, тап по іконці"]) --&gt; Load["Дошка · loading: читаємо дошку з пристрою"]
+  Load --&gt; Read{"Дошку прочитано?"}
+  Read --&gt;|ні| ErrLoad["Дошка · error: не вдалося відкрити дошку"]
+  ErrLoad --&gt;|"тап «Спробувати ще раз»"| Load
+  Read --&gt;|так| Board["Дошка"]
+  Board --&gt;|"тап «Записати»"| Capture["Запис"]
+  Capture --&gt;|"за бажанням: поле тегу"| Tag["Запис · вибір тегу"]
+  Tag --&gt;|"наявний тег або передумала"| Capture
+  Tag --&gt;|"«Новий тег»"| TagName{"Назва тегу не порожня й не повторюється?"}
+  TagName --&gt;|ні| ErrTag["Запис · error: назва тегу порожня або такий тег уже є"]
+  ErrTag --&gt;|"виправити або скасувати тег"| Tag
+  TagName --&gt;|так| Capture
+  Capture --&gt; Known{"Вставила посилання з YouTube, Vimeo чи Spotify?"}
+  Known --&gt;|"ні: Instagram, інший сайт або просто текст"| Named
+  Known --&gt;|так| LoadTitle["Запис · loading: підтягуємо назву, поле доступне"]
+  LoadTitle --&gt;|"назва прийшла, поле ще порожнє"| Filled["Запис · назву підставлено"]
+  Filled --&gt; Named
+  LoadTitle --&gt;|"людина пише сама або не чекає"| Named
+  LoadTitle --&gt;|"не прийшла"| ErrTitle["Запис · error: назву не отримано, посилання збережеться і без неї"]
+  ErrTitle --&gt; Named{"Тап «Зберегти»: є назва або посилання?"}
+  Named --&gt;|ні| ErrEmpty["Запис · error: немає ні назви, ні посилання"]
+  ErrEmpty --&gt;|дописати| Capture
+  Capture --&gt;|"«Скасувати»"| Cancel(["Нейтрально: людина передумала записувати"])
+  Named --&gt;|"є назва"| Save["Запис · loading: зберігаємо на пристрої"]
+  Named --&gt;|"лише посилання: воно стає назвою"| Save
+  Save --&gt; Saved{"Збережено?"}
+  Saved --&gt;|ні| ErrSave["Запис · error: не вдалося зберегти, текст лишається в полі"]
+  ErrSave --&gt;|"тап «Спробувати ще раз»"| Save
+  ErrSave --&gt;|"тап «Скопіювати текст», «Скасувати»"| Kept(["Нейтрально: ідея в буфері, її можна вставити деінде"])
+  Saved --&gt;|так| Done["Дошка · дію щойно записано в «хочу спробувати»"]
+  Done --&gt; Move{"Перенести в іншу дію як варіант?"}
+  Move --&gt;|ні| Win(["Job закрито: ідею збережено, людина повертається до своїх справ"])
+  Move --&gt;|"так, тап по дії"| Action["Дія"]
+  Action --&gt;|"тап «Перенести»"| Targets{"Є інші дії, куди перенести?"}
+  Targets --&gt;|ні| EmptyTargets["Дія · empty: нема куди перенести"]
+  EmptyTargets --&gt;|"«Назад»: лишається окремою дією"| Win
+  Targets --&gt;|"так, вибрала дію"| Moving["Дія · loading: переносимо як варіант"]
+  Targets --&gt;|"«Скасувати»: лишається окремою дією"| Win
+  Moving --&gt; Moved{"Перенесено?"}
+  Moved --&gt;|ні| ErrMove["Дія · error: не вдалося перенести, дія лишилась на місці"]
+  ErrMove --&gt;|"тап «Спробувати ще раз»"| Moving
+  ErrMove --&gt;|"«Назад»"| Win
+  Moved --&gt;|так| MovedMsg["Дошка · дію щойно перенесено як варіант, «Повернути»"]
+  MovedMsg --&gt; Win
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Load,LoadTitle,Save,Moving loading
+  class EmptyTargets empty
+  class ErrLoad,ErrTitle,ErrEmpty,ErrSave,ErrMove,ErrTag error
+  class Win win
+  class Cancel,Kept neutral</pre></div></div></article><article class="flow" id="f5"><h3>R4. Вибрати під свій момент</h3><blockquote>Коли в мене є вільний час, але не все підходить до того, скільки часу є, де я і з ким, я хочу одразу відкинути те, що зараз не підходить, щоб не перебирати все підряд.</blockquote><p class="note"><b>Персона й обставини:</b> П3 «Вибір на двох». Субота, вибирає, чим зайнятись разом з партнером, тож підходить не все.</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: R4. Вибрати під свій момент"><pre class="mmd">flowchart TD
+  Start(["Субота: П3 вибирає, чим зайнятись удвох"]) --&gt; Load["Дошка · loading: читаємо дошку з пристрою"]
+  Load --&gt; Read{"Дошку прочитано?"}
+  Read --&gt;|ні| ErrLoad["Дошка · error: не вдалося відкрити дошку"]
+  ErrLoad --&gt;|"тап «Спробувати ще раз»"| Load
+  Read --&gt;|так| Board["Дошка"]
+  Board --&gt; HasTags{"У людини є теги?"}
+  HasTags --&gt;|ні| NoChips["Дошка · empty: тегів немає, чипів не видно"]
+  NoChips --&gt; WantTags{"Хоче завести тег зараз?"}
+  WantTags --&gt;|"ні, вибирає без фільтра"| NoFilter(["Нейтрально: далі flow main job з тієї самої Дошки"])
+  WantTags --&gt;|"так, відкриває дію чи варіант"| Edit["Дія або Варіант · редагування"]
+  Edit --&gt;|"тап «Новий тег»"| TagName{"Назва тегу не порожня й не повторюється?"}
+  TagName --&gt;|ні| ErrTag["Дія або Варіант · error: назва тегу порожня або такий тег уже є"]
+  ErrTag --&gt;|"виправити або скасувати тег"| Edit
+  TagName --&gt;|"так, «Зберегти»"| SaveTag["Дія або Варіант · loading: зберігаємо зміни"]
+  SaveTag --&gt; TagOk{"Збережено?"}
+  TagOk --&gt;|ні| ErrSaveTag["Дія або Варіант · error: не вдалося зберегти, введене лишається"]
+  ErrSaveTag --&gt;|"повторити або «Скасувати»"| Edit
+  TagOk --&gt;|"так, «Дошка» в таб-барі"| Board
+  HasTags --&gt;|"так, тап по чипу"| Left{"Під тег лишились дії?"}
+  HasTags --&gt;|"так, але вибирає без фільтра"| NoFilter
+  Left --&gt;|ні| EmptyFilter["Дошка · empty: під цей тег дій немає"]
+  EmptyFilter --&gt;|"інший тег або зняти тег"| Board
+  Left --&gt;|"так, тап по дії"| HasVar{"Є активні варіанти?"}
+  HasVar --&gt;|ні| Action["Дія"]
+  Action --&gt; FitAction{"Підходить обом?"}
+  FitAction --&gt;|так| Win(["Job закрито: вибрали те, що підходить саме зараз"])
+  FitAction --&gt;|"ні, «Назад»"| Board
+  HasVar --&gt;|так| Calc["Трійка · loading: збираємо варіанти"]
+  Calc --&gt; Got{"Трійку зібрано?"}
+  Got --&gt;|ні| ErrTrio["Трійка · error: не вдалося зібрати варіанти"]
+  ErrTrio --&gt;|"тап «Спробувати ще раз»"| Calc
+  ErrTrio --&gt;|"«Назад»"| Board
+  Got --&gt;|"так, але під тег нічого немає"| EmptyTrio["Трійка · empty: фільтр нічого не лишив"]
+  EmptyTrio --&gt;|"зняла або змінила тег"| Calc
+  EmptyTrio --&gt;|"«Назад»"| Board
+  Got --&gt;|так| Trio["Трійка"]
+  Trio --&gt;|"увімкнула тег над трійкою"| Calc
+  Trio --&gt; Fit{"Щось підходить обом?"}
+  Fit --&gt;|ні| More{"Під фільтром більше трьох варіантів?"}
+  More --&gt;|"так, тап «Інші три»"| Calc
+  More --&gt;|"ні, «Назад» до іншої дії"| Board
+  Fit --&gt;|"ні, інша дія, «Назад»"| Board
+  Fit --&gt;|"так, тап по варіанту"| Variant["Варіант"]
+  Variant --&gt; FitVariant{"Підходить обом?"}
+  FitVariant --&gt;|"ні, «Назад»: та сама трійка"| Trio
+  FitVariant --&gt;|так| Win
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Load,Calc,SaveTag loading
+  class NoChips,EmptyFilter,EmptyTrio empty
+  class ErrLoad,ErrTag,ErrSaveTag,ErrTrio error
+  class Win win
+  class NoFilter neutral</pre></div></div></article><article class="flow" id="f6"><h3>R5. Вибрати між знайомим і новим</h3><blockquote>Коли я помічаю, що крутяться ті самі заняття, я хочу бачити окремо те, що давно хочу спробувати, і те, що вже люблю, щоб свідомо вибрати, чи сьогодні знайоме, чи нове.</blockquote><p class="note"><b>Персона й обставини:</b> П4 «Вихід з рутини». Вечір, помітила, що знову вибирає те саме. Flow іде від вибору групи до рішення людини після спроби, бо саме там дія переходить між групами.</p><h4 class="subf">Вибір</h4><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: R5. Вибрати між знайомим і новим: Вибір"><pre class="mmd">flowchart TD
+  Start(["Вечір: П4 помітила, що крутяться ті самі заняття"]) --&gt; Load["Дошка · loading: читаємо дошку з пристрою"]
+  Load --&gt; Read{"Дошку прочитано?"}
+  Read --&gt;|ні| ErrLoad["Дошка · error: не вдалося відкрити дошку"]
+  ErrLoad --&gt;|"тап «Спробувати ще раз»"| Load
+  Read --&gt;|так| Board["Дошка"]
+  Board --&gt; New{"Сьогодні нове?"}
+  New --&gt;|так| TryHas{"У «хочу спробувати» є дії?"}
+  TryHas --&gt;|ні| EmptyTry["Дошка · empty: у «хочу спробувати» порожньо"]
+  EmptyTry --&gt;|"вибрати знайоме або «Записати» нове"| Board
+  New --&gt;|ні| KnownHas{"У «перевіреному» є дії?"}
+  KnownHas --&gt;|ні| EmptyKnown["Дошка · empty: у «перевіреному» порожньо"]
+  EmptyKnown --&gt;|"вибрати нове або «Записати»"| Board
+  KnownHas --&gt;|"так, тап по дії"| HasVar{"Є активні варіанти?"}
+  TryHas --&gt;|"так, тап по дії"| HasVar
+  HasVar --&gt;|ні| Action["Дія"]
+  HasVar --&gt;|так| Trio["Трійка, як у flow main job"]
+  Trio --&gt;|"тап по варіанту"| Variant["Варіант"]
+  Trio --&gt;|"не підходить, «Назад»"| Board
+  Variant --&gt;|"не підходить, «Назад»"| Trio
+  Action --&gt;|"не підходить, «Назад»"| Board
+  Variant --&gt;|підходить| Win(["Job закрито: свідомо вибрала нове чи знайоме"])
+  Action --&gt;|підходить| Win
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Load loading
+  class EmptyTry,EmptyKnown empty
+  class ErrLoad error
+  class Win win</pre></div></div><h4 class="subf">Після спроби</h4><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: R5. Вибрати між знайомим і новим: Після спроби"><pre class="mmd">flowchart TD
+  Start(["П4 спробувала й сама повернулась до дії"]) --&gt; Board["Дошка"]
+  Board --&gt;|тап по дії| HasVar{"Є активні варіанти?"}
+  HasVar --&gt;|ні| Action["Дія"]
+  HasVar --&gt;|так| Trio["Трійка"]
+  Trio --&gt;|"тап по назві дії"| Action
+  Action --&gt; What{"Що вирішила?"}
+  What --&gt;|"нічого, «Назад»"| Stay(["Дія лишається на місці, без нагадувань і позначок"])
+  What --&gt;|"«Виконано», лише одноразова, байдуже чи сподобалось"| SaveDone["Дія · loading: переносимо у «Виконано»"]
+  What --&gt;|"«Сподобалось», лише багаторазова з «хочу спробувати»"| SaveLiked["Дія · loading: переносимо в «перевірене»"]
+  What --&gt;|"«Повернути в хочу спробувати», лише з «перевіреного»"| SaveTry["Дія · loading: повертаємо в «хочу спробувати»"]
+  What --&gt;|"«Виключити зі списку», будь-яка"| SaveArch["Дія · loading: переносимо в архів"]
+  SaveDone --&gt; Ok{"Перенесено?"}
+  SaveLiked --&gt; Ok
+  SaveArch --&gt; Ok
+  SaveTry --&gt; Ok
+  Ok --&gt;|ні| ErrMove["Дія · error: не вдалося перенести, дія лишилась на місці"]
+  ErrMove --&gt;|"повторити або «Назад»"| Action
+  Ok --&gt;|так| Msg["Дошка · повідомлення, де тепер дія, і «Повернути»"]
+  Msg --&gt; Mistake{"Помилково?"}
+  Mistake --&gt;|ні| Win(["Дія там, куди її перенесла людина"])
+  Mistake --&gt;|"так, помітила одразу, «Повернути»"| Undo["Дошка · loading: повертаємо дію"]
+  Undo --&gt; UndoOk{"Повернено?"}
+  UndoOk --&gt;|ні| ErrUndo["Дошка · error: не вдалося повернути"]
+  ErrUndo --&gt;|"тап «Спробувати ще раз»"| Undo
+  ErrUndo --&gt;|"закрити повідомлення"| Win
+  UndoOk --&gt;|так| Restored["Дошка · дію повернено в її групу"]
+  Mistake --&gt;|"так, помітила згодом, Ще → Виконано чи Архів"| LoadList["Виконано або Архів · loading: читаємо список"]
+  LoadList --&gt; ListOk{"Список відкрито?"}
+  ListOk --&gt;|ні| ErrList["Виконано або Архів · error: не вдалося відкрити список"]
+  ErrList --&gt;|"тап «Спробувати ще раз»"| LoadList
+  ErrList --&gt;|"«Назад»"| Board
+  ListOk --&gt;|так| List["Виконано або Архів"]
+  List --&gt;|"тап «Повернути»"| SaveBack["Виконано або Архів · loading: повертаємо"]
+  SaveBack --&gt; BackOk{"Повернено?"}
+  BackOk --&gt;|ні| ErrBack["Виконано або Архів · error: не вдалося повернути, дія лишилась у списку"]
+  ErrBack --&gt;|"повторити або «Назад»"| List
+  BackOk --&gt;|так| Restored
+  Restored --&gt; WinRestored(["Дія повернулась разом з варіантами"])
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class SaveDone,SaveLiked,SaveArch,SaveTry,Undo,LoadList,SaveBack loading
+  class ErrMove,ErrUndo,ErrList,ErrBack error
+  class Win,WinRestored,Stay win</pre></div></div></article><article class="flow" id="f7"><h3>E3. Не боятись втратити зібране</h3><blockquote>Коли я довго збираю свої ідеї, я хочу бути певною, що вони не зникнуть, щоб не шкодувати про вкладений час.</blockquote><p class="note"><b>Персона й обставини:</b> П1. Каталог лежить лише на пристрої. Вона зберігає копію або переносить каталог на новий телефон.</p><div class="dg"><div class="dg-bar"><button type="button" aria-pressed="false">Вмістити всю схему</button></div><div class="dg-v" tabindex="0" role="region" aria-label="Схема: E3. Не боятись втратити зібране"><pre class="mmd">flowchart TD
+  Start(["П1 хоче зберегти каталог або відновити його"]) --&gt;|"Ще → Резервна копія"| Backup["Резервна копія"]
+  Backup --&gt; What{"Експорт чи імпорт?"}
+  What --&gt;|"«Назад»"| Leave(["Нейтрально: людина вийшла, каталог не змінився"])
+  What --&gt;|експорт| Any{"У каталозі є дії?"}
+  Any --&gt;|ні| EmptyExp["Резервна копія · empty: ще нема що зберігати, імпорт доступний"]
+  EmptyExp --&gt; Backup
+  Any --&gt;|так| Exp["Резервна копія · loading: готуємо файл"]
+  Exp --&gt; ExpOk{"Файл готовий?"}
+  ExpOk --&gt;|ні| ErrExp["Резервна копія · error: не вдалося створити файл"]
+  ErrExp --&gt;|"повторити або «Назад»"| Backup
+  ExpOk --&gt;|так| ExpDone["Резервна копія · експорт готовий"]
+  ExpDone --&gt;|"зберегла файл"| WinExp(["Job закрито: копія у файлі поза застосунком"])
+  ExpDone --&gt;|"закрила вікно збереження"| Backup
+  What --&gt;|"імпорт, вибір файлу"| Picked{"Файл вибрано?"}
+  Picked --&gt;|"ні, скасувала"| Backup
+  Picked --&gt;|так| Check["Резервна копія · loading: перевіряємо файл"]
+  Check --&gt; Valid{"Файл підходить?"}
+  Valid --&gt;|ні| ErrFile["Резервна копія · error: файл не підійшов, каталог не змінився"]
+  ErrFile --&gt;|"вибрати інший або «Назад»"| Backup
+  Valid --&gt;|так| HasData{"На дошці вже є дії?"}
+  HasData --&gt;|ні| Imp["Резервна копія · loading: імпорт іде"]
+  HasData --&gt;|так| Warn["Резервна копія · попередження: файл замінить усе, що є на дошці"]
+  Warn --&gt;|"«Спершу зберегти копію»"| Exp
+  Warn --&gt;|"«Замінити»"| Imp
+  Warn --&gt;|"«Скасувати»"| Backup
+  Imp --&gt; ImpOk{"Імпорт завершено?"}
+  ImpOk --&gt;|ні| ErrImp["Резервна копія · error: імпорт обірвався, каталог лишився, як був"]
+  ErrImp --&gt;|"повторити або «Назад»"| Backup
+  ImpOk --&gt;|так| Restored["Дошка · каталог відновлено"]
+  Restored --&gt; WinImp(["Job закрито: дії, варіанти, теги й рефлексії на місці"])
+
+  classDef loading fill:#3A3112,stroke:#D9B23A,color:#F6E7B0
+  classDef empty fill:#2E3036,stroke:#8D929C,color:#E4E6EA
+  classDef error fill:#43201F,stroke:#EC7A72,color:#FFD9D5
+  classDef win fill:#173524,stroke:#58BC82,color:#CDF3DB
+  classDef neutral fill:#1A2D4B,stroke:#6E9FEA,color:#D6E5FF
+  class Exp,Check,Imp loading
+  class EmptyExp empty
+  class ErrExp,ErrFile,ErrImp error
+  class WinExp,WinImp win
+  class Leave neutral</pre></div></div></article>
+  </section>
+
+  <section class="sec" id="s3">
+    <div class="sec-head"><span class="num">03.</span><span></span><span class="r"><a href="sitemap.md">sitemap.md</a></span></div>
+    <h2>Трасування</h2>
+    <p class="thesis">Крапка означає, що без цього екрана job не закрити або закрити гірше. Сирота — екран без жодного job або job без жодного екрана.</p>
+    <h3 id="m-after">Зараз: після рішень</h3>
+    <p>12 jobs у MVP, 9 екранів. Сиріт немає.</p>
+    <div class="tw" tabindex="0" role="region" aria-label="Матриця після рішень"><table class="trace"><thead><tr><th scope="col">Job</th><th scope="col">Дошка</th><th scope="col">Трійка</th><th scope="col">Варіант</th><th scope="col">Запис</th><th scope="col">Дія</th><th scope="col">Виконано</th><th scope="col">Архів</th><th scope="col">Теги</th><th scope="col">Резервна копія</th></tr></thead><tbody><tr><th scope="row"><b><a href="personas.html#main-job">Main</a></b> Дістати своє у вільний час</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R1">R1</a></b> Зберегти, не відриваючись</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R2">R2</a></b> Пам'ятати, навіщо зберегла</th><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R3">R3</a></b> Тримати все разом</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R4">R4</a></b> Вибрати під свій момент</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R5">R5</a></b> Вибрати між знайомим і новим</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R6">R6</a></b> Побачити кілька своїх ідей</th><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#R7">R7</a></b> Своє замість стрічки</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#E1">E1</a></b> Без боргу й провини</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#E3">E3</a></b> Не боятись втратити зібране</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td><span class="x" role="img" aria-label="так"></span></td></tr><tr><th scope="row"><b><a href="personas.html#E4">E4</a></b> Щоб дозвілля не ставало системою</th><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td></tr><tr><th scope="row"><b><a href="personas.html#S1">S1</a></b> Вибрати разом</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td></tr></tbody></table></div>
+    <h3 id="m-before">До рішень: де були сироти</h3>
+    <p>Один екран і чотири jobs не мали пари. Їх підсвічено.</p>
+    <div class="tw" tabindex="0" role="region" aria-label="Матриця до рішень"><table class="trace"><thead><tr><th scope="col">Job</th><th scope="col">Дошка</th><th scope="col">Трійка</th><th scope="col">Варіант</th><th scope="col">Запис</th><th scope="col">Дія</th><th scope="col">Виконано</th><th scope="col">Архів</th><th scope="col">Теги</th><th scope="col">Резервна копія</th><th scope="col" class=ob>Приватність<span class="orp">сирота</span></th></tr></thead><tbody><tr><th scope="row"><b><a href="personas.html#main-job">Main</a></b> Дістати своє у вільний час</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R1">R1</a></b> Зберегти, не відриваючись</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R2">R2</a></b> Пам'ятати, навіщо зберегла</th><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R3">R3</a></b> Тримати все разом</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R4">R4</a></b> Вибрати під свій момент</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R5">R5</a></b> Вибрати між знайомим і новим</th><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R6">R6</a></b> Побачити кілька своїх ідей</th><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#R7">R7</a></b> Своє замість стрічки</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr class=ob><th scope="row"><b><a href="personas.html#E1">E1</a></b> Без боргу й провини<span class="orp">сирота</span></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#E3">E3</a></b> Не боятись втратити зібране</th><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td class=ob></td></tr><tr class=ob><th scope="row"><b><a href="personas.html#E4">E4</a></b> Щоб дозвілля не ставало системою<span class="orp">сирота</span></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr><th scope="row"><b><a href="personas.html#S1">S1</a></b> Вибрати разом</th><td><span class="x" role="img" aria-label="так"></span></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td></td><td><span class="x" role="img" aria-label="так"></span></td><td></td><td class=ob></td></tr><tr class=ob><th scope="row"><b><a href="personas.html#S2">S2</a></b> Поділитись ідеєю з близькими<span class="orp">сирота</span></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr><tr class=ob><th scope="row"><b><a href="personas.html#S3">S3</a></b> Збирати разом<span class="orp">сирота</span></th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class=ob></td></tr></tbody></table></div>
+    <div class="cmp w"><div class="cmp-t">Що вирішили із сиротами</div><div class="cmp-row"><span class="cmp-k"><b>Приватність</b></span><div><b>Видалити екран</b><div class="sub"><code>privacy.html</code> прибрати, а текст зробити блоком на екрані Резервна копія. Обидва відповідають на питання «де лежать мої дані»: лише на пристрої, тому копію варто зберегти. Пункт «Приватність» у меню «Ще» лишається й веде до цього блоку, тож бриф §6 виконано. Підтверджено PM 23.12.2026</div></div></div><div class="cmp-row"><span class="cmp-k"><b>E1.</b> Без боргу й провини</span><div><b>Прив'язати до наявного екрана</b><div class="sub"><b>Дошка:</b> відкладені дії без позначок боргу, давності й «ще не зроблено». <b>Трійка:</b> «Інші три» без докору й сліду, що варіанти пропущено. <b>Дія:</b> «Виключити зі списку» без пояснення причин</div></div></div><div class="cmp-row"><span class="cmp-k"><b>E4.</b> Щоб дозвілля не ставало системою</span><div><b>Прив'язати до наявного екрана</b><div class="sub"><b>Запис:</b> досить назви або посилання, групу не питаємо, поле тегу можна не помічати. <b>Дія:</b> тип, теги й перенесення необов'язкові. <b>Теги:</b> без готової структури, порожній екран не просить його заповнити</div></div></div><div class="cmp-row"><span class="cmp-k"><b>S2.</b> Поділитись ідеєю з близькими</span><div><b>Відкласти в backlog</b><div class="sub">Обміну в MVP немає (<a href="personas.html#S2">jtbd.md, S2</a>)</div></div></div><div class="cmp-row"><span class="cmp-k"><b>S3.</b> Збирати разом</span><div><b>Відкласти в backlog</b><div class="sub">Потрібні обмін і синхронізація, яких у MVP немає (бриф §6, §10)</div></div></div></div>
+  </section>
+
+  <div class="src" id="src"><span>Джерела</span><ul class="ul src-l" style="margin-top:0 !important">
+    <li><a href="sitemap.md">sitemap.md</a> — реєстр екранів, навігація, матриця, рішення PM</li>
+    <li><a href="flows.md">flows.md</a> — flows з описом розвилок, станів і кінців</li>
+    <li><a href="jtbd.md">jtbd.md</a> · <a href="personas.html">Персони і jobs</a></li>
+  </ul></div>
+</main>
+
+<nav class="toc" aria-label="На сторінці">
+  <div class="toc-t">На сторінці</div>
+  <ol>
+    <li class="l2"><a href="#s1">01 Карта екранів</a></li>
+    <li class="l2"><a href="#s2">02 Flows</a></li>
+    <li class="l3"><a href="#f1">Main job: дістати своє у вільний час</a></li><li class="l3"><a href="#f2">Додати варіант</a></li><li class="l3"><a href="#f3">Варіант: «Виконано» і «Прибрати з дії»</a></li><li class="l3"><a href="#f4">R1. Зберегти, не відриваючись</a></li><li class="l3"><a href="#f5">R4. Вибрати під свій момент</a></li><li class="l3"><a href="#f6">R5. Вибрати між знайомим і новим</a></li><li class="l3"><a href="#f7">E3. Не боятись втратити зібране</a></li>
+    <li class="l2"><a href="#s3">03 Трасування</a></li>
+    <li class="l3"><a href="#m-after">Зараз</a></li>
+    <li class="l3"><a href="#m-before">До рішень</a></li>
+    <li class="l2"><a href="#src">Джерела</a></li>
+  </ol>
+</nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js"></script>
+<script>
+(async function(){
+  const boxes=[...document.querySelectorAll('.dg')];
+  function fail(box,text){
+    const p=document.createElement('p'); p.className='dg-e'; p.textContent=text;
+    box.querySelector('.dg-v').prepend(p); box.querySelector('.dg-bar').hidden=true;
+  }
+  if(!window.mermaid){ boxes.forEach(b=>fail(b,'Mermaid не завантажився (потрібен інтернет). Нижче код схеми.')); return; }
+  // Навігатор звужує сторінку, тож чекаємо, доки він з'явиться.
+  if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r));
+  // Шрифт має бути готовий до рендеру, інакше підписи не вмістяться у вузли.
+  try{ await document.fonts.load('14px Inter','Дошка'); }catch(e){}
+  mermaid.initialize({startOnLoad:false,theme:'dark',darkMode:true,fontFamily:'Inter, system-ui, sans-serif',flowchart:{useMaxWidth:true}});
+  for(const [i,box] of boxes.entries()){
+    const pre=box.querySelector('.mmd');
+    try{
+      const {svg}=await mermaid.render('mmd-'+i,pre.textContent);
+      pre.outerHTML=svg;
+    }catch(e){ console.error(e); fail(box,'Схему не вдалося намалювати. Нижче її код.'); continue; }
+    const view=box.querySelector('.dg-v'), el=view.querySelector('svg'), btn=box.querySelector('button');
+    const natural=el.viewBox.baseVal.width;
+    function show(fit){
+      box.classList.toggle('fit',fit);
+      el.style.maxWidth=fit?natural+'px':'none';
+      el.style.width=fit?'100%':natural+'px';
+      btn.setAttribute('aria-pressed',fit);
+      if(fit) return;
+      // Відкриваємо схему там, де починається flow.
+      const start=el.querySelector('[data-id="Start"]');
+      if(!start) return;
+      const s=start.getBoundingClientRect(), v=view.getBoundingClientRect();
+      view.scrollTop=0;
+      view.scrollLeft+=s.left+s.width/2-v.left-v.width/2;
+    }
+    btn.addEventListener('click',()=>show(!box.classList.contains('fit')));
+    show(false);
+  }
+  // Схеми змінили висоту сторінки: повертаємо людину до якоря з адреси.
+  if(location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+})();
+</script>
+<script>
+{
+  const links=[...document.querySelectorAll('.toc a')];
+  const targets=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  function spy(){
+    const y=window.scrollY+120; let c=null;
+    targets.forEach(t=>{ if(t.getBoundingClientRect().top+window.scrollY<=y) c=t; });
+    links.forEach(a=>a.classList.toggle('on',!!c && a.getAttribute('href')==='#'+c.id));
+  }
+  window.addEventListener('scroll',spy,{passive:true});
+  spy();
+}
+</script>
+</body>
+</html>
