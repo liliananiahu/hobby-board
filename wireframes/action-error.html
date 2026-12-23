@@ -155,6 +155,53 @@
             </form>
           </details>
         </div>
+
+        <!-- Фото не додалось, решта зберігається: action-error.html#photo -->
+        <div class="view" id="photo">
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="photo-edit-name">Назва</label>
+                <input id="photo-edit-name" type="text" value="Акварель">
+                <label for="photo-edit-link">Посилання</label>
+                <input id="photo-edit-link" type="url" value="https://www.youtube.com/watch?v=…">
+                <label for="photo-edit-note">Нотатка</label>
+                <textarea id="photo-edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+                <label for="photo-edit-place">Локація</label>
+                <input id="photo-edit-place" type="text">
+                <h3>Фото</h3>
+                <div role="alert">
+                  <p><strong>Фото не додалось</strong></p>
+                  <p>Решта збережеться і без нього.</p>
+                </div>
+                <button type="button">Додати інше фото</button>
+                <h3 id="photo-edit-type">Тип</h3>
+                <ul class="chips" aria-labelledby="photo-edit-type">
+                  <li><button type="button" aria-pressed="false">одноразова</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазова</button></li>
+                </ul>
+                <h3 id="photo-edit-tags">Теги</h3>
+                <ul class="chips" aria-labelledby="photo-edit-tags">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="false">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="photo-edit-new-tag">Назва тегу</label>
+                    <input id="photo-edit-new-tag" type="text">
+                    <button type="button">Додати</button>
+                  </div>
+                </details>
+              </div>
+              <div class="save">
+                <a href="action-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
         <!-- Не вдалося перенести: action-error.html#move -->
         <div class="view" id="move">
           <div class="state" role="alert">
@@ -318,6 +365,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li><a href="action-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото.</li>
         <li><a href="action-error.html#tag">Назва тегу порожня або такий тег уже є</a>. Для порожньої назви текст «Впиши назву тегу». Виправляють на місці, решта введеного лишається.</li>
         <li>Не вдалося перенести: <a href="action-error.html#move">#move</a>. Дія лишилась на місці. «Спробувати ще раз» повторює те саме перенесення: <a href="action-loading.html">у групу</a>, <a href="action-loading.html#archive">в архів</a> чи <a href="action-loading.html#variant-move">як варіант</a>. У вайрфреймі веде на перше. «Назад»: <a href="board.html">Дошка</a></li>
         <li>Не вдалося зберегти зміни: <a href="action-error.html#save">#save</a>. Форма відкрита, введене на місці. «Спробувати ще раз»: <a href="action-loading.html#save">Дія · завантаження</a>. «Назад» виходить без змін: <a href="board.html">Дошка</a></li>

@@ -195,6 +195,85 @@
         </div>
       </div>
 
+      <!-- Фото не додалось, решта зберігається: variant-error.html#photo -->
+      <div class="view" id="photo">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="photo-note">
+            <h2 id="photo-note">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
+
+          <section data-zone="3" aria-labelledby="photo-link">
+            <h2 id="photo-link">Посилання</h2>
+            <p>imdb.com/title/…</p>
+          </section>
+
+          <section data-zone="4" aria-labelledby="photo-tags">
+            <h2 id="photo-tags">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
+
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="photo-name-edit">Назва</label>
+                <input id="photo-name-edit" type="text" value="Амелі">
+                <label for="photo-url-edit">Посилання</label>
+                <input id="photo-url-edit" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="photo-text-edit">Нотатка</label>
+                <textarea id="photo-text-edit" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="photo-place-edit">Локація</label>
+                <input id="photo-place-edit" type="text">
+                <h3>Фото</h3>
+                <div role="alert">
+                  <p><strong>Фото не додалось</strong></p>
+                  <p>Решта збережеться і без нього.</p>
+                </div>
+                <button type="button">Додати інше фото</button>
+                <h3 id="photo-type-edit">Тип</h3>
+                <ul class="chips" aria-labelledby="photo-type-edit">
+                  <li><button type="button" aria-pressed="true">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+                </ul>
+                <h3 id="photo-chips-edit">Теги</h3>
+                <ul class="chips" aria-labelledby="photo-chips-edit">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="photo-tag-edit">Назва тегу</label>
+                    <input id="photo-tag-edit" type="text">
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="photo-reflection-edit">
+                <h2 id="photo-reflection-edit">Рефлексія</h2>
+                <label id="photo-memo-label-edit" for="photo-memo-edit">Нотатка</label>
+                <textarea id="photo-memo-edit" rows="3" aria-labelledby="photo-reflection-edit photo-memo-label-edit"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="photo-reflection-edit">Додати фото</button>
+              </section>
+
+              <div class="save">
+                <a href="variant-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
       <!-- Не вдалося перенести чи прибрати -->
       <div class="view" id="move">
         <article class="card" aria-labelledby="subject">
@@ -404,6 +483,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li><a href="variant-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото. У рефлексії так само.</li>
         <li><a href="variant-error.html#tag">Назва тегу порожня або такий тег уже є</a>. Для порожньої назви текст «Впиши назву тегу». Виправляють на місці, решта введеного лишається.</li>
         <li><a href="variant-error.html#move">Не вдалося перенести чи прибрати</a>. Приклад — «Виконано». Після «Прибрати з дії» текст каже «Не вдалося прибрати варіант».</li>
         <li><a href="variant-error.html#save">Не вдалося зберегти зміни</a>. Приклад: людина змінила тип на багаторазовий.</li>
