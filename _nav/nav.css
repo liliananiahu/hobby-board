@@ -1,7 +1,15 @@
 /* Навігатор репо — нейтральний інструмент, не частина продукту. Усі класи з префіксом hbnav-.
-   Стиль — за шаблоном «AI × Product Design»: світлий фон #F4F3EF, підписи груп сірим 11px,
-   пункти 13px/500, активний пункт — біла плашка. Шрифт Inter, якщо сторінка його підключила,
-   інакше системний. Правила захищені від стилів сторінки (h2, a, ul). */
+   Стиль — за шаблоном «AI × Product Design»: світлий фон #F4F3EF, поточна сторінка — біла плашка.
+   Шрифт Inter, якщо сторінка його підключила, інакше системний. Правила захищені від стилів
+   сторінки (h2, a, ul).
+
+   Чотири рівні. Ієрархію дають розмір, вага, колір і лінії, а не відступ за глибиною:
+   1. Гілка (.hbnav-branch-title) — 15px/600, над нею лінія. «Старт» поза гілками — такий самий.
+   2. Розділ (.hbnav-section) — сірий підпис 11px/500, не посилання.
+   3. Екран або сторінка (.hbnav-link) — 13px/500, лівий край один з розділом.
+   4. Стан (.hbnav-link у списку одразу після посилання екрана) — 12px/400, сірий,
+      список з відступом і вертикальною лінією зліва.
+   Поточна сторінка — біла плашка й вага 600. Якщо відкрито стан, його екран теж 600, без плашки. */
 
 html.hbnav-on body {
   margin-left: 272px;
@@ -11,7 +19,8 @@ html.hbnav-on body {
   --hbnav-bg: #F4F3EF;
   --hbnav-card: #FFFFFF;
   --hbnav-ink: #111111;
-  --hbnav-ink-3: #8C8C8C;
+  --hbnav-ink-2: #5F5F5F;
+  --hbnav-ink-3: #6E6E6E;
   --hbnav-hair: #DAD8D2;
   position: fixed;
   inset: 0 auto 0 0;
@@ -37,7 +46,7 @@ html.hbnav-on body {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin: 0 0 36px;
+  margin: 0 0 24px;
   padding: 0;
   color: var(--hbnav-ink);
   text-decoration: none;
@@ -70,21 +79,23 @@ html.hbnav-on body {
   font-weight: 400;
 }
 
+/* 1. Гілка: лінія над кожною, по 16px до й після */
 .hbnav .hbnav-branch {
-  margin: 24px 0 0;
-  padding: 0;
+  margin: 16px 0 0;
+  padding: 16px 0 0;
   border: 0;
+  border-top: 1px solid var(--hbnav-hair);
 }
 
 .hbnav .hbnav-branch-title {
-  margin: 0 0 10px;
-  padding: 0;
+  margin: 0 0 4px;
+  padding: 0 0 0 10px;
   border: 0;
-  color: var(--hbnav-ink-3);
+  color: var(--hbnav-ink);
   font: inherit;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 1.4;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
   letter-spacing: 0;
   text-transform: none;
   max-width: none;
@@ -105,24 +116,47 @@ html.hbnav-on body {
   content: none;
 }
 
+/* 2. Розділ: підпис, не посилання */
 .hbnav .hbnav-section {
   display: block;
-  padding: 8px 10px 4px;
-  color: var(--hbnav-ink);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
+  padding: 12px 10px 4px;
+  color: var(--hbnav-ink-3);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
+/* 3. Екран або сторінка */
 .hbnav .hbnav-link {
   display: block;
-  padding: 8px 10px 8px calc(10px + var(--hbnav-depth, 0) * 14px);
+  padding: 7px 10px;
   border-radius: 10px;
   color: var(--hbnav-ink);
   font-size: 13px;
   font-weight: 500;
   line-height: 1.35;
   text-decoration: none;
+}
+
+/* «Старт» поза гілками — на рівні гілки */
+.hbnav > .hbnav-list > li > .hbnav-link {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* 4. Стан: список одразу після посилання екрана */
+.hbnav .hbnav-link + .hbnav-list {
+  margin: 0 0 8px 16px;
+  padding: 0 0 0 6px;
+  border-left: 1px solid var(--hbnav-hair);
+}
+
+.hbnav .hbnav-link + .hbnav-list .hbnav-link {
+  padding: 5px 10px;
+  border-radius: 8px;
+  color: var(--hbnav-ink-2);
+  font-size: 12px;
+  font-weight: 400;
 }
 
 .hbnav .hbnav-link:hover {
@@ -134,10 +168,17 @@ html.hbnav-on body {
   outline-offset: -2px;
 }
 
-.hbnav .hbnav-link[aria-current="page"] {
+/* Поточна сторінка: однаково для екранів і станів */
+.hbnav .hbnav-link[aria-current="page"],
+.hbnav .hbnav-link + .hbnav-list .hbnav-link[aria-current="page"] {
   background: var(--hbnav-card);
   color: var(--hbnav-ink);
-  font-weight: 500;
+  font-weight: 600;
+}
+
+/* Відкрито стан: його екран жирний, без плашки */
+.hbnav .hbnav-link:has(+ .hbnav-list [aria-current="page"]) {
+  font-weight: 600;
 }
 
 @media (max-width: 720px) {
@@ -156,5 +197,11 @@ html.hbnav-on body {
 
   .hbnav .hbnav-title {
     margin-bottom: 20px;
+  }
+
+  /* Стани вищі, щоб влучати пальцем */
+  .hbnav .hbnav-link + .hbnav-list .hbnav-link {
+    padding-top: 8px;
+    padding-bottom: 8px;
   }
 }

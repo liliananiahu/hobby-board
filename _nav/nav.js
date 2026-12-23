@@ -33,7 +33,7 @@
       return normalize(href(path)) === current;
     }
 
-    function pageList(pages, depth) {
+    function pageList(pages) {
       var ul = document.createElement("ul");
       ul.className = "hbnav-list";
       pages.forEach(function (page) {
@@ -43,7 +43,7 @@
           label.className = "hbnav-section";
           label.textContent = page.section;
           li.appendChild(label);
-          var sub = pageList(page.pages || [], depth + 1);
+          var sub = pageList(page.pages || []);
           sub.setAttribute("aria-label", page.section);
           li.appendChild(sub);
           ul.appendChild(li);
@@ -53,10 +53,9 @@
         a.className = "hbnav-link";
         a.href = href(page.path);
         a.textContent = page.title;
-        a.style.setProperty("--hbnav-depth", depth);
         if (isCurrent(page.path)) a.setAttribute("aria-current", "page");
         li.appendChild(a);
-        if (page.pages && page.pages.length) li.appendChild(pageList(page.pages, depth + 1));
+        if (page.pages && page.pages.length) li.appendChild(pageList(page.pages));
         ul.appendChild(li);
       });
       return ul;
@@ -95,10 +94,10 @@
         h.className = "hbnav-branch-title";
         h.textContent = item.branch;
         section.appendChild(h);
-        section.appendChild(pageList(item.pages || [], 0));
+        section.appendChild(pageList(item.pages || []));
         nav.appendChild(section);
       } else {
-        nav.appendChild(pageList([item], 0));
+        nav.appendChild(pageList([item]));
       }
     });
 
