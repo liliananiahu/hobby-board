@@ -362,6 +362,65 @@ body {
   min-height: 44px;
 }
 
+/* Екрани з меню «Ще»: пояснення, список прибраного, блоки */
+.device .lead {
+  margin-bottom: 16px;
+  color: var(--w-mute);
+  font-size: 14px;
+}
+
+.device .list {
+  display: grid;
+  gap: 12px;
+}
+
+.device .list article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 12px;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--w-line);
+  background: var(--w-fill);
+}
+
+.device .list article a {
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-ink);
+  background: var(--w-paper);
+}
+
+.device main.blocks {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+}
+
+.device .blocks section {
+  display: grid;
+  gap: 8px;
+}
+
+.device .blocks p {
+  color: var(--w-mute);
+  font-size: 14px;
+}
+
+.device .blocks .actions {
+  margin-top: 4px;
+}
+
+.device .actions a.main {
+  border-color: var(--w-ink);
+  font-weight: 700;
+}
+
 /* Глобальна навігація: таб-бар */
 .device > footer {
   position: sticky;

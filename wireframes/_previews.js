@@ -25,6 +25,8 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Варіант", page: "wireframes/variant.html" },
     { node: "Дія", page: "wireframes/action.html" },
     { node: "Запис", page: "wireframes/capture.html" },
+    { node: "Архів", page: "wireframes/archive.html" },
+    { node: "Резервна копія", page: "wireframes/backup.html" },
 
     { node: "Дошка · читаємо дошку з пристрою", page: "wireframes/board-loading.html" },
     { node: "Дошка · не вдалося відкрити дошку", page: "wireframes/board-error.html" },

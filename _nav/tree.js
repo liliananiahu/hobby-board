@@ -49,6 +49,12 @@ window.NAV_TREE = [
       { title: "Дія", path: "wireframes/action.html", pages: [
         { title: "Помилка", path: "wireframes/action-error.html" }
       ] }
+    ] },
+    { section: "Прибране", pages: [
+      { title: "Архів", path: "wireframes/archive.html" }
+    ] },
+    { section: "Дошка й дані", pages: [
+      { title: "Резервна копія", path: "wireframes/backup.html" }
     ] }
   ] }
 ];
