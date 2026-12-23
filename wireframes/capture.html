@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  Запис — базова сторінка: порожня форма. Порожнього стану окремо немає.
+
+  flows.md: main job (Дошка · empty → «Записати» → Запис) і R1 (Дошка → «Записати» → Запис).
+    «Зберегти», є назва або посилання → Запис · завантаження
+    «Зберегти», немає ні того, ні того → помилка під полями, людина дописує
+    «Скасувати»                        → Дошка (через завантаження)
+
+  Персона: П1 у транспорті, увага зайнята. Тому (jtbd.md, R1, E4):
+    курсор одразу в полі «Назва», посилання можна вставити й туди
+    «Зберегти» стоїть одразу після двох головних полів, щоб його не закривала клавіатура
+    групу, дію й тип не питаємо: запис іде в «хочу спробувати»
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запис</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Запис">
+    <ul>
+      <li><span aria-current="page">Робочий вигляд</span></li>
+      <li><a href="capture-error.html">Помилка</a></li>
+      <li><a href="capture-loading.html">Завантаження</a></li>
+      <li><a href="capture-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board-loading.html">Скасувати</a>
+      <h1>Запис</h1>
+    </header>
+
+    <main>
+      <form>
+        <div class="fields" data-zone="2">
+          <p id="enough">Досить назви або посилання.</p>
+          <label for="name">Назва</label>
+          <input id="name" type="text" aria-describedby="enough" autofocus>
+          <label for="link">Посилання</label>
+          <input id="link" type="url" aria-describedby="enough">
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="more">
+          <h2 id="more">За бажанням</h2>
+          <label for="note">Нотатка</label>
+          <textarea id="note" rows="3"></textarea>
+          <label for="place">Локація</label>
+          <input id="place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="tags">Теги</h3>
+          <ul class="chips" aria-labelledby="tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+            <li><button type="button">Новий тег</button></li>
+          </ul>
+        </section>
+      </form>
+    </main>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Скасувати» закриває Запис і повертає на Дошку. Таб-бару немає: відкрита клавіатура.</li>
+      <li><strong>Назва й посилання</strong> Головна дія: набрати або вставити. Курсор одразу в «Назві». Якщо є лише посилання, воно стає назвою.</li>
+      <li><strong>Збереження</strong> Головна дія екрана. Стоїть над рештою полів, щоб лишатись видною з відкритою клавіатурою.</li>
+      <li><strong>За бажанням</strong> Нотатка, локація, фото, теги. Хто їх не чіпає, зберігає за ті самі тапи. «Новий тег» і його стани — крок 08.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Зберегти», є назва або посилання: <a href="capture-loading.html">Запис · завантаження</a></li>
+        <li>«Зберегти», немає ні назви, ні посилання: людина лишається на формі. Під полями з'являється «Додай назву або посилання», курсор повертається в «Назву». Окремої сторінки немає.</li>
+        <li>«Скасувати»: <a href="board-loading.html">Дошка · завантаження</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

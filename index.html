@@ -109,7 +109,13 @@
     var tree = window.NAV_TREE || [];
     var groups = [];
     tree.forEach(function (item) {
-      if (item.branch) groups.push({ name: item.branch, pages: item.pages || [] });
+      if (item.branch) {
+        var pages = item.pages || [];
+        groups.push({ name: item.branch, pages: pages.filter(function (p) { return !p.section; }) });
+        pages.forEach(function (p) {
+          if (p.section) groups.push({ name: item.branch + " · " + p.section, pages: p.pages || [] });
+        });
+      }
       else if (item.path !== "index.html") groups.push({ name: "", pages: [item] });
     });
     var out = document.getElementById("page-groups");

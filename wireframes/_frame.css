@@ -1,0 +1,498 @@
+/* Рамка і каркас вайрфреймів HobbyBoard. Правила — _conventions.md.
+   Лише сірий, системний шрифт, без тіней та іконок.
+   Каркас продукту — тільки всередині .device, щоб не зачепити навігатор репо (.hbnav). */
+
+:root {
+  --w-paper: #fff;
+  --w-fill: #eee;
+  --w-line: #bbb;
+  --w-mute: #595959;
+  --w-ink: #222;
+}
+
+/* Полотно: рамка й підписи поруч */
+body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 32px 56px;
+  margin: 0;
+  padding: 32px 48px;
+  background: #f6f6f6;
+}
+
+/* Рамка: outline, а не border, щоб усередині лишалось рівно 390px */
+.device {
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 390px;
+  width: 100%;
+  max-width: 390px;
+  min-height: 844px;
+  outline: 1px solid var(--w-ink);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font: 16px/1.35 system-ui, sans-serif;
+}
+
+.device,
+.device * {
+  box-sizing: border-box;
+}
+
+.device :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+
+.device ul {
+  list-style: none;
+}
+
+.device a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.device button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-line);
+  border-radius: 0;
+  background: var(--w-paper);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.device :is(a, button):focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+/* Шапка */
+.device > header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--w-line);
+}
+
+.device h1 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.device h2 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Вміст */
+.device > main {
+  flex: 1;
+  padding: 12px 16px 24px;
+}
+
+/* Чипи тегів */
+.device .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.device .chips button {
+  font-size: 14px;
+}
+
+.device .chips button[aria-pressed="true"] {
+  background: var(--w-ink);
+  color: var(--w-paper);
+}
+
+/* Дві групи дій: рівні колонки з однієї висоти */
+.device .groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.device .groups ul {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.device article a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--w-line);
+  background: var(--w-fill);
+}
+
+.device article :is(h2, h3) {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.device article p {
+  color: var(--w-mute);
+  font-size: 13px;
+}
+
+/* Зона чипів тримає висоту й тоді, коли чипів немає */
+.device main > aside {
+  min-height: 44px;
+}
+
+/* Стан екрана: повідомлення й вихід під обома групами */
+.device .state {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: center;
+  gap: 16px;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.device :is(.state, .save, .actions, .card) a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-line);
+}
+
+/* Трійка: назва дії в шапці веде в Дію */
+.device h1 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.device h1 a {
+  text-decoration: underline;
+}
+
+.device .trio {
+  margin-top: 20px;
+}
+
+.device .trio ul {
+  display: grid;
+  gap: 12px;
+}
+
+.device .trio :is(article a, .stub) {
+  min-height: 104px;
+}
+
+.device .actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.device .actions.stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Розкривна кнопка з рештою дій */
+.device summary {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid var(--w-line);
+  list-style: none;
+  cursor: pointer;
+}
+
+.device summary::-webkit-details-marker {
+  display: none;
+}
+
+.device summary:focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device details[open] > summary {
+  background: var(--w-fill);
+}
+
+.device details > .actions {
+  margin-top: 12px;
+}
+
+.device .actions > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Картка варіанта чи дії */
+.device .card {
+  display: grid;
+  gap: 20px;
+}
+
+.device .card section {
+  display: grid;
+  gap: 6px;
+}
+
+.device .card h2 {
+  color: var(--w-mute);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.device .card p {
+  color: inherit;
+  font-size: 16px;
+}
+
+.device .card section > a {
+  border-color: var(--w-ink);
+  font-weight: 700;
+}
+
+.device .card .variants a {
+  border-color: var(--w-line);
+  background: var(--w-paper);
+  font-weight: 400;
+}
+
+.device .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+/* Форма: поля, збереження, необов'язкове */
+.device > header a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+}
+
+.device [aria-disabled="true"],
+.device button:disabled {
+  color: var(--w-mute);
+  cursor: default;
+}
+
+.device form {
+  display: grid;
+  gap: 24px;
+}
+
+.device .fields {
+  display: grid;
+  gap: 8px;
+}
+
+.device :is(label, .fields h3) {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.device .fields > p {
+  color: var(--w-mute);
+  font-size: 14px;
+}
+
+.device :is(input, textarea) {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--w-mute);
+  border-radius: 0;
+  background: var(--w-paper);
+  color: inherit;
+  font: inherit;
+}
+
+.device :is(input, textarea):read-only {
+  background: var(--w-fill);
+}
+
+.device :is(input, textarea):focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device .save {
+  display: grid;
+  gap: 12px;
+  min-height: 44px;
+  align-items: center;
+  text-align: center;
+}
+
+.device .save a {
+  border-color: var(--w-ink);
+  font-weight: 700;
+}
+
+/* Повідомлення на Дошці */
+.device .message {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid var(--w-ink);
+}
+
+/* Заглушки завантаження */
+.device .stub {
+  display: block;
+  min-height: 72px;
+  background: var(--w-fill);
+}
+
+.device .chips .stub {
+  width: 80px;
+  min-height: 44px;
+}
+
+/* Глобальна навігація: таб-бар */
+.device > footer {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid var(--w-ink);
+  background: var(--w-paper);
+}
+
+.device > footer ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.device > footer :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+}
+
+.device > footer [aria-current] {
+  background: var(--w-fill);
+  font-weight: 700;
+}
+
+/* Перемикач станів над рамкою, поза продуктом */
+.states {
+  flex: 1 0 100%;
+  color: var(--w-mute);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+.states ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.states :is(a, span) {
+  display: block;
+  padding: 8px 0;
+  color: inherit;
+}
+
+.states [aria-current] {
+  color: var(--w-ink);
+  font-weight: 700;
+}
+
+/* Підписи зон: номер збоку від зони, пояснення поза рамкою */
+[data-zone] {
+  position: relative;
+}
+
+[data-zone]::before {
+  content: attr(data-zone);
+  position: absolute;
+  top: 8px;
+  left: -36px;
+  width: 24px;
+  border: 1px solid var(--w-mute);
+  background: var(--w-paper);
+  color: var(--w-mute);
+  font: 12px/22px system-ui, sans-serif;
+  text-align: center;
+}
+
+main [data-zone]::before {
+  top: 0;
+  left: -52px;
+}
+
+.groups > section + section::before {
+  left: auto;
+  right: -52px;
+}
+
+.notes {
+  flex: 0 1 300px;
+  color: var(--w-mute);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+.notes h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+}
+
+.notes nav {
+  margin-top: 24px;
+}
+
+.notes a {
+  color: inherit;
+}
+
+.notes :is(ol, ul) {
+  margin: 0;
+  padding: 0 0 0 20px;
+}
+
+.notes li {
+  margin-bottom: 12px;
+}
+
+.notes strong {
+  display: block;
+  color: var(--w-ink);
+}
+
+/* Перегляд з телефона: рамка на всю ширину, підписи під нею, номерів на екрані немає */
+@media (max-width: 720px) {
+  body {
+    display: block;
+    padding: 0;
+  }
+
+  .device {
+    margin: 0 auto;
+  }
+
+  .notes {
+    padding: 24px 16px;
+  }
+
+  [data-zone]::before {
+    display: none;
+  }
+}

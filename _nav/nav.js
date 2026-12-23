@@ -38,6 +38,17 @@
       ul.className = "hbnav-list";
       pages.forEach(function (page) {
         var li = document.createElement("li");
+        if (page.section) {
+          var label = document.createElement("span");
+          label.className = "hbnav-section";
+          label.textContent = page.section;
+          li.appendChild(label);
+          var sub = pageList(page.pages || [], depth + 1);
+          sub.setAttribute("aria-label", page.section);
+          li.appendChild(sub);
+          ul.appendChild(li);
+          return;
+        }
         var a = document.createElement("a");
         a.className = "hbnav-link";
         a.href = href(page.path);

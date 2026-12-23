@@ -1,0 +1,99 @@
+<!doctype html>
+<!--
+  Трійка — базова сторінка (робочий вигляд). Приклад — дія «Кіно», 5 активних варіантів.
+
+  flows.md, main job: Трійка · loading → «Трійку зібрано? — так» → Трійка → «Щось із трійки підходить?»
+    так                             → Варіант (variant.html)
+    ні, активних більше трьох       → «Інші три» → Трійка · завантаження
+    ні, спробувати іншу дію         → «Назад» → Дошка
+
+  Персона: П1, вечір, втомлена. Що видно одразу (jtbd.md):
+    R6 — кілька своїх ідей поруч, згадувати не треба
+    R7 — перший результат уже після одного тапу
+    E1 — «Інші три» без докору й без лічби пропущеного
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трійка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Трійка">
+    <ul>
+      <li><span aria-current="page">Робочий вигляд</span></li>
+      <li><a href="trio-error.html">Помилка</a></li>
+      <li><a href="trio-loading.html">Завантаження</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject"><a href="action.html">Кіно</a></h1>
+    </header>
+
+    <main>
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <ul class="chips">
+          <li><button type="button" aria-pressed="false">вдома</button></li>
+          <li><button type="button" aria-pressed="false">мало сил</button></li>
+          <li><button type="button" aria-pressed="false">з дітьми</button></li>
+        </ul>
+      </aside>
+
+      <section class="trio" data-zone="3" aria-labelledby="subject">
+        <ul>
+          <li><article><a href="variant.html"><h2>Амелі</h2></a></article></li>
+          <li><article><a href="variant.html"><h2>Тіні забутих предків</h2></a></article></li>
+          <li><article><a href="variant.html"><h2>Мої думки тихі</h2></a></article></li>
+        </ul>
+      </section>
+
+      <div class="actions" data-zone="4">
+        <a href="trio-loading.html">Інші три</a>
+        <a href="capture.html">Додати варіант</a>
+      </div>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на Дошку, щоб вибрати іншу дію. Назва дії замість назви екрана: тап по ній відкриває Дію, у вайрфреймі це приклад «Акварель».</li>
+      <li><strong>Чипи тегів</strong> Лишають варіанти з цим тегом. Необов'язково, видно лише тим, хто має теги. Порожньо під тегом — крок 08.</li>
+      <li><strong>Варіанти</strong> Головна дія екрана: тап по варіанту відкриває його картку, там вибір закінчується. Три рівноцінні картки. Усі три ведуть на один приклад, «Амелі».</li>
+      <li><strong>Дії під трійкою</strong> «Інші три» збирає нову трійку. Кнопка є, лише коли активних варіантів більше трьох. «Додати варіант» відкриває Запис для цієї дії.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Трійка належить їй. «Записати» створює нову дію, а не варіант.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Щось підходить: тап по варіанту: <a href="variant.html">Варіант</a></li>
+        <li>Не підходить, є ще варіанти, «Інші три»: <a href="trio-loading.html">Трійка · завантаження</a></li>
+        <li>Не підходить, варіантів три або менше: «Інші три» немає. Лишається «Назад» або закрити застосунок.</li>
+        <li>Інша дія, «Назад»: <a href="board.html">Дошка</a></li>
+        <li>«Додати варіант»: <a href="capture.html">Запис</a>. Поки це загальна форма: вигляд для нового варіанта і повернення в Трійку — крок 08.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>
