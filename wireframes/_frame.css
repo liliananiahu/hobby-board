@@ -206,6 +206,33 @@ body {
   grid-template-columns: minmax(0, 1fr);
 }
 
+/* Розкривна кнопка з рештою дій */
+.device summary {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid var(--w-line);
+  list-style: none;
+  cursor: pointer;
+}
+
+.device summary::-webkit-details-marker {
+  display: none;
+}
+
+.device summary:focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device details[open] > summary {
+  background: var(--w-fill);
+}
+
+.device details > .actions {
+  margin-top: 12px;
+}
+
 .device .actions > :last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
