@@ -105,6 +105,15 @@ html.hbnav-on body {
   content: none;
 }
 
+.hbnav .hbnav-section {
+  display: block;
+  padding: 8px 10px 4px;
+  color: var(--hbnav-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
 .hbnav .hbnav-link {
   display: block;
   padding: 8px 10px 8px calc(10px + var(--hbnav-depth, 0) * 14px);

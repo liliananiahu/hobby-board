@@ -18,6 +18,8 @@
 | [sitemap.md](sitemap.md) | Карта сайту: сутності, реєстр екранів, навігація, матриця «jobs × екрани» |
 | [flows.md](flows.md) | User flows: main job, запис, теги, групи, резервна копія |
 | [ia.html](ia.html) · [на сайті](https://liliananiahu.github.io/hobby-board/ia.html) | Знімок IA однією сторінкою: дерево екранів, схеми flows, трасування |
+| [wireframes/_conventions.md](wireframes/_conventions.md) | Правила вайрфреймів: рамка, навігація, розмітка, дані, стани |
+| [wireframes/board.html](wireframes/board.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/board.html) | Вайрфрейм головного екрана, Дошка |
 | [research/](research/) | Дослідження |
 | [research/research.md](research/research.md) | Висновки ресерчу: конкуренти, бенчмарк, патерни, висновки (кроки 03–06) |
 | [research/research.html](research/research.html) · [на сайті](https://liliananiahu.github.io/hobby-board/research/research.html) | Те саме однією сторінкою: таблиці порівняння й скріни |
