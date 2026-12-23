@@ -1,0 +1,148 @@
+<!doctype html>
+<!--
+  Виконано · завантаження. Основа — done.html. Два випадки на одній сторінці:
+    без #    — читаємо список
+    #return  — повертаємо, список видно, кнопки недоступні
+
+  flows.md, R5 «Після спроби», гілка «помітила згодом, Ще → Виконано чи Архів»:
+    «Список відкрито?»  так → список або порожній; ні → помилка
+    «Повернено?»        так → Дошка з повідомленням (board.html#restored); ні → помилка #return
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Виконано · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Виконано">
+    <ul>
+      <li><a href="done.html">Робочий вигляд</a></li>
+      <li><a href="done-empty.html">Порожній</a></li>
+      <li><a href="done-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Виконано</h1>
+    </header>
+
+    <main>
+      <p class="lead" data-zone="2">Одноразові дії й варіанти після виконання. Повертаються туди, де були.</p>
+
+      <ul class="list base" data-zone="3" aria-hidden="true">
+        <li><span class="stub"></span></li>
+        <li><span class="stub"></span></li>
+        <li><span class="stub"></span></li>
+        <li><span class="stub"></span></li>
+      </ul>
+      <div class="state base" role="status">
+        <p>Відкриваємо «Виконано»…</p>
+      </div>
+
+      <div class="view" id="return" data-zone="3">
+        <div class="message" role="status">
+          <p>Повертаємо «Концерт у філармонії»…</p>
+        </div>
+
+        <ul class="list">
+          <li>
+            <article aria-labelledby="a1">
+              <h2 id="a1">Концерт у філармонії</h2>
+              <p>Дія · повернеться в «перевірене»</p>
+              <a role="link" aria-disabled="true" aria-describedby="a1">Повернути</a>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="a2">
+              <h2 id="a2">Паразити</h2>
+              <p>Варіант · повернеться в «Кіно»</p>
+              <a role="link" aria-disabled="true" aria-describedby="a2">Повернути</a>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="a3">
+              <h2 id="a3">Дегустація сирів</h2>
+              <p>Дія · повернеться в «хочу спробувати»</p>
+              <a role="link" aria-disabled="true" aria-describedby="a3">Повернути</a>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="a4">
+              <h2 id="a4">Сто років самотності</h2>
+              <p>Варіант · повернеться в «Читання»</p>
+              <a role="link" aria-disabled="true" aria-describedby="a4">Повернути</a>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="a5">
+              <h2 id="a5">Шерлок</h2>
+              <p>Варіант · повернеться в «Серіали», разом з дією з архіву</p>
+              <a role="link" aria-disabled="true" aria-describedby="a5">Повернути</a>
+            </article>
+          </li>
+        </ul>
+      </div>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html" aria-current="page">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» закриває екран і повертає туди, звідки відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Пояснення</strong> Без змін.</li>
+      <li><strong>Виконані дії й варіанти</strong> На місці карток — сірі заглушки того самого розміру, їхня кількість умовна. Поки повертаємо, список видно, а кнопки «Повернути» тимчасово недоступні. Дії тут немає: стан минає сам.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Повертаємо: <a href="done-loading.html#return">#return</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Список відкрито: <a href="done.html">Виконано</a></li>
+        <li>Список відкрито, він порожній: <a href="done-empty.html">Виконано · порожній</a></li>
+        <li>Список не відкрито: <a href="done-error.html">Виконано · помилка</a></li>
+        <li>Повернено: <a href="board.html#restored">Дошка з повідомленням</a>. Приклад там завжди один — дія «Серіали» з архіву. Після повернення з Виконано повідомлення таке саме, але з назвою повернутої дії чи варіанта.</li>
+        <li>«Повернути» біля «Шерлока»: його дія «Серіали» в архіві, тому повертаються обидва (рішення PM 23.12.2026): <a href="board.html#unarchived">Дошка з повідомленням</a>. Картка каже про це ще до тапу.</li>
+        <li>Не повернено: <a href="done-error.html#return">Виконано · помилка, не вдалося повернути</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

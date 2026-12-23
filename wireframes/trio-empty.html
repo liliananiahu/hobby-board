@@ -1,0 +1,102 @@
+<!doctype html>
+<!--
+  Трійка · порожній: під увімкненим тегом варіантів немає. Основа — trio.html.
+
+  flows.md, R4: Трійка · loading → «Трійку зібрано? — так, але під тег нічого немає» → Трійка · empty
+    зняла або змінила тег → Трійка · завантаження
+    «Назад»               → Дошка
+  Зовсім без активних варіантів Трійка не відкривається: результат вибору — Дія.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Трійка · порожній</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Трійка">
+    <ul>
+      <li><a href="trio.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Порожній</span></li>
+      <li><a href="trio-error.html">Помилка</a></li>
+      <li><a href="trio-loading.html">Завантаження</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject"><a href="action.html">Кіно</a></h1>
+    </header>
+
+    <main>
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <ul class="chips">
+          <li><button type="button" aria-pressed="false">вдома</button></li>
+          <li><button type="button" aria-pressed="false">мало сил</button></li>
+          <li><button type="button" aria-pressed="true">з дітьми</button></li>
+        </ul>
+      </aside>
+
+      <section class="trio" data-zone="3" aria-labelledby="subject">
+        <div class="state">
+          <p>З тегом «з дітьми» варіантів немає.</p>
+          <a href="trio-loading.html">Зняти тег</a>
+        </div>
+      </section>
+
+      <div class="actions" data-zone="4">
+        <a href="capture.html#variant">Додати варіант</a>
+      </div>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на Дошку, щоб вибрати іншу дію. Назва дії замість назви екрана: тап по ній відкриває Дію, у вайрфреймі це приклад «Акварель».</li>
+      <li><strong>Чипи тегів</strong> Лишаються на місці, увімкнено «з дітьми». Можна вибрати інший тег або зняти цей.</li>
+      <li><strong>Варіанти</strong> На місці карток — головна дія стану: «Зняти тег», збирає трійку без фільтра.</li>
+      <li><strong>Дії під трійкою</strong> «Інші три» немає: під тегом немає з чого збирати. «Додати варіант» лишається, відкриває Запис для цієї дії.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Трійка належить їй. «Записати» створює нову дію, а не варіант.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Зняти тег» або тап по іншому тегу: <a href="trio-loading.html">Трійка · завантаження</a></li>
+        <li>«Додати варіант»: <a href="capture.html#variant">Запис нового варіанта</a></li>
+        <li>«Назад», інша дія: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

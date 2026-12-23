@@ -5,6 +5,7 @@
   flows.md, R1: «Збережено? — ні» → Запис · error:
     «Спробувати ще раз»              → Запис · завантаження
     «Скопіювати текст», «Скасувати»  → ідея в буфері, людина виходить на Дошку
+  Інші випадки: #empty, #title, #tag. Кожен — уся форма цілком, бо в ній інші дані.
   Введене лишається в полях. Причину називаємо; тут приклад — заповнена пам'ять.
 -->
 <html lang="uk">
@@ -36,7 +37,7 @@
     </header>
 
     <main>
-      <form>
+      <form class="base">
         <div class="fields" data-zone="2">
           <p id="enough">Досить назви або посилання.</p>
           <label for="name">Назва</label>
@@ -67,8 +68,184 @@
             <li><button type="button" aria-pressed="false">вдома</button></li>
             <li><button type="button" aria-pressed="false">мало сил</button></li>
             <li><button type="button" aria-pressed="false">з дітьми</button></li>
-            <li><button type="button">Новий тег</button></li>
           </ul>
+          <details>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="new-tag">Назва тегу</label>
+              <input id="new-tag" type="text">
+              <button type="button">Додати</button>
+            </div>
+          </details>
+        </section>
+      </form>
+
+      <!-- Немає ні назви, ні посилання -->
+      <form class="view" id="empty">
+        <div class="fields" data-zone="2">
+          <p id="empty-enough">Досить назви або посилання.</p>
+          <label for="empty-name">Назва</label>
+          <input id="empty-name" type="text" aria-describedby="empty-enough empty-error" aria-invalid="true">
+          <label for="empty-link">Посилання</label>
+          <input id="empty-link" type="url" aria-describedby="empty-enough empty-error" aria-invalid="true">
+          <p id="empty-error" role="alert"><strong>Додай назву або посилання</strong></p>
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="empty-more">
+          <h2 id="empty-more">За бажанням</h2>
+          <label for="empty-note">Нотатка</label>
+          <textarea id="empty-note" rows="3"></textarea>
+          <label for="empty-place">Локація</label>
+          <input id="empty-place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="empty-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="empty-tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+          </ul>
+          <details>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="empty-new-tag">Назва тегу</label>
+              <input id="empty-new-tag" type="text">
+              <button type="button">Додати</button>
+            </div>
+          </details>
+        </section>
+      </form>
+
+      <!-- Назву з посилання не отримано. Зберегти це не заважає -->
+      <form class="view" id="title">
+        <div class="fields" data-zone="2">
+          <p id="title-enough">Досить назви або посилання.</p>
+          <label for="title-name">Назва</label>
+          <input id="title-name" type="text" aria-describedby="title-enough">
+          <label for="title-link">Посилання</label>
+          <input id="title-link" type="url" aria-describedby="title-enough" value="https://www.youtube.com/watch?v=…">
+          <div role="alert">
+            <p><strong>Не вдалося отримати назву</strong></p>
+            <p>Посилання збережеться і без неї.</p>
+          </div>
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="title-more">
+          <h2 id="title-more">За бажанням</h2>
+          <label for="title-note">Нотатка</label>
+          <textarea id="title-note" rows="3"></textarea>
+          <label for="title-place">Локація</label>
+          <input id="title-place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="title-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="title-tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+          </ul>
+          <details>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="title-new-tag">Назва тегу</label>
+              <input id="title-new-tag" type="text">
+              <button type="button">Додати</button>
+            </div>
+          </details>
+        </section>
+      </form>
+
+      <!-- Назва нового тегу порожня або вже є. Приклад — друге -->
+      <form class="view" id="tag">
+        <div class="fields" data-zone="2">
+          <p id="tag-enough">Досить назви або посилання.</p>
+          <label for="tag-name">Назва</label>
+          <input id="tag-name" type="text" aria-describedby="tag-enough" value="Ліплення з глини">
+          <label for="tag-link">Посилання</label>
+          <input id="tag-link" type="url" aria-describedby="tag-enough" value="https://www.instagram.com/p/DKw7sQ…">
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="tag-more">
+          <h2 id="tag-more">За бажанням</h2>
+          <label for="tag-note">Нотатка</label>
+          <textarea id="tag-note" rows="3"></textarea>
+          <label for="tag-place">Локація</label>
+          <input id="tag-place" type="text">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="tag-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="tag-tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+          </ul>
+          <details open>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="tag-new-tag">Назва тегу</label>
+              <input id="tag-new-tag" type="text" value="вдома" aria-invalid="true" aria-describedby="tag-tag-error">
+              <div id="tag-tag-error" role="alert">
+                <p><strong>Такий тег уже є</strong></p>
+                <p>Вибери його серед тегів або зміни назву.</p>
+              </div>
+              <button type="button">Додати</button>
+            </div>
+          </details>
+        </section>
+      </form>
+
+      <!-- Фото не додалось, решта зберігається: capture-error.html#photo -->
+      <form class="view" id="photo">
+        <div class="fields" data-zone="2">
+          <p id="photo-enough">Досить назви або посилання.</p>
+          <label for="photo-name">Назва</label>
+          <input id="photo-name" type="text" aria-describedby="photo-enough" value="Ліплення з глини">
+          <label for="photo-link">Посилання</label>
+          <input id="photo-link" type="url" aria-describedby="photo-enough" value="https://www.instagram.com/p/DKw7sQ…">
+        </div>
+
+        <div class="save" data-zone="3">
+          <a href="capture-loading.html">Зберегти</a>
+        </div>
+
+        <section class="fields" data-zone="4" aria-labelledby="photo-more">
+          <h2 id="photo-more">За бажанням</h2>
+          <label for="photo-note">Нотатка</label>
+          <textarea id="photo-note" rows="3"></textarea>
+          <label for="photo-place">Локація</label>
+          <input id="photo-place" type="text">
+          <h3>Фото</h3>
+          <div role="alert">
+            <p><strong>Фото не додалось</strong></p>
+            <p>Решта збережеться і без нього.</p>
+          </div>
+          <button type="button">Додати інше фото</button>
+          <h3 id="photo-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="photo-tags">
+            <li><button type="button" aria-pressed="false">вдома</button></li>
+            <li><button type="button" aria-pressed="false">мало сил</button></li>
+            <li><button type="button" aria-pressed="false">з дітьми</button></li>
+          </ul>
+          <details>
+            <summary>Новий тег</summary>
+            <div class="fields">
+              <label for="photo-new-tag">Назва тегу</label>
+              <input id="photo-new-tag" type="text">
+              <button type="button">Додати</button>
+            </div>
+          </details>
         </section>
       </form>
     </main>
@@ -88,6 +265,16 @@
       <ul>
         <li>«Спробувати ще раз»: <a href="capture-loading.html">Запис · завантаження</a></li>
         <li>«Скасувати», за потреби спершу скопіювавши текст: <a href="board-loading.html">Дошка · завантаження</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="capture-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото.</li>
+        <li>Немає ні назви, ні посилання: <a href="capture-error.html#empty">#empty</a>. Курсор повертається в «Назву». Людина дописує і зберігає: <a href="capture-loading.html">Запис · завантаження</a>, або виходить через «Скасувати».</li>
+        <li>Назву з посилання не отримано: <a href="capture-error.html#title">#title</a>. «Зберегти» працює: посилання стане назвою. Назву можна й написати самій.</li>
+        <li>Назва тегу порожня або такий тег уже є: <a href="capture-error.html#tag">#tag</a>. Для порожньої на тому самому місці — «Дай тегу назву». Передумала: ще раз тап по «Новий тег», поле згортається, а запис лишається.</li>
+        <li>Для нового варіанта помилки ті самі, а «Скасувати» повертає туди, звідки відкрили: <a href="trio.html">Трійка</a> або <a href="action.html">Дія</a>.</li>
       </ul>
     </nav>
   </aside>

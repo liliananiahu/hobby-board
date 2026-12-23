@@ -1,0 +1,133 @@
+<!doctype html>
+<!--
+  Дія · завантаження: переносимо в «хочу спробувати». Основа — action.html.
+
+  flows.md, R5 «Після спроби» і R1: Дія → Дія · loading → «Перенесено?»
+    так → Дошка з повідомленням (action-success.html)
+    ні  → Дія · помилка (action-error.html#move)
+  Інші випадки: #archive, #variant-move, #save.
+  Замість сірих смуг — сама картка: вона вже є, ховати її не треба.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дія · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Дія">
+    <ul>
+      <li><a href="action.html">Робочий вигляд</a></li>
+      <li><a href="action-empty.html">Порожній</a></li>
+      <li><a href="action-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="action-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject">Акварель</h1>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="subject">
+        <p data-zone="2">Багаторазова, у «Перевіреному»</p>
+
+        <section data-zone="3" aria-labelledby="note">
+          <h2 id="note">Нотатка</h2>
+          <p>Папір і фарби в нижній шухляді</p>
+        </section>
+
+        <section data-zone="4" aria-labelledby="link">
+          <h2 id="link">Посилання</h2>
+          <a role="link" aria-disabled="true">youtube.com/watch?v=…</a>
+        </section>
+
+        <section data-zone="5" aria-labelledby="tags">
+          <h2 id="tags">Теги</h2>
+          <ul class="tags">
+            <li>вдома</li>
+          </ul>
+        </section>
+
+        <section class="variants" data-zone="6" aria-labelledby="variants">
+          <h2 id="variants">Варіанти</h2>
+          <a role="link" aria-disabled="true">Додати варіант</a>
+        </section>
+      </article>
+
+      <div class="actions stack" data-zone="7">
+        <div class="save">
+          <p class="base" role="status">Переносимо в «хочу спробувати»…</p>
+          <p class="view" id="archive" role="status">Переносимо в архів…</p>
+          <p class="view" id="variant-move" role="status">Переносимо як варіант…</p>
+          <p class="view" id="save" role="status">Зберігаємо зміни…</p>
+        </div>
+        <button type="button" disabled>Редагувати</button>
+        <button type="button" disabled>Перемістити</button>
+      </div>
+    </main>
+
+    <footer data-zone="8">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» працює: людина виходить на Дошку, а збереження чи перенесення завершується саме. Воно нічого не скасовує.</li>
+      <li><strong>Тип і група</strong> Ще стара група: перенесення триває.</li>
+      <li><strong>Нотатка</strong> Без змін.</li>
+      <li><strong>Посилання</strong> Видно, але поки не натискається.</li>
+      <li><strong>Теги</strong> Без змін.</li>
+      <li><strong>Варіанти</strong> «Додати варіант» поки недоступне.</li>
+      <li><strong>Дії з дією</strong> Над кнопками — короткий текст, що відбувається. Кнопки недоступні. Дії немає: стан минає сам.</li>
+      <li><strong>Глобальна навігація</strong> Без змін.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Перенесено: <a href="action-success.html">Дія · успіх</a></li>
+        <li>Не перенесено: <a href="action-error.html#move">Дія · помилка</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Переносимо в архів: <a href="action-loading.html#archive">#archive</a>. Далі <a href="action-success.html#archive">Дія · успіх</a> або <a href="action-error.html#move">Дія · помилка</a></li>
+        <li>Переносимо як варіант: <a href="action-loading.html#variant-move">#variant-move</a>. Далі <a href="action-success.html#moved">Дія · успіх</a> або <a href="action-error.html#move">Дія · помилка</a></li>
+        <li>Зберігаємо зміни: <a href="action-loading.html#save">#save</a>. Далі <a href="action.html">Дія</a> вже зі змінами, без повідомлення, або <a href="action-error.html#save">Дія · помилка</a></li>
+        <li>«Сподобалось» і «Виконано» мають той самий вигляд: «Переносимо в «перевірене»…», «Переносимо у «Виконано»…».</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

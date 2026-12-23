@@ -6,6 +6,8 @@
     «Спробувати ще раз»       → знову «Посилання відкрилось?»
     назви й нотатки досить    → job закрито
     «Назад», вибрати інше     → та сама Трійка
+  Інші випадки: #move — не вдалося перенести чи прибрати, варіант лишився на місці;
+  #save — не вдалося зберегти зміни, введене лишається у формі.
   Без мережі не працює лише посилання, тому решта картки на місці.
 -->
 <html lang="uk">
@@ -25,6 +27,8 @@
     <ul>
       <li><a href="variant.html">Робочий вигляд</a></li>
       <li><span aria-current="page">Помилка</span></li>
+      <li><a href="variant-loading.html">Завантаження</a></li>
+      <li><a href="variant-success.html">Успіх</a></li>
     </ul>
   </nav>
 
@@ -35,35 +39,400 @@
     </header>
 
     <main>
-      <article class="card" aria-labelledby="subject">
-        <section data-zone="2" aria-labelledby="note">
-          <h2 id="note">Нотатка</h2>
-          <p>Радила Оля, добре йде під плед і чай</p>
-        </section>
+      <!-- Посилання не відкрилось -->
+      <div class="base">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="note">
+            <h2 id="note">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
 
-        <section data-zone="3" aria-labelledby="link">
-          <h2 id="link">Посилання</h2>
-          <p>imdb.com/title/…</p>
-          <div class="state" role="alert">
-            <p><strong>Посилання не відкрилось</strong></p>
-            <p>Немає інтернету. Решта картки доступна і без нього.</p>
-            <a href="variant.html">Спробувати ще раз</a>
-          </div>
-        </section>
+          <section data-zone="3" aria-labelledby="link">
+            <h2 id="link">Посилання</h2>
+            <p>imdb.com/title/…</p>
+            <div class="state" role="alert">
+              <p><strong>Посилання не відкрилось</strong></p>
+              <p>Немає інтернету. Решта картки доступна і без нього.</p>
+              <a href="variant.html">Спробувати ще раз</a>
+            </div>
+          </section>
 
-        <section data-zone="4" aria-labelledby="tags">
-          <h2 id="tags">Теги</h2>
-          <ul class="tags">
-            <li>вдома</li>
-            <li>мало сил</li>
-          </ul>
-        </section>
-      </article>
+          <section data-zone="4" aria-labelledby="tags">
+            <h2 id="tags">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
 
-      <div class="actions" data-zone="5">
-        <button type="button">Виконано</button>
-        <button type="button">Прибрати з дії</button>
-        <button type="button">Редагувати</button>
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="name-edit">Назва</label>
+                <input id="name-edit" type="text" value="Амелі">
+                <label for="url-edit">Посилання</label>
+                <input id="url-edit" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="text-edit">Нотатка</label>
+                <textarea id="text-edit" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="place-edit">Локація</label>
+                <input id="place-edit" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="type-edit">Тип</h3>
+                <ul class="chips" aria-labelledby="type-edit">
+                  <li><button type="button" aria-pressed="true">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+                </ul>
+                <h3 id="chips-edit">Теги</h3>
+                <ul class="chips" aria-labelledby="chips-edit">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="tag-edit">Назва тегу</label>
+                    <input id="tag-edit" type="text">
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="reflection-edit">
+                <h2 id="reflection-edit">Рефлексія</h2>
+                <label id="memo-label-edit" for="memo-edit">Нотатка</label>
+                <textarea id="memo-edit" rows="3" aria-labelledby="reflection-edit memo-label-edit"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="reflection-edit">Додати фото</button>
+              </section>
+
+              <div class="save">
+                <a href="variant-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
+      <!-- Назва тегу порожня або вже є -->
+      <div class="view" id="tag">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="tag-note">
+            <h2 id="tag-note">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
+
+          <section data-zone="3" aria-labelledby="tag-link">
+            <h2 id="tag-link">Посилання</h2>
+            <p>imdb.com/title/…</p>
+          </section>
+
+          <section data-zone="4" aria-labelledby="tag-tags">
+            <h2 id="tag-tags">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
+
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="tag-name-edit">Назва</label>
+                <input id="tag-name-edit" type="text" value="Амелі">
+                <label for="tag-url-edit">Посилання</label>
+                <input id="tag-url-edit" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="tag-text-edit">Нотатка</label>
+                <textarea id="tag-text-edit" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="tag-place-edit">Локація</label>
+                <input id="tag-place-edit" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="tag-type-edit">Тип</h3>
+                <ul class="chips" aria-labelledby="tag-type-edit">
+                  <li><button type="button" aria-pressed="true">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+                </ul>
+                <h3 id="tag-chips-edit">Теги</h3>
+                <ul class="chips" aria-labelledby="tag-chips-edit">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details open>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="tag-tag-edit">Назва тегу</label>
+                    <input id="tag-tag-edit" type="text" value="вдома" aria-invalid="true">
+                    <p role="alert"><strong>Такий тег уже є</strong> Вибери його серед чипів вище або зміни назву.</p>
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="tag-reflection-edit">
+                <h2 id="tag-reflection-edit">Рефлексія</h2>
+                <label id="tag-memo-label-edit" for="tag-memo-edit">Нотатка</label>
+                <textarea id="tag-memo-edit" rows="3" aria-labelledby="tag-reflection-edit tag-memo-label-edit"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="tag-reflection-edit">Додати фото</button>
+              </section>
+
+              <div class="save">
+                <a href="variant-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
+      <!-- Фото не додалось, решта зберігається: variant-error.html#photo -->
+      <div class="view" id="photo">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="photo-note">
+            <h2 id="photo-note">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
+
+          <section data-zone="3" aria-labelledby="photo-link">
+            <h2 id="photo-link">Посилання</h2>
+            <p>imdb.com/title/…</p>
+          </section>
+
+          <section data-zone="4" aria-labelledby="photo-tags">
+            <h2 id="photo-tags">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
+
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="photo-name-edit">Назва</label>
+                <input id="photo-name-edit" type="text" value="Амелі">
+                <label for="photo-url-edit">Посилання</label>
+                <input id="photo-url-edit" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="photo-text-edit">Нотатка</label>
+                <textarea id="photo-text-edit" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="photo-place-edit">Локація</label>
+                <input id="photo-place-edit" type="text">
+                <h3>Фото</h3>
+                <div role="alert">
+                  <p><strong>Фото не додалось</strong></p>
+                  <p>Решта збережеться і без нього.</p>
+                </div>
+                <button type="button">Додати інше фото</button>
+                <h3 id="photo-type-edit">Тип</h3>
+                <ul class="chips" aria-labelledby="photo-type-edit">
+                  <li><button type="button" aria-pressed="true">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+                </ul>
+                <h3 id="photo-chips-edit">Теги</h3>
+                <ul class="chips" aria-labelledby="photo-chips-edit">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="photo-tag-edit">Назва тегу</label>
+                    <input id="photo-tag-edit" type="text">
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="photo-reflection-edit">
+                <h2 id="photo-reflection-edit">Рефлексія</h2>
+                <label id="photo-memo-label-edit" for="photo-memo-edit">Нотатка</label>
+                <textarea id="photo-memo-edit" rows="3" aria-labelledby="photo-reflection-edit photo-memo-label-edit"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="photo-reflection-edit">Додати фото</button>
+              </section>
+
+              <div class="save">
+                <a href="variant-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
+      <!-- Не вдалося перенести чи прибрати -->
+      <div class="view" id="move">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="note-move">
+            <h2 id="note-move">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
+
+          <section data-zone="3" aria-labelledby="link-move">
+            <h2 id="link-move">Посилання</h2>
+            <!-- У продукті відкриває сайт. У вайрфреймі показує гілку «не відкрилось» -->
+            <a href="variant-error.html">imdb.com/title/…</a>
+          </section>
+
+          <section data-zone="4" aria-labelledby="tags-move">
+            <h2 id="tags-move">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
+
+        <div class="state" role="alert">
+          <p><strong>Не вдалося перенести варіант</strong></p>
+          <p>«Амелі» лишається на місці.</p>
+          <a href="variant-loading.html">Спробувати ще раз</a>
+        </div>
+
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="name-move">Назва</label>
+                <input id="name-move" type="text" value="Амелі">
+                <label for="url-move">Посилання</label>
+                <input id="url-move" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="text-move">Нотатка</label>
+                <textarea id="text-move" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="place-move">Локація</label>
+                <input id="place-move" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="type-move">Тип</h3>
+                <ul class="chips" aria-labelledby="type-move">
+                  <li><button type="button" aria-pressed="true">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+                </ul>
+                <h3 id="chips-move">Теги</h3>
+                <ul class="chips" aria-labelledby="chips-move">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="tag-move">Назва тегу</label>
+                    <input id="tag-move" type="text">
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="reflection-move">
+                <h2 id="reflection-move">Рефлексія</h2>
+                <label id="memo-label-move" for="memo-move">Нотатка</label>
+                <textarea id="memo-move" rows="3" aria-labelledby="reflection-move memo-label-move"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="reflection-move">Додати фото</button>
+              </section>
+
+              <div class="save">
+                <a href="variant-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+      </div>
+
+      <!-- Не вдалося зберегти зміни -->
+      <div class="view" id="save">
+        <article class="card" aria-labelledby="subject">
+          <section data-zone="2" aria-labelledby="note-save">
+            <h2 id="note-save">Нотатка</h2>
+            <p>Радила Оля, добре йде під плед і чай</p>
+          </section>
+
+          <section data-zone="3" aria-labelledby="link-save">
+            <h2 id="link-save">Посилання</h2>
+            <!-- У продукті відкриває сайт. У вайрфреймі показує гілку «не відкрилось» -->
+            <a href="variant-error.html">imdb.com/title/…</a>
+          </section>
+
+          <section data-zone="4" aria-labelledby="tags-save">
+            <h2 id="tags-save">Теги</h2>
+            <ul class="tags">
+              <li>вдома</li>
+              <li>мало сил</li>
+            </ul>
+          </section>
+        </article>
+
+        <div class="actions" data-zone="5">
+          <a href="variant-loading.html">Виконано</a>
+          <a href="variant-loading.html#remove">Прибрати з дії</a>
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="name-save">Назва</label>
+                <input id="name-save" type="text" value="Амелі">
+                <label for="url-save">Посилання</label>
+                <input id="url-save" type="text" inputmode="url" value="imdb.com/title/…">
+                <label for="text-save">Нотатка</label>
+                <textarea id="text-save" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+                <label for="place-save">Локація</label>
+                <input id="place-save" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="type-save">Тип</h3>
+                <ul class="chips" aria-labelledby="type-save">
+                  <li><button type="button" aria-pressed="false">одноразовий</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазовий</button></li>
+                </ul>
+                <h3 id="chips-save">Теги</h3>
+                <ul class="chips" aria-labelledby="chips-save">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="true">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="tag-save">Назва тегу</label>
+                    <input id="tag-save" type="text">
+                  </div>
+                </details>
+              </div>
+
+              <section class="fields" aria-labelledby="reflection-save">
+                <h2 id="reflection-save">Рефлексія</h2>
+                <label id="memo-label-save" for="memo-save">Нотатка</label>
+                <textarea id="memo-save" rows="3" aria-labelledby="reflection-save memo-label-save"></textarea>
+                <h3>Фото</h3>
+                <button type="button" aria-describedby="reflection-save">Додати фото</button>
+              </section>
+
+              <div class="state" role="alert">
+                <p><strong>Не вдалося зберегти зміни</strong></p>
+                <p>Твої зміни лишаються у формі.</p>
+                <a href="variant-loading.html#save">Спробувати ще раз</a>
+                <a href="variant.html">Скасувати</a>
+              </div>
+            </form>
+          </details>
+        </div>
       </div>
     </main>
 
@@ -72,7 +441,18 @@
         <ul>
           <li><a href="board.html" aria-current="true">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>
@@ -86,7 +466,7 @@
       <li><strong>Нотатка</strong> Без змін. Назви й нотатки часто досить, щоб почати без посилання.</li>
       <li><strong>Посилання</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. Повідомлення стоїть біля того, що не спрацювало.</li>
       <li><strong>Теги</strong> Лише для читання. Змінити їх можна в редагуванні.</li>
-      <li><strong>Дії з варіантом</strong> Другорядні, тому внизу. «Виконано» є лише в одноразового варіанта, як цей. «Прибрати з дії» і «Редагувати» — у будь-якого. У редагуванні можна додати й рефлексію, нотатку з фото. Картка про неї не нагадує, а додану показує. Що після них — крок 08, поки кнопки нікуди не ведуть.</li>
+      <li><strong>Дії з варіантом</strong> Другорядні, тому внизу. «Виконано» є лише в одноразового варіанта, як цей. «Прибрати з дії» і «Редагувати» — у будь-якого. «Редагувати» розкриває форму на місці, повторний тап її згортає. Теги й новий тег необов'язкові. Рефлексія, нотатка з фото, теж: картка про неї не нагадує, а додану показує. У випадках #move і #save повідомлення стоїть біля того, що не спрацювало.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. Звідси на неї один тап.</li>
     </ol>
     <nav aria-label="Далі за flow">
@@ -96,6 +476,17 @@
         <li>«Спробувати ще раз», не відкрилось: лишається ця сторінка.</li>
         <li>Назви й нотатки досить: job закрито просто тут.</li>
         <li>Вибрати інше, «Назад»: <a href="trio.html">Трійка</a>, та сама</li>
+        <li>Не вдалося перенести, «Спробувати ще раз»: <a href="variant-loading.html">Варіант · завантаження</a>. Якщо не вдалося прибрати: <a href="variant-loading.html#remove">прибираємо з дії</a></li>
+        <li>Не вдалося зберегти, «Спробувати ще раз»: <a href="variant-loading.html#save">зберігаємо зміни</a>. «Скасувати»: <a href="variant.html">Варіант</a> без змін</li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="variant-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото. У рефлексії так само.</li>
+        <li><a href="variant-error.html#tag">Назва тегу порожня або такий тег уже є</a>. Для порожньої назви текст «Впиши назву тегу». Виправляють на місці, решта введеного лишається.</li>
+        <li><a href="variant-error.html#move">Не вдалося перенести чи прибрати</a>. Приклад — «Виконано». Після «Прибрати з дії» текст каже «Не вдалося прибрати варіант».</li>
+        <li><a href="variant-error.html#save">Не вдалося зберегти зміни</a>. Приклад: людина змінила тип на багаторазовий.</li>
       </ul>
     </nav>
   </aside>

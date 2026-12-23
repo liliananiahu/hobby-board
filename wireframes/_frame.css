@@ -447,6 +447,81 @@ body {
   font-weight: 700;
 }
 
+/* Меню «Ще»: аркуш над таб-баром, без окремого файлу */
+.device > footer summary {
+  min-height: 56px;
+  border: 0;
+}
+
+.device > footer details ul {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--w-ink);
+  border-bottom: 1px solid var(--w-line);
+  background: var(--w-paper);
+}
+
+.device > footer details li + li {
+  border-top: 1px solid var(--w-line);
+}
+
+.device > footer details a {
+  place-items: center start;
+  padding: 0 16px;
+}
+
+/* Інший випадок тієї самої сторінки: видно за адресою з #id замість .base */
+.device .view:not(:target),
+.device:has(#deleted:target) [data-without="deleted"],
+.device:has(.view:target) .base,
+.device:not(:has(#restored:target)) [data-with="restored"],
+.device:not(:has(#unarchived:target)) [data-with="unarchived"],
+.device:not(:has(#import:target)) [data-with="import"],
+.device:has(#import:target) [data-without="import"],
+.device:not(:has(#variant:target)) [data-with="variant"],
+.device:not(:has(#title:target)) [data-with="title"],
+.device:not(:has(#added:target)) [data-with="added"] {
+  display: none;
+}
+
+.device .view {
+  scroll-margin-top: 120px;
+}
+
+/* Повідомлення з дією «Повернути» */
+.device .message:where(:has(a)) {
+  display: grid;
+  gap: 12px;
+}
+
+.device .message a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-ink);
+}
+
+/* Редагування на місці: форма всередині розкривної кнопки */
+.device .actions > details[open] {
+  grid-column: 1 / -1;
+}
+
+.device details > form {
+  margin-top: 12px;
+}
+
+.device .list article :is(details, button) {
+  grid-column: 1 / -1;
+}
+
+.device .list article summary {
+  background: var(--w-paper);
+}
+
 /* Перемикач станів над рамкою, поза продуктом */
 .states {
   flex: 1 0 100%;

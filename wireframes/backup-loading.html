@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  Резервна копія · завантаження. Основний випадок — готуємо файл. Основа — backup.html.
+
+  flows.md, E3:
+    експорт → готуємо файл → «Файл готовий?»
+    імпорт  → вибір файлу → #check, перевіряємо файл → «Файл підходить?» → «На дошці вже є дії?»
+            → #import, імпорт іде → «Імпорт завершено?»
+  Обидві кнопки недоступні в усіх трьох випадках: одночасно йде лише одна робота з файлом.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резервна копія · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Резервна копія">
+    <ul>
+      <li><a href="backup.html">Робочий вигляд</a></li>
+      <li><a href="backup-empty.html">Порожній</a></li>
+      <li><a href="backup-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="backup-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a data-without="import" href="board.html">Назад</a>
+      <a data-with="import" role="link" aria-disabled="true">Назад</a>
+      <h1>Резервна копія</h1>
+    </header>
+
+    <main class="blocks">
+      <section data-zone="2" aria-labelledby="export">
+        <h2 id="export">Зберегти копію</h2>
+        <p>Файл з усіма діями, варіантами, тегами, нотатками й фото. Збережи його поза застосунком, наприклад у Файлах або на диску.</p>
+        <div class="actions stack">
+          <button type="button" disabled>Зберегти копію</button>
+        </div>
+        <div class="state base" role="status">
+          <p>Готуємо файл…</p>
+        </div>
+      </section>
+
+      <section data-zone="3" aria-labelledby="import-h">
+        <h2 id="import-h">Відновити з копії</h2>
+        <p>Файл замінить усе, що зараз на дошці. Якщо там уже є дії, спершу спитаємо.</p>
+        <div class="actions stack">
+          <button type="button" disabled>Вибрати файл</button>
+        </div>
+        <div class="state view" id="check" role="status">
+          <p>Перевіряємо файл…</p>
+        </div>
+        <div class="state view" id="import" role="status">
+          <p>Відновлюємо дошку… Вийти можна буде, щойно закінчимо.</p>
+        </div>
+      </section>
+
+      <section id="privacy" data-zone="4" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Приватність</h2>
+        <p>Дошка зберігається лише на цьому пристрої. Ми її не бачимо, і вона нікуди не надсилається. Тому копія — єдиний спосіб не втратити зібране, якщо з телефоном щось станеться.</p>
+        <p>Анонімна аналітика рахує лише встановлення й відвідування. Хто ти і що на дошці, вона не знає.</p>
+      </section>
+    </main>
+
+    <footer data-zone="5">
+      <nav data-without="import" aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html" aria-current="page">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <nav data-with="import" aria-label="Головна навігація, недоступна">
+        <ul>
+          <li><a role="link" aria-disabled="true">Дошка</a></li>
+          <li><a role="link" aria-disabled="true">Записати</a></li>
+          <li><button type="button" disabled aria-current="true">Ще</button></li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку. Поки відновлюємо дошку, недоступне.</li>
+      <li><strong>Зберегти копію</strong> Кнопка тимчасово недоступна, під нею текст, що відбувається. Стан минає сам.</li>
+      <li><strong>Відновити з копії</strong> Так само: текст з'являється тут, коли перевіряємо файл або відновлюємо дошку.</li>
+      <li><strong>Приватність</strong> Без змін. Пункт «Приватність» у меню «Ще» веде на робочий вигляд, одразу до цього блоку.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще. Поки відновлюємо дошку, пункти недоступні: імпорт замінює все, тож записане в цю мить зникло б.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, готуємо файл: <a href="backup-loading.html">backup-loading.html</a></li>
+        <li>Перевіряємо файл: <a href="backup-loading.html#check">#check</a></li>
+        <li>Відновлюємо дошку: <a href="backup-loading.html#import">#import</a>. Єдиний випадок, коли з екрана не вийти. Якщо закрити сам застосунок, дошка лишиться, як була.</li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Файл готовий: <a href="backup-success.html">Резервна копія · успіх</a></li>
+        <li>Файл не створено: <a href="backup-error.html">Резервна копія · помилка</a></li>
+        <li>Файл підходить, на дошці є дії: <a href="backup.html#warning">попередження</a></li>
+        <li>Файл підходить, дій немає: <a href="backup-loading.html#import">відновлюємо дошку</a></li>
+        <li>Файл не підходить: <a href="backup-error.html#file">файл не підійшов</a></li>
+        <li>Дошку відновлено: <a href="board.html#backup">Дошка з повідомленням</a></li>
+        <li>Відновлення обірвалось: <a href="backup-error.html#import">дошка лишилась, як була</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Резервна копія · помилка. Основний випадок — не вдалося створити файл. Основа — backup.html.
+
+  flows.md, E3:
+    «Файл готовий? — ні»       → ця сторінка, повтор або «Назад»
+    «Файл підходить? — ні»     → #file, на дошці нічого не змінилось
+    «Імпорт завершено? — ні»   → #import, лишається стара дошка: нова стає на її місце лише цілою
+  Повідомлення стоїть у зоні, де сталася помилка. .view тут form, бо обіймає дві зони.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Резервна копія · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Резервна копія">
+    <ul>
+      <li><a href="backup.html">Робочий вигляд</a></li>
+      <li><a href="backup-empty.html">Порожній</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="backup-loading.html">Завантаження</a></li>
+      <li><a href="backup-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Резервна копія</h1>
+    </header>
+
+    <main class="blocks">
+      <section class="base" data-zone="2" aria-labelledby="export">
+        <h2 id="export">Зберегти копію</h2>
+        <p>Файл з усіма діями, варіантами, тегами, нотатками й фото. Збережи його поза застосунком, наприклад у Файлах або на диску.</p>
+        <div class="state" role="alert">
+          <p><strong>Не вдалося створити файл</strong></p>
+          <p>На дошці все на місці.</p>
+          <a href="backup-loading.html">Спробувати ще раз</a>
+        </div>
+      </section>
+
+      <section class="base" data-zone="3" aria-labelledby="import-h">
+        <h2 id="import-h">Відновити з копії</h2>
+        <p>Файл замінить усе, що зараз на дошці. Якщо там уже є дії, спершу спитаємо.</p>
+        <div class="actions stack">
+          <a href="backup-loading.html#check">Вибрати файл</a>
+        </div>
+      </section>
+
+      <form class="view" id="file">
+        <section data-zone="2" aria-labelledby="f-export">
+          <h2 id="f-export">Зберегти копію</h2>
+          <p>Файл з усіма діями, варіантами, тегами, нотатками й фото. Збережи його поза застосунком, наприклад у Файлах або на диску.</p>
+          <div class="actions stack">
+            <a class="main" href="backup-loading.html">Зберегти копію</a>
+          </div>
+        </section>
+
+        <section data-zone="3" aria-labelledby="f-import-h">
+          <h2 id="f-import-h">Відновити з копії</h2>
+          <p>Файл замінить усе, що зараз на дошці. Якщо там уже є дії, спершу спитаємо.</p>
+          <div class="state" role="alert">
+            <p><strong>Цей файл не підійшов</strong></p>
+            <p>На дошці нічого не змінилось. Потрібен файл, збережений у HobbyBoard.</p>
+            <a href="backup-loading.html#check">Вибрати інший файл</a>
+          </div>
+        </section>
+      </form>
+
+      <form class="view" id="import">
+        <section data-zone="2" aria-labelledby="i-export">
+          <h2 id="i-export">Зберегти копію</h2>
+          <p>Файл з усіма діями, варіантами, тегами, нотатками й фото. Збережи його поза застосунком, наприклад у Файлах або на диску.</p>
+          <div class="actions stack">
+            <a class="main" href="backup-loading.html">Зберегти копію</a>
+          </div>
+        </section>
+
+        <section data-zone="3" aria-labelledby="i-import-h">
+          <h2 id="i-import-h">Відновити з копії</h2>
+          <p>Файл замінить усе, що зараз на дошці. Якщо там уже є дії, спершу спитаємо.</p>
+          <div class="state" role="alert">
+            <p><strong>Не вдалося відновити дошку</strong></p>
+            <p>Дошка лишилась, як була.</p>
+            <a href="backup-loading.html#import">Спробувати ще раз</a>
+          </div>
+        </section>
+      </form>
+
+      <section id="privacy" data-zone="4" aria-labelledby="privacy-h">
+        <h2 id="privacy-h">Приватність</h2>
+        <p>Дошка зберігається лише на цьому пристрої. Ми її не бачимо, і вона нікуди не надсилається. Тому копія — єдиний спосіб не втратити зібране, якщо з телефоном щось станеться.</p>
+        <p>Анонімна аналітика рахує лише встановлення й відвідування. Хто ти і що на дошці, вона не знає.</p>
+      </section>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html" aria-current="page">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Зберегти копію</strong> Головна дія стану: «Спробувати ще раз» на місці «Зберегти копію». Якщо помилка у відновленні, зона звичайна.</li>
+      <li><strong>Відновити з копії</strong> Звичайна зона. Якщо не підійшов файл або обірвалось відновлення, повідомлення й вихід стоять тут, на місці «Вибрати файл».</li>
+      <li><strong>Приватність</strong> Без змін. Пункт «Приватність» у меню «Ще» веде на робочий вигляд, одразу до цього блоку.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, не вдалося створити файл: <a href="backup-error.html">backup-error.html</a></li>
+        <li>Файл не підійшов: <a href="backup-error.html#file">#file</a></li>
+        <li>Відновлення обірвалось: <a href="backup-error.html#import">#import</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз», файл не створено: <a href="backup-loading.html">готуємо файл</a></li>
+        <li>«Вибрати інший файл»: системне вікно, далі <a href="backup-loading.html#check">перевіряємо файл</a></li>
+        <li>«Спробувати ще раз», відновлення обірвалось: <a href="backup-loading.html#import">відновлюємо дошку</a></li>
+        <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a>, на ній нічого не змінилось.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

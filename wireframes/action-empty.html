@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  Дія · порожній: нема куди перенести як варіант. Основа — action.html.
+
+  flows.md, R1: «Є інші дії, куди перенести? — ні» → Дія · empty:
+    «Назад» → Дошка, лишається окремою дією
+  Сама картка порожньою не буває: назва є завжди. Порожнє лише місце вибору дії.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Дія · порожній</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Дія">
+    <ul>
+      <li><a href="action.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Порожній</span></li>
+      <li><a href="action-error.html">Помилка</a></li>
+      <li><a href="action-loading.html">Завантаження</a></li>
+      <li><a href="action-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject">Акварель</h1>
+    </header>
+
+    <main>
+      <article class="card" aria-labelledby="subject">
+        <p data-zone="2">Багаторазова, у «Перевіреному»</p>
+
+        <section data-zone="3" aria-labelledby="note">
+          <h2 id="note">Нотатка</h2>
+          <p>Папір і фарби в нижній шухляді</p>
+        </section>
+
+        <section data-zone="4" aria-labelledby="link">
+          <h2 id="link">Посилання</h2>
+          <!-- У продукті відкриває сайт. У вайрфреймі показує гілку «не відкрилось» -->
+          <a href="action-error.html">youtube.com/watch?v=…</a>
+        </section>
+
+        <section data-zone="5" aria-labelledby="tags">
+          <h2 id="tags">Теги</h2>
+          <ul class="tags">
+            <li>вдома</li>
+          </ul>
+        </section>
+
+        <section class="variants" data-zone="6" aria-labelledby="variants">
+          <h2 id="variants">Варіанти</h2>
+          <a href="capture.html#variant">Додати варіант</a>
+        </section>
+      </article>
+
+      <div class="actions stack" data-zone="7">
+        <details>
+          <summary>Редагувати</summary>
+          <form>
+            <div class="fields">
+              <label for="edit-name">Назва</label>
+              <input id="edit-name" type="text" value="Акварель">
+              <label for="edit-link">Посилання</label>
+              <input id="edit-link" type="url" value="https://www.youtube.com/watch?v=…">
+              <label for="edit-note">Нотатка</label>
+              <textarea id="edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+              <label for="edit-place">Локація</label>
+              <input id="edit-place" type="text">
+              <h3>Фото</h3>
+              <button type="button">Додати фото</button>
+              <h3 id="edit-type">Тип</h3>
+              <ul class="chips" aria-labelledby="edit-type">
+                <li><button type="button" aria-pressed="false">одноразова</button></li>
+                <li><button type="button" aria-pressed="true">багаторазова</button></li>
+              </ul>
+              <h3 id="edit-tags">Теги</h3>
+              <ul class="chips" aria-labelledby="edit-tags">
+                <li><button type="button" aria-pressed="true">вдома</button></li>
+                <li><button type="button" aria-pressed="false">мало сил</button></li>
+                <li><button type="button" aria-pressed="false">з дітьми</button></li>
+              </ul>
+              <details>
+                <summary>Новий тег</summary>
+                <div class="fields">
+                  <label for="edit-new-tag">Назва тегу</label>
+                  <input id="edit-new-tag" type="text">
+                  <button type="button">Додати</button>
+                </div>
+              </details>
+            </div>
+            <div class="save">
+              <a href="action-loading.html#save">Зберегти</a>
+            </div>
+          </form>
+        </details>
+        <details open>
+          <summary>Перемістити</summary>
+          <div class="actions stack">
+            <details open>
+              <summary>Перенести в іншу дію як варіант</summary>
+              <div class="state" role="status">
+                <p>Інших дій ще немає, тож переносити нема куди.</p>
+                <a href="board.html">Назад</a>
+              </div>
+            </details>
+            <a href="action-loading.html">Повернути в «хочу спробувати»</a>
+            <a href="action-loading.html#archive">Виключити зі списку</a>
+          </div>
+        </details>
+      </div>
+    </main>
+
+    <footer data-zone="8">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на Дошку, дія лишається окремою.</li>
+      <li><strong>Тип і група</strong> Без змін.</li>
+      <li><strong>Нотатка</strong> Без змін.</li>
+      <li><strong>Посилання</strong> Без змін.</li>
+      <li><strong>Теги</strong> Без змін.</li>
+      <li><strong>Варіанти</strong> Без змін.</li>
+      <li><strong>Дії з дією</strong> «Перемістити» і «Перенести…» розкрито. На місці списку дій — пояснення, чому вибрати нема з чого, і вихід «Назад». Записати ще щось не пропонуємо. Решта кнопок працює.</li>
+      <li><strong>Глобальна навігація</strong> Без змін.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Назад»: <a href="board.html">Дошка</a>. Дія лишається окремою, це нормальний кінець. У вайрфреймі відкриється Дошка з усіма прикладами.</li>
+        <li>«Повернути в «хочу спробувати»»: <a href="action-loading.html">Дія · завантаження</a></li>
+        <li>«Виключити зі списку»: <a href="action-loading.html#archive">Дія · завантаження, в архів</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

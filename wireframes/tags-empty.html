@@ -1,0 +1,104 @@
+<!doctype html>
+<!--
+  Теги · порожній: тегів ще немає. Основа — tags.html.
+
+  flows.md, «Теги: створити, перейменувати, видалити» (підтримка R4):
+    «Теги вже є? — ні» → Теги · empty
+      новий тег, «Додати» → перевірка назви → зберігаємо
+      «Назад»             → нейтрально
+  Без готових прикладів і без прохання заповнити (E4).
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги · порожній</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Теги">
+    <ul>
+      <li><a href="tags.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Порожній</span></li>
+      <li><a href="tags-error.html">Помилка</a></li>
+      <li><a href="tags-loading.html">Завантаження</a></li>
+      <li><a href="tags-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Теги</h1>
+    </header>
+
+    <main class="blocks">
+      <section data-zone="2" aria-labelledby="add">
+        <h2 id="add">Новий тег</h2>
+        <form>
+          <div class="fields">
+            <label for="new">Назва тегу</label>
+            <input id="new" type="text" autocomplete="off">
+          </div>
+          <div class="save">
+            <a href="tags-loading.html#save">Додати</a>
+          </div>
+        </form>
+      </section>
+
+      <section data-zone="3" aria-labelledby="list">
+        <h2 id="list">Твої теги</h2>
+        <div class="state">
+          <p>Тегів ще немає.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html" aria-current="page">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Новий тег</strong> Головна дія: «Додати». Поле те саме, що й у робочому вигляді.</li>
+      <li><strong>Твої теги</strong> Лише факт, без заклику щось додати: теги необов'язкові.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Додати», назва годиться: <a href="tags-loading.html#save">Теги · зберігаємо</a>. У вайрфреймі там приклад, де теги вже є.</li>
+        <li>Назва порожня: <a href="tags-error.html#name">Теги · хибна назва</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a>, теги не змінились.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

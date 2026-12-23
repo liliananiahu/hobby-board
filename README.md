@@ -16,7 +16,7 @@
 | [jtbd.md](jtbd.md) | Jobs to be done: main job, related, emotional, social, гіпотези й матриця |
 | [personas.html](personas.html) · [на сайті](https://liliananiahu.github.io/hobby-board/personas.html) | Персони, ієрархія jobs і JTBD-матриця однією сторінкою |
 | [sitemap.md](sitemap.md) | Карта сайту: сутності, реєстр екранів, навігація, матриця «jobs × екрани» |
-| [flows.md](flows.md) | User flows: main job, запис, теги, групи, резервна копія |
+| [flows.md](flows.md) | User flows: main job, запис, вибір за тегом, групи, резервна копія, теги |
 | [ia.html](ia.html) · [на сайті](https://liliananiahu.github.io/hobby-board/ia.html) | Знімок IA однією сторінкою: дерево екранів, схеми flows, трасування |
 | [wireframes/_conventions.md](wireframes/_conventions.md) | Правила вайрфреймів: рамка, навігація, розмітка, дані, стани |
 | [wireframes/_previews.js](wireframes/_previews.js) · [_previews/shoot.mjs](wireframes/_previews/shoot.mjs) | Прев'ю вайрфреймів на схемах ia.html: вузол → сторінка й скрипт знімків |
@@ -25,6 +25,10 @@
 | [wireframes/variant.html](wireframes/variant.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/variant.html) | Вайрфрейм екрана Варіант |
 | [wireframes/capture.html](wireframes/capture.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/capture.html) | Вайрфрейм екрана Запис |
 | [wireframes/action.html](wireframes/action.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/action.html) | Вайрфрейм екрана Дія |
+| [wireframes/done.html](wireframes/done.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/done.html) | Вайрфрейм екрана Виконано |
+| [wireframes/archive.html](wireframes/archive.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/archive.html) | Вайрфрейм екрана Архів |
+| [wireframes/tags.html](wireframes/tags.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/tags.html) | Вайрфрейм екрана Теги |
+| [wireframes/backup.html](wireframes/backup.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/backup.html) | Вайрфрейм екрана Резервна копія |
 | [research/](research/) | Дослідження |
 | [research/research.md](research/research.md) | Висновки ресерчу: конкуренти, бенчмарк, патерни, висновки (кроки 03–06) |
 | [research/research.html](research/research.html) · [на сайті](https://liliananiahu.github.io/hobby-board/research/research.html) | Те саме однією сторінкою: таблиці порівняння й скріни |

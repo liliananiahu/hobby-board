@@ -1,0 +1,196 @@
+<!doctype html>
+<!--
+  Теги · успіх: зміни збережено. Основний випадок — тег додано. Основа — tags.html.
+
+  flows.md, «Теги: створити, перейменувати, видалити» (підтримка R4):
+    «Збережено? — так» → Теги · зміни збережено → «Дошка» в таб-барі → чипи на Дошці й у Трійці вже нові
+  Людина лишається на екрані. Без похвали й лічби.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Теги · успіх</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Теги">
+    <ul>
+      <li><a href="tags.html">Робочий вигляд</a></li>
+      <li><a href="tags-empty.html">Порожній</a></li>
+      <li><a href="tags-error.html">Помилка</a></li>
+      <li><a href="tags-loading.html">Завантаження</a></li>
+      <li><span aria-current="page">Успіх</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Теги</h1>
+    </header>
+
+    <main class="blocks">
+      <section data-zone="2" aria-labelledby="add">
+        <h2 id="add">Новий тег</h2>
+        <form>
+          <div class="fields">
+            <label for="new">Назва тегу</label>
+            <input id="new" type="text" autocomplete="off">
+          </div>
+          <div class="save">
+            <a href="tags-loading.html#save">Додати</a>
+          </div>
+        </form>
+      </section>
+
+      <p class="message base" role="status" data-zone="5">Додано тег «на свіжому повітрі».</p>
+      <p class="message view" id="renamed" role="status" data-zone="5">Перейменовано. Тепер тег називається «на свіжому повітрі».</p>
+      <div class="message view" id="deleted" role="status" data-zone="5">
+        <p>Тег «на свіжому повітрі» видалено. Дії й варіанти, де він був, лишились.</p>
+        <a href="tags-loading.html#save">Повернути</a>
+      </div>
+      <p class="message view" id="returned" role="status" data-zone="5">Тег «на свіжому повітрі» знову на місці, у тих самих діях і варіантах.</p>
+
+      <section data-zone="3" aria-labelledby="list">
+        <h2 id="list">Твої теги</h2>
+        <ul class="list">
+          <li data-without="deleted">
+            <article aria-labelledby="t1">
+              <h3 id="t1">на свіжому повітрі</h3>
+              <details>
+                <summary aria-describedby="t1">Змінити</summary>
+                <form>
+                  <div class="fields">
+                    <label for="t1n">Назва тегу</label>
+                    <input id="t1n" type="text" value="на свіжому повітрі" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                  </div>
+                  <div class="fields">
+                    <p id="t1d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="t1d">Видалити</a></div>
+                  </div>
+                </form>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="t2">
+              <h3 id="t2">вдома</h3>
+              <details>
+                <summary aria-describedby="t2">Змінити</summary>
+                <form>
+                  <div class="fields">
+                    <label for="t2n">Назва тегу</label>
+                    <input id="t2n" type="text" value="вдома" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                  </div>
+                  <div class="fields">
+                    <p id="t2d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="t2d">Видалити</a></div>
+                  </div>
+                </form>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="t3">
+              <h3 id="t3">мало сил</h3>
+              <details>
+                <summary aria-describedby="t3">Змінити</summary>
+                <form>
+                  <div class="fields">
+                    <label for="t3n">Назва тегу</label>
+                    <input id="t3n" type="text" value="мало сил" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                  </div>
+                  <div class="fields">
+                    <p id="t3d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="t3d">Видалити</a></div>
+                  </div>
+                </form>
+              </details>
+            </article>
+          </li>
+          <li>
+            <article aria-labelledby="t4">
+              <h3 id="t4">з дітьми</h3>
+              <details>
+                <summary aria-describedby="t4">Змінити</summary>
+                <form>
+                  <div class="fields">
+                    <label for="t4n">Назва тегу</label>
+                    <input id="t4n" type="text" value="з дітьми" autocomplete="off">
+                    <div><a href="tags-loading.html#save">Зберегти</a></div>
+                  </div>
+                  <div class="fields">
+                    <p id="t4d">Тег зникне з дій і варіантів, самі вони лишаться.</p>
+                    <div><a href="tags-loading.html#save" aria-describedby="t4d">Видалити</a></div>
+                  </div>
+                </form>
+              </details>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html" aria-current="page">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Новий тег</strong> Поле знову порожнє, можна додати ще один.</li>
+      <li><strong>Твої теги</strong> Новий тег стоїть першим. Решта без змін.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Повідомлення</strong> Каже, що змінилось. Закривати його не треба: зникає з наступним кроком людини.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, тег додано: <a href="tags-success.html">tags-success.html</a></li>
+        <li>Перейменовано: <a href="tags-success.html#renamed">#renamed</a></li>
+        <li>Видалено: <a href="tags-success.html#deleted">#deleted</a>. Тегу в списку вже немає. «Повернути» веде на <a href="tags-loading.html#save">Теги · зберігаємо</a>. Повідомлення лишається до наступного кроку людини.</li>
+        <li>Повернено: <a href="tags-success.html#returned">#returned</a>. Тег знову в списку і в усіх діях та варіантах, де був.</li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Дошка» в таб-барі: <a href="board.html">Дошка</a>. Новий тег там уже серед чипів, на базовій сторінці вайрфрейму його немає.</li>
+        <li>Без повідомлення: <a href="tags.html">Теги</a></li>
+        <li>Додати чи змінити ще: <a href="tags-loading.html#save">Теги · зберігаємо</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a>, зміни вже збережено.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

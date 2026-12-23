@@ -7,7 +7,7 @@
     назви й нотатки досить    → job закрито
     «Назад», вибрати інше     → Дошка
   Без мережі не працює лише посилання, тому решта картки на місці.
-  Збій збереження чи перенесення — крок 08.
+  Інші випадки: #move — не вдалося перенести (R1, R5), #save — не вдалося зберегти зміни.
 -->
 <html lang="uk">
 <head>
@@ -25,7 +25,10 @@
   <nav class="states" aria-label="Стани екрана Дія">
     <ul>
       <li><a href="action.html">Робочий вигляд</a></li>
+      <li><a href="action-empty.html">Порожній</a></li>
       <li><span aria-current="page">Помилка</span></li>
+      <li><a href="action-loading.html">Завантаження</a></li>
+      <li><a href="action-success.html">Успіх</a></li>
     </ul>
   </nav>
 
@@ -47,7 +50,7 @@
         <section data-zone="4" aria-labelledby="link">
           <h2 id="link">Посилання</h2>
           <p>youtube.com/watch?v=…</p>
-          <div class="state" role="alert">
+          <div class="state base" role="alert">
             <p><strong>Посилання не відкрилось</strong></p>
             <p>Немає інтернету. Решта картки доступна і без нього.</p>
             <a href="action.html">Спробувати ще раз</a>
@@ -63,18 +66,253 @@
 
         <section class="variants" data-zone="6" aria-labelledby="variants">
           <h2 id="variants">Варіанти</h2>
-          <a href="capture.html">Додати варіант</a>
+          <a href="capture.html#variant">Додати варіант</a>
         </section>
       </article>
 
       <div class="actions stack" data-zone="7">
-        <button type="button">Редагувати</button>
+        <div class="base">
+          <details>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="edit-name">Назва</label>
+                <input id="edit-name" type="text" value="Акварель">
+                <label for="edit-link">Посилання</label>
+                <input id="edit-link" type="url" value="https://www.youtube.com/watch?v=…">
+                <label for="edit-note">Нотатка</label>
+                <textarea id="edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+                <label for="edit-place">Локація</label>
+                <input id="edit-place" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="edit-type">Тип</h3>
+                <ul class="chips" aria-labelledby="edit-type">
+                  <li><button type="button" aria-pressed="false">одноразова</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазова</button></li>
+                </ul>
+                <h3 id="edit-tags">Теги</h3>
+                <ul class="chips" aria-labelledby="edit-tags">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="false">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="edit-new-tag">Назва тегу</label>
+                    <input id="edit-new-tag" type="text">
+                    <button type="button">Додати</button>
+                  </div>
+                </details>
+              </div>
+              <div class="save">
+                <a href="action-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+        <!-- Назва тегу порожня або вже є: action-error.html#tag -->
+        <div class="view" id="tag">
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="tag-edit-name">Назва</label>
+                <input id="tag-edit-name" type="text" value="Акварель">
+                <label for="tag-edit-link">Посилання</label>
+                <input id="tag-edit-link" type="url" value="https://www.youtube.com/watch?v=…">
+                <label for="tag-edit-note">Нотатка</label>
+                <textarea id="tag-edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+                <label for="tag-edit-place">Локація</label>
+                <input id="tag-edit-place" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="tag-edit-type">Тип</h3>
+                <ul class="chips" aria-labelledby="tag-edit-type">
+                  <li><button type="button" aria-pressed="false">одноразова</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазова</button></li>
+                </ul>
+                <h3 id="tag-edit-tags">Теги</h3>
+                <ul class="chips" aria-labelledby="tag-edit-tags">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="false">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details open>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="tag-edit-new-tag">Назва тегу</label>
+                    <input id="tag-edit-new-tag" type="text" value="вдома" aria-invalid="true">
+                    <p role="alert"><strong>Такий тег уже є</strong> Вибери його серед чипів вище або зміни назву.</p>
+                    <button type="button">Додати</button>
+                  </div>
+                </details>
+              </div>
+              <div class="save">
+                <a href="action-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+
+        <!-- Фото не додалось, решта зберігається: action-error.html#photo -->
+        <div class="view" id="photo">
+          <details open>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="photo-edit-name">Назва</label>
+                <input id="photo-edit-name" type="text" value="Акварель">
+                <label for="photo-edit-link">Посилання</label>
+                <input id="photo-edit-link" type="url" value="https://www.youtube.com/watch?v=…">
+                <label for="photo-edit-note">Нотатка</label>
+                <textarea id="photo-edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+                <label for="photo-edit-place">Локація</label>
+                <input id="photo-edit-place" type="text">
+                <h3>Фото</h3>
+                <div role="alert">
+                  <p><strong>Фото не додалось</strong></p>
+                  <p>Решта збережеться і без нього.</p>
+                </div>
+                <button type="button">Додати інше фото</button>
+                <h3 id="photo-edit-type">Тип</h3>
+                <ul class="chips" aria-labelledby="photo-edit-type">
+                  <li><button type="button" aria-pressed="false">одноразова</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазова</button></li>
+                </ul>
+                <h3 id="photo-edit-tags">Теги</h3>
+                <ul class="chips" aria-labelledby="photo-edit-tags">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="false">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="photo-edit-new-tag">Назва тегу</label>
+                    <input id="photo-edit-new-tag" type="text">
+                    <button type="button">Додати</button>
+                  </div>
+                </details>
+              </div>
+              <div class="save">
+                <a href="action-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+        <!-- Не вдалося перенести: action-error.html#move -->
+        <div class="view" id="move">
+          <div class="state" role="alert">
+            <p><strong>Не вдалося перенести</strong></p>
+            <p>«Акварель» лишилась у «Перевіреному».</p>
+            <a href="action-loading.html">Спробувати ще раз</a>
+          </div>
+          <details>
+            <summary>Редагувати</summary>
+            <form>
+              <div class="fields">
+                <label for="move-name">Назва</label>
+                <input id="move-name" type="text" value="Акварель">
+                <label for="move-link">Посилання</label>
+                <input id="move-link" type="url" value="https://www.youtube.com/watch?v=…">
+                <label for="move-note">Нотатка</label>
+                <textarea id="move-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+                <label for="move-place">Локація</label>
+                <input id="move-place" type="text">
+                <h3>Фото</h3>
+                <button type="button">Додати фото</button>
+                <h3 id="move-type">Тип</h3>
+                <ul class="chips" aria-labelledby="move-type">
+                  <li><button type="button" aria-pressed="false">одноразова</button></li>
+                  <li><button type="button" aria-pressed="true">багаторазова</button></li>
+                </ul>
+                <h3 id="move-tags">Теги</h3>
+                <ul class="chips" aria-labelledby="move-tags">
+                  <li><button type="button" aria-pressed="true">вдома</button></li>
+                  <li><button type="button" aria-pressed="false">мало сил</button></li>
+                  <li><button type="button" aria-pressed="false">з дітьми</button></li>
+                </ul>
+                <details>
+                  <summary>Новий тег</summary>
+                  <div class="fields">
+                    <label for="move-new-tag">Назва тегу</label>
+                    <input id="move-new-tag" type="text">
+                    <button type="button">Додати</button>
+                  </div>
+                </details>
+              </div>
+              <div class="save">
+                <a href="action-loading.html#save">Зберегти</a>
+              </div>
+            </form>
+          </details>
+        </div>
+        <!-- Не вдалося зберегти зміни: action-error.html#save. Людина дописала нотатку й локацію -->
+        <details class="view" id="save" open>
+          <summary>Редагувати</summary>
+          <form>
+            <div class="fields">
+              <label for="save-name">Назва</label>
+              <input id="save-name" type="text" value="Акварель">
+              <label for="save-link">Посилання</label>
+              <input id="save-link" type="url" value="https://www.youtube.com/watch?v=…">
+              <label for="save-note">Нотатка</label>
+              <textarea id="save-note" rows="3">Папір і фарби в нижній шухляді, пензлі в склянці на полиці</textarea>
+              <label for="save-place">Локація</label>
+              <input id="save-place" type="text" value="Кухня">
+              <h3>Фото</h3>
+              <button type="button">Додати фото</button>
+              <h3 id="save-type">Тип</h3>
+              <ul class="chips" aria-labelledby="save-type">
+                <li><button type="button" aria-pressed="false">одноразова</button></li>
+                <li><button type="button" aria-pressed="true">багаторазова</button></li>
+              </ul>
+              <h3 id="save-tags">Теги</h3>
+              <ul class="chips" aria-labelledby="save-tags">
+                <li><button type="button" aria-pressed="true">вдома</button></li>
+                <li><button type="button" aria-pressed="false">мало сил</button></li>
+                <li><button type="button" aria-pressed="false">з дітьми</button></li>
+              </ul>
+              <details>
+                <summary>Новий тег</summary>
+                <div class="fields">
+                  <label for="save-new-tag">Назва тегу</label>
+                  <input id="save-new-tag" type="text">
+                  <button type="button">Додати</button>
+                </div>
+              </details>
+            </div>
+            <div class="save">
+              <div role="alert">
+                <p><strong>Не вдалося зберегти зміни</strong></p>
+                <p>Введене лишилось у полях.</p>
+              </div>
+              <a href="action-loading.html#save">Спробувати ще раз</a>
+            </div>
+          </form>
+        </details>
         <details>
           <summary>Перемістити</summary>
           <div class="actions stack">
-            <button type="button">Перенести в іншу дію як варіант</button>
-            <button type="button">Повернути в «хочу спробувати»</button>
-            <button type="button">Виключити зі списку</button>
+            <details>
+              <summary>Перенести в іншу дію як варіант</summary>
+              <ul class="actions stack" aria-label="Куди перенести">
+                <li><a href="action-loading.html#variant-move">Кіно</a></li>
+                <li><a href="action-loading.html#variant-move">Прогулянка</a></li>
+                <li><a href="action-loading.html#variant-move">Читання</a></li>
+                <li><a href="action-loading.html#variant-move">Кераміка</a></li>
+                <li><a href="action-loading.html#variant-move">Настільні ігри</a></li>
+                <li><a href="action-loading.html#variant-move">Виставка в Мистецькому арсеналі</a></li>
+                <li><a href="action-loading.html#variant-move">instagram.com/<wbr>p/DH4mRt…</a></li>
+              </ul>
+              <div class="actions stack">
+                <a href="action.html">Скасувати</a>
+              </div>
+            </details>
+            <a href="action-loading.html">Повернути в «хочу спробувати»</a>
+            <a href="action-loading.html#archive">Виключити зі списку</a>
           </div>
         </details>
       </div>
@@ -85,7 +323,18 @@
         <ul>
           <li><a href="board.html" aria-current="true">Дошка</a></li>
           <li><a href="capture.html">Записати</a></li>
-          <li><button type="button" aria-haspopup="dialog" aria-expanded="false">Ще</button></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
         </ul>
       </nav>
     </footer>
@@ -101,7 +350,7 @@
       <li><strong>Посилання</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. Повідомлення стоїть біля того, що не спрацювало.</li>
       <li><strong>Теги</strong> Лише для читання. Змінити їх можна в редагуванні.</li>
       <li><strong>Варіанти</strong> У цієї дії їх немає, тому тут лише «Додати варіант», веде в Запис. У дії з варіантами над кнопкою стоїть їхній список.</li>
-      <li><strong>Дії з дією</strong> Другорядні, тому внизу. «Перемістити» розкриває решту на місці, там лише те, що цій дії підходить: «Перенести…» — без варіантів, «Повернути…» — з «перевіреного». Замість неї багаторазова з «хочу спробувати» має «Сподобалось», одноразова має ще «Виконано». Що після них — крок 08, поки кнопки нікуди не ведуть.</li>
+      <li><strong>Дії з дією</strong> Другорядні, тому внизу. «Редагувати» розкриває форму на місці, ще один тап згортає її без змін. «Перемістити» розкриває решту, там лише те, що цій дії підходить. «Перенести…» є в дії без варіантів, «Виключити зі списку» — завжди. «Акварель» — багаторазова з «перевіреного», тому має «Повернути в «хочу спробувати»». Багаторазова з «хочу спробувати» замість цього має «Сподобалось». Одноразова має «Виконано» в обох групах, а «Сподобалось» не має ніколи.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. «Записати» створює нову дію, а не варіант цієї.</li>
     </ol>
     <nav aria-label="Далі за flow">
@@ -111,6 +360,16 @@
         <li>«Спробувати ще раз», не відкрилось: лишається ця сторінка.</li>
         <li>Назви й нотатки досить: job закрито просто тут.</li>
         <li>Вибрати інше, «Назад»: <a href="board.html">Дошка</a>. Якщо Дію відкрили з назви в Трійці, повертає туди: <a href="trio.html">Трійка</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="action-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото.</li>
+        <li><a href="action-error.html#tag">Назва тегу порожня або такий тег уже є</a>. Для порожньої назви текст «Впиши назву тегу». Виправляють на місці, решта введеного лишається.</li>
+        <li>Не вдалося перенести: <a href="action-error.html#move">#move</a>. Дія лишилась на місці. «Спробувати ще раз» повторює те саме перенесення: <a href="action-loading.html">у групу</a>, <a href="action-loading.html#archive">в архів</a> чи <a href="action-loading.html#variant-move">як варіант</a>. У вайрфреймі веде на перше. «Назад»: <a href="board.html">Дошка</a></li>
+        <li>Не вдалося зберегти зміни: <a href="action-error.html#save">#save</a>. Форма відкрита, введене на місці. «Спробувати ще раз»: <a href="action-loading.html#save">Дія · завантаження</a>. «Назад» виходить без змін: <a href="board.html">Дошка</a></li>
+        <li>В обох випадках посилання на картці працює, як завжди. У вайрфреймі воно тут лише текстом.</li>
       </ul>
     </nav>
   </aside>
