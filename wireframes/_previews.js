@@ -34,6 +34,7 @@ window.WIREFRAME_PREVIEWS = {
 
     { node: "Дошка · читаємо дошку з пристрою", page: "wireframes/board-loading.html" },
     { node: "Дошка · не вдалося відкрити дошку", page: "wireframes/board-error.html" },
+    { node: "Дошка · три випадкові ідеї", page: "wireframes/board.html#random" },
     { node: "Дошка · дій ще немає", page: "wireframes/board-empty.html" },
     { node: "Трійка · збираємо варіанти", page: "wireframes/trio-loading.html" },
     { node: "Трійка · не вдалося зібрати варіанти", page: "wireframes/trio-error.html" },

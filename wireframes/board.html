@@ -6,6 +6,7 @@
   вузол «Дошка» після «На дошці є дії? — так». Звідси перший крок main job — «тап по дії»:
     є активні варіанти  → Трійка · завантаження (trio-loading.html), потім Трійка
     активних немає      → Дія (action.html), результат вибору — сама дія
+  Або «Вибрати навмання» → три ідеї на місці (#random) → Варіант чи Дія
 
   Персона: П1 «Закладки без повернення». Застосунок уже встановлено,
   тому підказки про встановлення тут немає (sitemap.md: вона лише в браузері).
@@ -62,6 +63,37 @@
           <li><button type="button" aria-pressed="false">з дітьми</button></li>
         </ul>
       </aside>
+
+      <div class="actions stack" data-zone="7" data-without="random">
+        <a href="board.html#random">Вибрати навмання</a>
+      </div>
+
+      <!-- Після «Вибрати навмання»: board.html#random, після «Інші три»: board.html#more -->
+      <section class="ideas view" id="random" data-zone="7" aria-labelledby="random-title">
+        <h2 id="random-title">Навмання</h2>
+        <ul>
+          <li><article><a href="variant.html"><h3>Амелі</h3><p>з «Кіно»</p></a></article></li>
+          <li><article><a href="action.html"><h3>Акварель</h3></a></article></li>
+          <li><article><a href="action.html"><h3>Кераміка</h3></a></article></li>
+        </ul>
+        <div class="actions">
+          <a href="board.html#more">Інші три</a>
+          <a href="board.html">Згорнути</a>
+        </div>
+      </section>
+
+      <section class="ideas view" id="more" data-zone="7" aria-labelledby="more-title">
+        <h2 id="more-title">Навмання</h2>
+        <ul>
+          <li><article><a href="variant.html"><h3>Дюна</h3><p>з «Читання»</p></a></article></li>
+          <li><article><a href="action.html"><h3>Виставка в Мистецькому арсеналі</h3></a></article></li>
+          <li><article><a href="variant.html"><h3>Ботанічний сад</h3><p>з «Прогулянка»</p></a></article></li>
+        </ul>
+        <div class="actions">
+          <a href="board.html#random">Інші три</a>
+          <a href="board.html">Згорнути</a>
+        </div>
+      </section>
 
       <div class="groups">
         <section data-zone="3" aria-labelledby="known">
@@ -120,12 +152,14 @@
       <li><strong>Хочу спробувати</strong> Головна дія: та сама, тап по дії. Група рівноцінна: та сама ширина й та сама висота початку.</li>
       <li><strong>Глобальна навігація</strong> Головна дія: «Записати» нову ідею в один тап. «Ще» відкриває меню: Виконано, Архів, Теги, Резервна копія, Акаунт, Приватність.</li>
       <li><strong>Повідомлення</strong> Лише в інших випадках: після повернення, відновлення з копії, виходу з акаунта чи його видалення. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
+      <li><strong>Вибрати навмання</strong> Для того, хто не знає, з чого почати. Тап розкриває три ідеї на місці, самі вони не з'являються. Ідея — дія без варіантів або один варіант з дії, яка їх має, тоді під назвою видно, з якої. Усі три з різних дій, з обох груп. Увімкнений тег діє й тут. Кнопка є, лише коли дій більше трьох.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
         <li>Тап по дії з варіантами: <a href="trio-loading.html">Трійка · завантаження</a></li>
         <li>Тап по дії без варіантів: <a href="action.html">Дія</a></li>
+        <li>«Вибрати навмання»: <a href="board.html#random">три ідеї на Дошці</a>. Тап по варіанту: <a href="variant.html">Варіант</a>, по дії: <a href="action.html">Дія</a>. «Назад» звідти повертає до тих самих трьох ідей. Приклади у вайрфреймі ті самі: «Амелі» й «Акварель».</li>
         <li>Тап по тегу: на Дошці лишаються дії з ним. Якщо таких немає: <a href="board-empty.html#tag">Дошка · порожній</a></li>
         <li>«Записати»: <a href="capture.html">Запис</a></li>
       </ul>
@@ -133,6 +167,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li><a href="board.html#random">Три випадкові ідеї</a> і <a href="board.html#more">наступні три</a>, після «Інші три». «Згорнути» повертає кнопку. Завантаження й помилки тут немає: дошку вже прочитано.</li>
         <li><a href="board.html#restored">Дію повернено</a> в її групу кнопкою «Повернути» в повідомленні. Приклад — «Серіали». Повернення зі списків: <a href="archive-success.html">Архів · успіх</a>, <a href="done-success.html">Виконано · успіх</a>.</li>
         <li><a href="board.html#backup">Каталог відновлено з копії</a>. На Дошці дії з файлу, у вайрфреймі це той самий набір.</li>
         <li><a href="board.html#signed-out">Вихід з акаунта виконано</a> або <a href="board.html#account-deleted">акаунт видалено</a>. Дошка та сама: каталог лишається на пристрої.</li>
