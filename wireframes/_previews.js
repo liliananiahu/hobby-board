@@ -69,6 +69,7 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дія або Варіант · назва тегу порожня або такий тег уже є", page: "wireframes/action-error.html#tag" },
     { node: "Дія або Варіант · редагування", page: "wireframes/action.html" },
     { node: "Дія · варіант щойно додано", page: "wireframes/action.html#added" },
+    { node: "Дія · усі варіанти", page: "wireframes/action.html#list" },
     { node: "Трійка · варіант щойно додано", page: "wireframes/trio.html#added" },
     { node: "Дія · не вдалося перенести, дія лишилась на місці", page: "wireframes/action-error.html#move" },
     { node: "Дія або Варіант · не вдалося зберегти, введене лишається", page: "wireframes/action-error.html#save" },
