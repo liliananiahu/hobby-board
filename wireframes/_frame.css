@@ -127,21 +127,6 @@ body {
   margin-top: 8px;
 }
 
-/* Дошка: три випадкові ідеї */
-.device .ideas {
-  margin-top: 20px;
-}
-
-.device .ideas ul {
-  display: grid;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.device .ideas .actions {
-  margin-top: 12px;
-}
-
 .device article a {
   display: flex;
   flex-direction: column;
@@ -504,7 +489,8 @@ body {
 .device:has(#import:target) [data-without="import"],
 .device:not(:has(#variant:target)) [data-with="variant"],
 .device:has(#variant:target) [data-without="variant"],
-.device:has(:is(#random, #more):target) [data-without="random"],
+.device:not(:has(#tag:target)) [data-with="tag"],
+.device:has(#tag:target) [data-without="tag"],
 .device:not(:has(#list:target)) [data-with="list"],
 .device:has(#list:target) [data-without="list"],
 .device:has(#pending:target) [data-without="pending"],

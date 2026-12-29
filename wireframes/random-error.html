@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  Навмання · помилка: не вдалося зібрати ідеї. Основа — random.html.
+
+  flows.md, main job:
+    «Спробувати ще раз» → Навмання · завантаження
+    «Назад»             → Дошка
+  Дані лежать на пристрої, тому про інтернет у тексті не йдеться.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Навмання · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Навмання">
+    <ul>
+      <li><a href="random.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="random-loading.html">Завантаження</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1 id="subject">Навмання</h1>
+    </header>
+
+    <main>
+      <section class="trio" data-zone="2" aria-labelledby="subject">
+        <div class="state" role="alert">
+          <p><strong>Не вдалося зібрати ідеї</strong></p>
+          <a href="random-loading.html">Спробувати ще раз</a>
+        </div>
+      </section>
+    </main>
+
+    <footer data-zone="4">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html" aria-current="true">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary>Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html">Акаунт</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» — другий вихід зі стану: вибрати дію на Дошці.</li>
+      <li><strong>Ідеї</strong> На місці карток — головна дія стану: «Спробувати ще раз», без ліміту спроб.</li>
+      <li><strong>Інші три</strong> Не показуємо: ідей немає, міняти нічого.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Навмання належить їй.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз»: <a href="random-loading.html">Навмання · завантаження</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>
