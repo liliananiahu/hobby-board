@@ -6,7 +6,7 @@
 
   flows.md, R5 «Після спроби», гілка «помітила згодом, Ще → Виконано чи Архів»:
     «Список відкрито?»  так → список або порожній; ні → помилка
-    «Повернено?»        так → Дошка з повідомленням (board.html#restored); ні → помилка #return
+    «Повернено?»        так → Архів · успіх, це Дошка з повідомленням (archive-success.html); ні → помилка #return
 -->
 <html lang="uk">
 <head>
@@ -27,6 +27,7 @@
       <li><a href="archive-empty.html">Порожній</a></li>
       <li><a href="archive-error.html">Помилка</a></li>
       <li><span aria-current="page">Завантаження</span></li>
+      <li><a href="archive-success.html">Успіх</a></li>
     </ul>
   </nav>
 
@@ -92,6 +93,7 @@
                 <li><a href="archive.html" aria-current="page">Архів</a></li>
                 <li><a href="tags.html">Теги</a></li>
                 <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html">Акаунт</a></li>
                 <li><a href="backup.html#privacy">Приватність</a></li>
               </ul>
             </details>
@@ -122,7 +124,7 @@
         <li>Список відкрито: <a href="archive.html">Архів</a></li>
         <li>Список відкрито, він порожній: <a href="archive-empty.html">Архів · порожній</a></li>
         <li>Список не відкрито: <a href="archive-error.html">Архів · помилка</a></li>
-        <li>Повернено: <a href="board.html#restored">Дошка з повідомленням</a>.</li>
+        <li>Повернено: <a href="archive-success.html">Архів · успіх</a>, Дошка з повідомленням</li>
         <li>Не повернено: <a href="archive-error.html#return">Архів · помилка, не вдалося повернути</a></li>
       </ul>
     </nav>

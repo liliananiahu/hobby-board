@@ -14,7 +14,7 @@
   «Редагувати» → форма на місці → «Зберегти» → Дія · завантаження (#save)
 
   Без варіантів результат вибору — сама дія, тому екран читається як картка, а не як налаштування.
-  Другий вхід: тап по назві дії в Трійці.
+  Другий вхід: тап по назві дії або «Показати всі» в Трійці → action.html#list, приклад «Кіно» з 5 варіантами.
   Завантаження й фінального екрана в головному flow немає (sitemap.md).
   Порожніх полів (фото, локація) не показуємо й заповнити не пропонуємо.
 -->
@@ -43,8 +43,9 @@
 
   <div class="device">
     <header data-zone="1">
-      <a href="board.html">Назад</a>
-      <h1 id="subject">Акварель</h1>
+      <a href="board.html" data-without="list">Назад</a>
+      <a href="trio.html" data-with="list">Назад</a>
+      <h1 id="subject"><span data-without="list">Акварель</span><span data-with="list">Кіно</span></h1>
     </header>
 
     <main>
@@ -54,18 +55,18 @@
       <article class="card" aria-labelledby="subject">
         <p data-zone="2">Багаторазова, у «Перевіреному»</p>
 
-        <section data-zone="3" aria-labelledby="note">
+        <section data-zone="3" data-without="list" aria-labelledby="note">
           <h2 id="note">Нотатка</h2>
           <p>Папір і фарби в нижній шухляді</p>
         </section>
 
-        <section data-zone="4" aria-labelledby="link">
+        <section data-zone="4" data-without="list" aria-labelledby="link">
           <h2 id="link">Посилання</h2>
           <!-- У продукті відкриває сайт. У вайрфреймі показує гілку «не відкрилось» -->
           <a href="action-error.html">youtube.com/watch?v=…</a>
         </section>
 
-        <section data-zone="5" aria-labelledby="tags">
+        <section data-zone="5" data-without="list" aria-labelledby="tags">
           <h2 id="tags">Теги</h2>
           <ul class="tags">
             <li>вдома</li>
@@ -75,6 +76,14 @@
         <section class="variants" data-zone="6" aria-labelledby="variants">
           <h2 id="variants">Варіанти</h2>
           <p data-with="added">Малюю сад</p>
+          <!-- Дія з варіантами: action.html#list -->
+          <ul class="view" id="list">
+            <li><a href="variant.html">Амелі</a></li>
+            <li><a href="variant.html">Тіні забутих предків</a></li>
+            <li><a href="variant.html">Мої думки тихі</a></li>
+            <li><a href="variant.html">Віднесені привидами</a></li>
+            <li><a href="variant.html">Готель "Ґранд Будапешт"</a></li>
+          </ul>
           <a href="capture.html#variant">Додати варіант</a>
         </section>
       </article>
@@ -122,7 +131,7 @@
         <details>
           <summary>Перемістити</summary>
           <div class="actions stack">
-            <details>
+            <details data-without="list">
               <summary>Перенести в іншу дію як варіант</summary>
               <ul class="actions stack" aria-label="Куди перенести">
                 <li><a href="action-loading.html#variant-move">Кіно</a></li>
@@ -157,6 +166,7 @@
                 <li><a href="archive.html">Архів</a></li>
                 <li><a href="tags.html">Теги</a></li>
                 <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html">Акаунт</a></li>
                 <li><a href="backup.html#privacy">Приватність</a></li>
               </ul>
             </details>
@@ -170,12 +180,12 @@
   <aside class="notes" aria-label="Підписи зон">
     <h2>Зони й головна дія кожної</h2>
     <ol>
-      <li><strong>Шапка</strong> Назва дії замість назви екрана. «Назад» повертає туди, звідки прийшла людина: на Дошку або в ту саму Трійку. У вайрфреймі веде на Дошку.</li>
+      <li><strong>Шапка</strong> Назва дії замість назви екрана. «Назад» повертає туди, звідки прийшла людина: на Дошку, до тих самих ідей на Навмання або в ту саму Трійку. У вайрфреймі веде на Дошку.</li>
       <li><strong>Тип і група</strong> Де дія лежить на Дошці й чи лишається після виконання. Дії немає.</li>
       <li><strong>Нотатка</strong> Допомагає почати. Дії немає, лише читання.</li>
       <li><strong>Посилання</strong> Головна дія екрана, якщо для початку потрібне посилання: відкриває його поза застосунком.</li>
       <li><strong>Теги</strong> Лише для читання. Змінити їх можна в редагуванні.</li>
-      <li><strong>Варіанти</strong> У цієї дії їх немає, тому тут лише «Додати варіант», веде в Запис. У дії з варіантами над кнопкою стоїть їхній список.</li>
+      <li><strong>Варіанти</strong> У цієї дії їх немає, тому тут лише «Додати варіант», веде в Запис. У дії з варіантами над кнопкою стоїть <a href="action.html#list">їхній список</a>, тап по варіанту відкриває його картку.</li>
       <li><strong>Дії з дією</strong> Другорядні, тому внизу. «Редагувати» розкриває форму на місці, ще один тап згортає її без змін. «Перемістити» розкриває решту, там лише те, що цій дії підходить. «Перенести…» є в дії без варіантів, «Виключити зі списку» — завжди. «Акварель» — багаторазова з «перевіреного», тому має «Повернути в «хочу спробувати»». Багаторазова з «хочу спробувати» замість цього має «Сподобалось». Одноразова має «Виконано» в обох групах, а «Сподобалось» не має ніколи.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка. «Записати» створює нову дію, а не варіант цієї.</li>
     </ol>
@@ -198,6 +208,7 @@
       <h2>Інші випадки</h2>
       <ul>
         <li><a href="action.html#added">Варіант щойно додано</a>: він уже в списку варіантів, повідомлення зникає з наступним кроком людини.</li>
+        <li><a href="action.html#list">Усі варіанти</a>: дія з варіантами, приклад «Кіно». Сюди ведуть «Показати всі» й назва дії в Трійці. Список показує всі активні варіанти, тег із Трійки його не звужує. «Назад» повертає ту саму Трійку. «Перенести…» немає, бо дія має варіанти. Форма «Редагувати» у вайрфреймі показує приклад «Акварель».</li>
       </ul>
     </nav>
   </aside>

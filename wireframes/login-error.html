@@ -1,0 +1,166 @@
+<!doctype html>
+<!--
+  Вхід · помилка. Основний випадок — код не надіслано. Основа — login.html.
+    #mail   — пошта не схожа на адресу
+    #code   — код не підійшов або застарів
+    #check  — код не перевірено, немає мережі
+
+  flows.md, «Акаунт», «Увійти». Введене завжди лишається в полі.
+  Чи існує акаунт з цією поштою, не кажемо.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вхід · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Вхід">
+    <ul>
+      <li><a href="login.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="login-loading.html">Завантаження</a></li>
+      <li><a href="login-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Вхід</h1>
+    </header>
+
+    <main>
+      <p class="lead" data-zone="2">Акаунт необов'язковий. З ним дошка є ще й на іншому твоєму пристрої. На нашому сервері зберігатимуться пошта й усе, що на дошці. Якщо в акаунті вже є дошка, вони об'єднаються.</p>
+      <form class="base">
+        <div class="fields" data-zone="3">
+          <label for="mail-send">Пошта</label>
+          <input id="mail-send" type="email" autocomplete="email" value="poshta@example.com" aria-invalid="true" aria-describedby="mail-send-error">
+          <div id="mail-send-error" role="alert">
+            <p><strong>Не вдалося надіслати код</strong></p>
+            <p>Перевір інтернет. Пошта лишилась у полі.</p>
+          </div>
+        </div>
+
+        <div class="save" data-zone="4">
+          <a href="login-loading.html">Спробувати ще раз</a>
+        </div>
+      </form>
+
+      <form class="view" id="mail">
+        <div class="fields" data-zone="3">
+          <label for="mail-wrong">Пошта</label>
+          <input id="mail-wrong" type="email" autocomplete="email" value="poshta@example" aria-invalid="true" aria-describedby="mail-wrong-error">
+          <div id="mail-wrong-error" role="alert">
+            <p><strong>Це не схоже на адресу</strong></p>
+            <p>Перевір, чи немає помилки.</p>
+          </div>
+        </div>
+
+        <div class="save" data-zone="4">
+          <a href="login-loading.html">Надіслати код</a>
+        </div>
+      </form>
+
+      <form class="view" id="code">
+        <div class="fields" data-zone="3">
+          <p>Код надіслано на poshta@example.com. Якщо листа немає, перевір спам.</p>
+          <label for="code-wrong">Код з листа</label>
+          <input id="code-wrong" type="text" inputmode="numeric" autocomplete="one-time-code" value="482 931" aria-invalid="true" aria-describedby="code-wrong-error">
+          <div id="code-wrong-error" role="alert">
+            <p><strong>Код не підійшов</strong></p>
+            <p>Перевір цифри або надішли новий код.</p>
+          </div>
+        </div>
+
+        <div class="save" data-zone="4">
+          <a href="login-loading.html#check">Увійти</a>
+        </div>
+
+        <div class="actions stack">
+          <a href="login-loading.html">Надіслати новий код</a>
+          <a href="login.html">Змінити пошту</a>
+        </div>
+      </form>
+
+      <form class="view" id="check">
+        <div class="fields" data-zone="3">
+          <p>Код надіслано на poshta@example.com. Якщо листа немає, перевір спам.</p>
+          <label for="code-net">Код з листа</label>
+          <input id="code-net" type="text" inputmode="numeric" autocomplete="one-time-code" value="482 913" aria-invalid="true" aria-describedby="code-net-error">
+          <div id="code-net-error" role="alert">
+            <p><strong>Не вдалося перевірити код</strong></p>
+            <p>Перевір інтернет. Код лишився в полі.</p>
+          </div>
+        </div>
+
+        <div class="save" data-zone="4">
+          <a href="login-loading.html#check">Спробувати ще раз</a>
+        </div>
+
+        <div class="actions stack">
+          <a href="login-loading.html">Надіслати новий код</a>
+          <a href="login.html">Змінити пошту</a>
+        </div>
+      </form>
+    </main>
+
+    <footer data-zone="5">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html" aria-current="page">Акаунт</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Пояснення</strong> Без змін.</li>
+      <li><strong>Поле</strong> Помилка стоїть одразу під полем, введене лишається.</li>
+      <li><strong>Повтор</strong> Головна дія: виправити або спробувати ще раз. Вихід — «Назад».</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Основний, код не надіслано: <a href="login-error.html">login-error.html</a></li>
+        <li>Пошта не схожа на адресу: <a href="login-error.html#mail">#mail</a></li>
+        <li>Код не підійшов: <a href="login-error.html#code">#code</a>. Для застарілого коду текст інший: «Код уже не діє», «Надішли новий код».</li>
+        <li>Код не перевірено, немає мережі: <a href="login-error.html#check">#check</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Повтор: <a href="login-loading.html">надсилаємо код</a> або <a href="login-loading.html#check">перевіряємо код</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a>, на ній нічого не змінилось.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

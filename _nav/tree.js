@@ -32,6 +32,10 @@ window.NAV_TREE = [
         { title: "Помилка", path: "wireframes/board-error.html" },
         { title: "Завантаження", path: "wireframes/board-loading.html" }
       ] },
+      { title: "Навмання", path: "wireframes/random.html", pages: [
+        { title: "Помилка", path: "wireframes/random-error.html" },
+        { title: "Завантаження", path: "wireframes/random-loading.html" }
+      ] },
       { title: "Трійка", path: "wireframes/trio.html", pages: [
         { title: "Порожній", path: "wireframes/trio-empty.html" },
         { title: "Помилка", path: "wireframes/trio-error.html" },
@@ -60,12 +64,14 @@ window.NAV_TREE = [
       { title: "Виконано", path: "wireframes/done.html", pages: [
         { title: "Порожній", path: "wireframes/done-empty.html" },
         { title: "Помилка", path: "wireframes/done-error.html" },
-        { title: "Завантаження", path: "wireframes/done-loading.html" }
+        { title: "Завантаження", path: "wireframes/done-loading.html" },
+        { title: "Успіх", path: "wireframes/done-success.html" }
       ] },
       { title: "Архів", path: "wireframes/archive.html", pages: [
         { title: "Порожній", path: "wireframes/archive-empty.html" },
         { title: "Помилка", path: "wireframes/archive-error.html" },
-        { title: "Завантаження", path: "wireframes/archive-loading.html" }
+        { title: "Завантаження", path: "wireframes/archive-loading.html" },
+        { title: "Успіх", path: "wireframes/archive-success.html" }
       ] }
     ] },
     { section: "Дошка й дані", pages: [
@@ -80,6 +86,16 @@ window.NAV_TREE = [
         { title: "Помилка", path: "wireframes/backup-error.html" },
         { title: "Завантаження", path: "wireframes/backup-loading.html" },
         { title: "Успіх", path: "wireframes/backup-success.html" }
+      ] },
+      { title: "Вхід", path: "wireframes/login.html", pages: [
+        { title: "Помилка", path: "wireframes/login-error.html" },
+        { title: "Завантаження", path: "wireframes/login-loading.html" },
+        { title: "Успіх", path: "wireframes/login-success.html" }
+      ] },
+      { title: "Акаунт", path: "wireframes/account.html", pages: [
+        { title: "Помилка", path: "wireframes/account-error.html" },
+        { title: "Завантаження", path: "wireframes/account-loading.html" },
+        { title: "Успіх", path: "wireframes/account-success.html" }
       ] }
     ] }
   ] }

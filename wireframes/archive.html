@@ -7,7 +7,7 @@
 
   Місце у flow: flows.md, R5 «Після спроби», гілка «помітила згодом, Ще → Виконано чи Архів»:
     «Повернути» → Архів · loading «повертаємо» → «Повернено?»
-      так → Дошка з повідомленням (board.html#restored)
+      так → Архів · успіх, це Дошка з повідомленням (archive-success.html)
       ні  → Архів · error «не вдалося повернути» (archive-error.html#return)
 
   Без дат, давності й лічби архіву: E1, принцип «полиця, а не тренер». Нейтральна кількість варіантів дозволена.
@@ -32,6 +32,7 @@
       <li><a href="archive-empty.html">Порожній</a></li>
       <li><a href="archive-error.html">Помилка</a></li>
       <li><a href="archive-loading.html">Завантаження</a></li>
+      <li><a href="archive-success.html">Успіх</a></li>
     </ul>
   </nav>
 
@@ -82,6 +83,7 @@
                 <li><a href="archive.html" aria-current="page">Архів</a></li>
                 <li><a href="tags.html">Теги</a></li>
                 <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="login.html">Акаунт</a></li>
                 <li><a href="backup.html#privacy">Приватність</a></li>
               </ul>
             </details>
@@ -103,7 +105,7 @@
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
-        <li>«Повернути»: <a href="archive-loading.html#return">Архів · завантаження, повертаємо</a>, далі <a href="board.html#restored">Дошка з повідомленням</a>, де тепер дія.</li>
+        <li>«Повернути»: <a href="archive-loading.html#return">Архів · завантаження, повертаємо</a>, далі <a href="archive-success.html">Архів · успіх</a>: Дошка з повідомленням, де тепер дія.</li>
         <li>Не вдалося повернути: <a href="archive-error.html#return">Архів · помилка, не вдалося повернути</a>. Дія лишилась у списку.</li>
         <li>Архів порожній: <a href="archive-empty.html">Архів · порожній</a></li>
         <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a></li>

@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  Акаунт · помилка. Основний випадок — не синхронізовано. Основа — account.html.
+    #expired  — вхід застарів
+    #delete   — не вдалося видалити акаунт
+
+  flows.md, «Акаунт»: «Синхронізовано? — ні», «Видалено? — ні».
+  Цей збій видно лише тут, на Дошці позначок немає (спільне правило 8).
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Акаунт · помилка</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Акаунт">
+    <ul>
+      <li><a href="account.html">Робочий вигляд</a></li>
+      <li><span aria-current="page">Помилка</span></li>
+      <li><a href="account-loading.html">Завантаження</a></li>
+      <li><a href="account-success.html">Успіх</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <a href="board.html">Назад</a>
+      <h1>Акаунт</h1>
+    </header>
+
+    <main class="blocks">
+      <section data-zone="2" aria-labelledby="mail-h">
+        <h2 id="mail-h">Пошта</h2>
+        <p>poshta@example.com</p>
+      </section>
+
+      <section data-zone="3" aria-labelledby="sync-h">
+        <h2 id="sync-h">Синхронізація</h2>
+        <div class="state base" role="alert">
+          <p><strong>Не вдалося синхронізувати</strong></p>
+          <p>Усе є на цьому пристрої. Коли з'явиться інтернет, спробуємо ще раз самі.</p>
+          <a href="account-loading.html">Спробувати ще раз</a>
+        </div>
+        <div class="state view" id="expired" role="alert">
+          <p><strong>Треба увійти знову</strong></p>
+          <p>Усе є на цьому пристрої. Нові зміни поки що зберігаються лише тут.</p>
+          <a href="login.html">Увійти</a>
+        </div>
+        <p data-with="delete">Усе, що на дошці, збережено в акаунті.</p>
+      </section>
+
+      <section data-zone="4" aria-labelledby="leave-h">
+        <h2 id="leave-h">Вийти</h2>
+        <p>Дошка лишиться на цьому пристрої.</p>
+        <div class="actions stack">
+          <a href="account.html#leave">Вийти</a>
+        </div>
+      </section>
+
+      <section data-zone="5" aria-labelledby="delete-h">
+        <h2 id="delete-h">Видалити акаунт</h2>
+        <p>Пошта й дошка зникнуть з нашого сервера. На цьому пристрої дошка лишиться.</p>
+        <div class="actions stack" data-without="delete">
+          <a href="account.html#delete">Видалити акаунт</a>
+        </div>
+        <div class="state view" id="delete" role="alert">
+          <p><strong>Не вдалося видалити акаунт</strong></p>
+          <p>Нічого не змінилось. Перевір інтернет.</p>
+          <a href="account-loading.html#delete">Спробувати ще раз</a>
+        </div>
+      </section>
+    </main>
+
+    <footer data-zone="6">
+      <nav aria-label="Головна навігація">
+        <ul>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="capture.html">Записати</a></li>
+          <li>
+            <details>
+              <summary aria-current="true">Ще</summary>
+              <ul>
+                <li><a href="done.html">Виконано</a></li>
+                <li><a href="archive.html">Архів</a></li>
+                <li><a href="tags.html">Теги</a></li>
+                <li><a href="backup.html">Резервна копія</a></li>
+                <li><a href="account.html" aria-current="page">Акаунт</a></li>
+                <li><a href="backup.html#privacy">Приватність</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
+      <li><strong>Пошта</strong> Без змін.</li>
+      <li><strong>Синхронізація</strong> Головна дія: «Спробувати ще раз». Спершу сказано, що нічого не втрачено.</li>
+      <li><strong>Вийти</strong> Доступне: вихід мережі не потребує.</li>
+      <li><strong>Видалити акаунт</strong> У випадку #delete помилка й повтор стоять тут.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+    </ol>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li>Вхід застарів: <a href="account-error.html#expired">#expired</a>. Застосунок працює далі, синхронізація чекає.</li>
+        <li>Не вдалося видалити: <a href="account-error.html#delete">#delete</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Спробувати ще раз»: <a href="account-loading.html">об'єднуємо дошку з акаунтом</a></li>
+        <li>Повторити видалення: <a href="account-loading.html#delete">видаляємо акаунт</a></li>
+        <li>«Увійти»: <a href="login.html">Вхід</a></li>
+        <li>«Назад»: <a href="board.html">Дошка</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>
