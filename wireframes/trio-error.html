@@ -37,11 +37,14 @@
 
     <main>
       <aside data-zone="2" aria-label="Фільтр за тегом">
-        <ul class="chips">
-          <li><button type="button" aria-pressed="false">вдома</button></li>
-          <li><button type="button" aria-pressed="false">мало сил</button></li>
-          <li><button type="button" aria-pressed="false">з дітьми</button></li>
-        </ul>
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="trio.html#tag-home">вдома</a></li>
+            <li><a href="trio.html#tag-tired">мало сил</a></li>
+            <li><a href="trio-empty.html">з дітьми</a></li>
+          </ul>
+        </details>
       </aside>
 
       <section class="trio" data-zone="3" aria-labelledby="subject">
@@ -80,7 +83,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> «Назад» — другий вихід зі стану: вибрати іншу дію на Дошці. Назва дії замість назви екрана: тап по ній відкриває Дію, у вайрфреймі це приклад «Акварель».</li>
-      <li><strong>Чипи тегів</strong> Без змін.</li>
+      <li><strong>Теги</strong> Без змін.</li>
       <li><strong>Варіанти</strong> На місці карток — головна дія стану: «Спробувати ще раз», без ліміту спроб.</li>
       <li><strong>Дії під трійкою</strong> Не показуємо: трійки немає, міняти нічого.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Трійка належить їй. «Записати» створює нову дію, а не варіант.</li>

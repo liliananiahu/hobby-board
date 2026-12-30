@@ -38,7 +38,9 @@
 
   <div class="device">
     <header data-zone="1">
-      <a href="board.html">Назад</a>
+      <a href="board.html" data-without="tag-home tag-tired">Назад</a>
+      <a href="board.html#tag-home" data-with="tag-home">Назад</a>
+      <a href="board.html#tag-tired" data-with="tag-tired">Назад</a>
       <h1 id="subject"><a href="action.html#list">Кіно</a></h1>
     </header>
 
@@ -47,24 +49,30 @@
       <p class="message view" id="added" role="status">Варіант «Вічне сяйво чистого розуму» додано. Він з'явиться в наступних трійках.</p>
 
       <aside data-zone="2" aria-label="Фільтр за тегом">
-        <ul class="chips">
-          <li><button type="button" aria-pressed="false">вдома</button></li>
-          <li><button type="button" aria-pressed="false">мало сил</button></li>
-          <li><button type="button" aria-pressed="false">з дітьми</button></li>
-        </ul>
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="#tag-home" data-without="tag-home">вдома</a><a href="trio.html" data-with="tag-home" aria-current="true" aria-label="вдома, зняти тег">вдома</a></li>
+            <li><a href="#tag-tired" data-without="tag-tired">мало сил</a><a href="trio.html" data-with="tag-tired" aria-current="true" aria-label="мало сил, зняти тег">мало сил</a></li>
+            <li><a href="trio-empty.html">з дітьми</a></li>
+          </ul>
+        </details>
+        <a id="tag-home" data-with="tag-home" href="trio.html" aria-current="true" aria-label="вдома, зняти тег">вдома ×</a>
+        <a id="tag-tired" data-with="tag-tired" href="trio.html" aria-current="true" aria-label="мало сил, зняти тег">мало сил ×</a>
       </aside>
 
       <section class="trio" data-zone="3" aria-labelledby="subject">
         <ul>
-          <li><article><a href="variant.html"><h2>Амелі</h2></a></article></li>
-          <li><article><a href="variant.html"><h2>Тіні забутих предків</h2></a></article></li>
-          <li><article><a href="variant.html"><h2>Мої думки тихі</h2></a></article></li>
+          <li data-tags="home tired"><article><a href="variant.html"><h2>Амелі</h2></a></article></li>
+          <li data-tags="home"><article><a href="variant.html"><h2>Тіні забутих предків</h2></a></article></li>
+          <li data-tags="tired"><article><a href="variant.html"><h2>Мої думки тихі</h2></a></article></li>
+          <li data-with="tag-home"><article><a href="variant.html"><h2>Віднесені привидами</h2></a></article></li>
         </ul>
       </section>
 
       <div class="actions" data-zone="4">
-        <a href="trio-loading.html">Інші три</a>
-        <a href="action.html#list">Показати всі</a>
+        <a href="trio-loading.html" data-without="tag-tired">Інші три</a>
+        <a href="action.html#list" data-without="tag-tired">Показати всі</a>
         <a href="capture.html#variant">Додати варіант</a>
       </div>
     </main>
@@ -97,7 +105,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> «Назад» повертає на Дошку, щоб вибрати іншу дію. Назва дії замість назви екрана: тап по ній відкриває Дію, туди ж, куди й «Показати всі».</li>
-      <li><strong>Чипи тегів</strong> Лишають варіанти з цим тегом. Необов'язково, видно лише тим, хто має теги. «Вдома» і «мало сил» збирають трійку заново, під «з дітьми» у «Кіно» варіантів немає.</li>
+      <li><strong>Теги</strong> Та сама кнопка, що й на Дошці. Тег, увімкнений на Дошці, діє й тут. Тег один на обидва екрани: якщо змінити чи зняти його в Трійці, «Назад» поверне на Дошку вже з новим. Лишає варіанти з цим тегом. Необов'язково, видно лише тим, хто має теги. Ще один тап по тому самому тегу знімає його. Під «вдома» 4 варіанти, тому «Інші три» й «Показати всі» є. Під «мало сил» лише 2, тому цих кнопок немає. Під «з дітьми» у «Кіно» варіантів немає.</li>
       <li><strong>Варіанти</strong> Головна дія екрана: тап по варіанту відкриває його картку, там вибір закінчується. Три рівноцінні картки. Усі три ведуть на один приклад, «Амелі».</li>
       <li><strong>Дії під трійкою</strong> «Інші три» збирає нову трійку. «Показати всі» відкриває Дію, там список усіх варіантів. Обидві кнопки є, лише коли активних варіантів більше трьох. «Додати варіант» відкриває Запис для цієї дії.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Трійка належить їй. «Записати» створює нову дію, а не варіант.</li>
@@ -111,8 +119,8 @@
         <li>Не підходить, варіантів три або менше: «Інші три» й «Показати всі» немає. Лишається «Назад» або закрити застосунок.</li>
         <li>Інша дія, «Назад»: <a href="board.html">Дошка</a></li>
         <li>«Додати варіант»: <a href="capture.html#variant">Запис нового варіанта</a>. Після збереження людина повертається сюди. Якщо варіантів було менше трьох, новий видно одразу поруч, якщо три й більше — він потрапить у наступні трійки.</li>
-        <li>Тап по тегу, варіанти з ним є: <a href="trio-loading.html">Трійка · завантаження</a></li>
-        <li>Тап по «з дітьми», варіантів з ним немає: <a href="trio-empty.html">Трійка · порожній</a>, також через завантаження</li>
+        <li>«Теги» → тап по тегу, варіанти з ним є: <a href="trio-loading.html">Трійка · завантаження</a>, потім нова трійка: <a href="trio.html#tag-home">«вдома»</a>, <a href="trio.html#tag-tired">«мало сил»</a>. У вайрфреймі завантаження пропущено, щоб одразу видно було результат.</li>
+        <li>«Теги» → «з дітьми», варіантів з ним немає: <a href="trio-empty.html">Трійка · порожній</a>, також через завантаження</li>
       </ul>
     </nav>
     <nav aria-label="Інші випадки">
