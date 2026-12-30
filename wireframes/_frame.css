@@ -186,6 +186,26 @@ body {
   display: none;
 }
 
+/* Дошка: «Теги» і «Вибрати навмання» в одному ряду, увімкнений тег — рядком нижче */
+.device .tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.device .tools > aside {
+  display: contents;
+}
+
+.device .tools > .actions {
+  flex: 1 1 calc(100% - 120px);
+  margin-top: 0;
+}
+
+.device .tools > aside > a {
+  order: 1;
+}
+
 .device .chips :is(button[aria-pressed="true"], a[aria-current="true"], label:has(:checked)) {
   background: var(--w-ink);
   color: var(--w-paper);
@@ -628,6 +648,7 @@ body {
 .device .view:not(:target),
 .device:has(#deleted:target) [data-without="deleted"],
 .device:has(.view:target) .base,
+.device:not(:has(#install:target)) [data-with="install"],
 .device:not(:has(#restored:target)) [data-with="restored"],
 .device:not(:has(#unarchived:target)) [data-with="unarchived"],
 .device:not(:has(#import:target)) [data-with="import"],
@@ -664,6 +685,19 @@ body {
 .device .message:where(:has(a)) {
   display: grid;
   gap: 12px;
+}
+
+/* Підказка про встановлення */
+.device .hint :is(ol, .actions) {
+  margin: 0;
+}
+
+.device .hint ol {
+  padding-left: 20px;
+}
+
+.device .hint details > ol {
+  margin-top: 12px;
 }
 
 .device .message a {
@@ -742,6 +776,7 @@ main [data-zone]::before {
   left: -52px;
 }
 
+.tools > .actions::before,
 .tabs > label + label::before {
   left: auto;
   right: -52px;

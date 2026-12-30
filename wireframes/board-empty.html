@@ -3,7 +3,8 @@
   Дошка · порожній: дій ще немає. Основа — board.html.
 
   flows.md, main job: «На дошці є дії? — ні» → Дошка · empty → «Записати» → Запис.
-  Інші випадки: #group — порожньо в одній з груп (R5), #tag — під тегом дій немає (R4).
+  Інші випадки: #group — порожньо в одній з груп (R5), #tag — під тегом дій немає (R4),
+  #install — підказка про встановлення, лише в браузері.
   Без прикладів і підказок, що записати (рішення PM 21.12.2026).
 -->
 <html lang="uk">
@@ -34,6 +35,17 @@
     </header>
 
     <main>
+      <!-- Лише в браузері, у встановленому застосунку цього немає -->
+      <aside class="message hint" id="install" data-with="install" data-zone="8" aria-label="Як встановити застосунок">
+        <p>Спершу встанови HobbyBoard, а потім записуй. Встановлений застосунок не побачить того, що записано тут, у браузері.</p>
+        <ol>
+          <li>Відкрий у Safari меню «Поділитись».</li>
+          <li>Вибери «На початковий екран».</li>
+          <li>Далі відкривай HobbyBoard з іконки.</li>
+        </ol>
+        <a href="board-empty.html">Закрити</a>
+      </aside>
+
       <aside class="base" data-zone="2" aria-label="Фільтр за тегом">
       </aside>
 
@@ -57,19 +69,20 @@
 
       <!-- Порожньо в одній з груп -->
       <div class="view" id="group">
-        <aside data-zone="2" aria-label="Фільтр за тегом">
-          <details>
-            <summary>Теги</summary>
-            <ul class="chips">
-              <li><a href="board.html#tag-home">вдома</a></li>
-              <li><a href="board.html#tag-tired">мало сил</a></li>
-              <li><a href="board.html#tag-kids">з дітьми</a></li>
-            </ul>
-          </details>
-        </aside>
-
-        <div class="actions stack" data-zone="7">
-          <a href="random-loading.html">Вибрати навмання</a>
+        <div class="tools" data-zone="2">
+          <aside aria-label="Фільтр за тегом">
+            <details>
+              <summary>Теги</summary>
+              <ul class="chips">
+                <li><a href="board.html#tag-home">вдома</a></li>
+                <li><a href="board.html#tag-tired">мало сил</a></li>
+                <li><a href="board.html#tag-kids">з дітьми</a></li>
+              </ul>
+            </details>
+          </aside>
+          <div class="actions stack" data-zone="7">
+            <a href="random-loading.html">Вибрати навмання</a>
+          </div>
         </div>
 
         <div class="groups">
@@ -162,6 +175,7 @@
       <li><strong>Глобальна навігація</strong> Без змін. «Записати» веде туди ж, куди й кнопка у вмісті. Через «Ще» → Резервна копія можна відновити дошку з файлу.</li>
       <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>
     </ol>
+    <p><strong>8. Підказка про встановлення</strong> Лише в <a href="board-empty.html#install">браузері на iPhone</a>. Дій ще немає, тому кроки видно одразу: краще встановити до першого запису. «Записати» доступне, підказка нічого не блокує. «Закрити» прибирає її, сама вона не повертається.</p>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
@@ -174,6 +188,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li><a href="board-empty.html#install">Перший раз у браузері</a>: підказка про встановлення. Так Дошку бачить той, хто щойно відкрив посилання на тест. На Android кроки інші, а попередження про браузер немає: застосунок бачить ті самі дані.</li>
         <li><a href="board-empty.html#group">Порожньо в одній з груп</a>. Приклад — «Хочу спробувати». Так само, коли порожньо в «Перевіреному».</li>
         <li><a href="board-empty.html#tag">Під цим тегом дій немає</a>. Тег «на свіжому повітрі» щойно створено, ним ще нічого не позначено. Кнопка «Теги» лишається, щоб змінити або зняти тег.</li>
       </ul>

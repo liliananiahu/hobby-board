@@ -34,6 +34,8 @@ window.WIREFRAME_PREVIEWS = {
 
     { node: "Дошка · читаємо дошку з пристрою", page: "wireframes/board-loading.html" },
     { node: "Дошка · не вдалося відкрити дошку", page: "wireframes/board-error.html" },
+    { node: "Дошка · підказка про встановлення", page: "wireframes/board.html#install" },
+    { node: "Дошка · підказка про встановлення, дій ще немає", page: "wireframes/board-empty.html#install" },
     { node: "Дошка · тег «вдома»", page: "wireframes/board.html#tag-home" },
     { node: "Дошка · тег «мало сил»", page: "wireframes/board.html#tag-tired" },
     { node: "Дошка · тег «з дітьми»", page: "wireframes/board.html#tag-kids" },
