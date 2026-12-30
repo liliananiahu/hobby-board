@@ -34,6 +34,16 @@
   <div class="device">
     <header data-zone="1">
       <h1>Дошка</h1>
+      <aside data-zone="2" aria-label="Фільтр за тегом">
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="board.html#tag-home">вдома</a></li>
+            <li><a href="board.html#tag-tired">мало сил</a></li>
+            <li><a href="board.html#tag-kids">з дітьми</a></li>
+          </ul>
+        </details>
+      </aside>
     </header>
 
     <main>
@@ -68,29 +78,13 @@
           </ul>
         </section>
       </div>
-
-      <div class="tools" data-zone="2">
-        <aside aria-label="Фільтр за тегом">
-          <details>
-            <summary>Теги</summary>
-            <ul class="chips">
-              <li><a href="board.html#tag-home">вдома</a></li>
-              <li><a href="board.html#tag-tired">мало сил</a></li>
-              <li><a href="board.html#tag-kids">з дітьми</a></li>
-            </ul>
-          </details>
-        </aside>
-        <div class="actions stack" data-zone="7">
-          <a href="random-loading.html">Вибрати навмання</a>
-        </div>
-      </div>
     </main>
 
     <footer data-zone="5">
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html" aria-current="page">Дошка</a></li>
-          <li><a href="capture.html">Записати</a></li>
+          <li><a href="random.html">Навмання</a></li>
           <li>
             <details>
               <summary>Ще</summary>
@@ -104,6 +98,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
@@ -119,7 +114,6 @@
       <li><strong>Хочу спробувати</strong> Без змін, список за тапом по назві. Дія, яку виключили чи виконали з цієї групи, повернулася б сюди.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка.</li>
       <li><strong>Повідомлення</strong> Каже, куди повернулось. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
-      <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>

@@ -182,91 +182,59 @@ body {
   scroll-margin-top: 120px;
 }
 
-.device main > aside > details[open] ~ a {
+.device aside > details[open] ~ a,
+.device > header > aside > details[open] ~ a[aria-current] {
   display: none;
 }
 
-/* Дошка: «Теги», увімкнений тег і «Вибрати навмання» в одному ряду над таб-баром */
-.device > main:has(.tools) {
-  display: flex;
-  flex-direction: column;
-  padding-bottom: 0;
+/* Дошка: «Теги» й увімкнений тег у шапці праворуч, назва ліворуч у тому самому ряду */
+.device > header:has(> aside) {
+  display: grid;
 }
 
-.device .view:target:has(> .tools) {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+.device > header > :is(h1, aside) {
+  grid-area: 1 / 1;
 }
 
-.device .tools {
-  position: sticky;
-  z-index: 1;
-  bottom: 57px;
+.device > header > h1:has(~ aside) {
+  align-self: start;
+  line-height: 52px;
+}
+
+.device > header > aside {
   display: flex;
+  flex-direction: row-reverse;
   gap: 8px;
-  margin: auto -16px 0;
-  padding: 12px 16px;
-  border-top: 1px solid var(--w-line);
-  background: var(--w-paper);
+  min-width: 0;
+  padding: 4px 0 4px 92px;
 }
 
-.device .anchor {
-  scroll-margin-top: 120px;
+.device > header > aside:has(> details[open]) {
+  display: block;
+  padding: 4px 0 12px;
 }
 
-.device .tools > aside {
-  display: contents;
+.device > header > aside > details > summary {
+  margin-left: auto;
 }
 
-.device .tools > .actions {
-  flex: 1 0 180px;
-  margin-top: 0;
-  white-space: nowrap;
-}
-
-.device .tools summary {
-  white-space: nowrap;
-}
-
-/* Довга назва увімкненого тегу обрізається, «Вибрати навмання» лишається цілим */
-.device .tools > aside > a {
+/* Довга назва увімкненого тегу обрізається */
+.device > header > aside > a[aria-current] {
   display: flex;
-  flex: 0 1 auto;
   align-items: center;
   gap: 4px;
   min-width: 0;
   white-space: nowrap;
 }
 
-.device .tools > aside > a > span {
+.device > header > aside > a > span {
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Теги розкриваються вгору, поверх списку */
-.device .tools > aside > details[open] {
-  width: auto;
-}
-
-.device .tools > aside > details > .chips {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  margin: 0;
-  padding: 12px 16px;
-  border-top: 1px solid var(--w-ink);
-  background: var(--w-paper);
-}
-
-.device .tools > .stub {
-  flex: 1;
+.device > header .stub {
+  width: 61px;
   min-height: 44px;
-}
-
-.device .tools > .stub:first-child {
-  flex: 0 0 61px;
 }
 
 .device .chips :is(button[aria-pressed="true"], a[aria-current="true"], label:has(:checked)) {
@@ -275,10 +243,6 @@ body {
 }
 
 /* Дві групи дій: назви поруч, видно один список. Перемикає радіокнопка в назві */
-.device .groups {
-  padding-bottom: 16px;
-}
-
 .device .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -377,9 +341,9 @@ body {
   font-size: 13px;
 }
 
-/* Зона чипів тримає висоту й тоді, коли чипів немає */
-.device main > aside {
-  min-height: 44px;
+/* Увімкнений тег на Навмання: завширшки як назва */
+.device main > aside > a[aria-current] {
+  width: fit-content;
 }
 
 /* Стан екрана: повідомлення й вихід під назвами груп */
@@ -658,7 +622,6 @@ body {
 /* Глобальна навігація: таб-бар */
 .device > footer {
   position: sticky;
-  z-index: 2;
   bottom: 0;
   border-top: 1px solid var(--w-ink);
   background: var(--w-paper);
@@ -666,7 +629,7 @@ body {
 
 .device > footer ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1.25fr 0.8fr 124px;
 }
 
 .device > footer :is(a, button) {
@@ -680,6 +643,23 @@ body {
 .device > footer [aria-current] {
   background: var(--w-fill);
   font-weight: 700;
+}
+
+/* Головна кнопка панелі */
+.device > footer nav > ul > li:last-child {
+  padding: 6px 12px 6px 4px;
+}
+
+.device > footer nav > ul > li:last-child > a {
+  min-height: 44px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-weight: 700;
+}
+
+.device > footer nav > ul > li:last-child > a[aria-disabled="true"] {
+  background: var(--w-fill);
+  color: var(--w-mute);
 }
 
 /* Меню «Ще»: аркуш над таб-баром, без окремого файлу */
@@ -730,6 +710,8 @@ body {
 .device:has(#tag-kids:target) [data-without~="tag-kids"],
 .device:not(:has(#tag:target)) [data-with="tag"],
 .device:has(#tag:target) [data-without="tag"],
+.device:not(:has(#group:target)) [data-with="group"],
+.device:not(:has(#return:target)) [data-with="return"],
 .device:not(:has(#list:target)) [data-with="list"],
 .device:has(#list:target) [data-without="list"],
 .device:has(#pending:target) [data-without="pending"],
@@ -840,11 +822,7 @@ main [data-zone]::before {
   left: -52px;
 }
 
-main .tools[data-zone]::before {
-  left: -36px;
-}
-
-.tools > .actions::before,
+header > aside[data-zone]::before,
 .tabs > label + label::before {
   left: auto;
   right: -52px;

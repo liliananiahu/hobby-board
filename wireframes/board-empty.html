@@ -32,6 +32,28 @@
   <div class="device">
     <header data-zone="1">
       <h1>Дошка</h1>
+      <aside data-with="group" data-zone="2" aria-label="Фільтр за тегом">
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="board.html#tag-home">вдома</a></li>
+            <li><a href="board.html#tag-tired">мало сил</a></li>
+            <li><a href="board.html#tag-kids">з дітьми</a></li>
+          </ul>
+        </details>
+      </aside>
+      <aside data-with="tag" data-zone="2" aria-label="Фільтр за тегом">
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="board.html#tag-home">вдома</a></li>
+            <li><a href="board.html#tag-tired">мало сил</a></li>
+            <li><a href="board.html#tag-kids">з дітьми</a></li>
+            <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
+          </ul>
+        </details>
+        <a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег"><span>на свіжому повітрі</span> ×</a>
+      </aside>
     </header>
 
     <main>
@@ -85,22 +107,6 @@
             <p>Тут поки порожньо.</p>
           </section>
         </div>
-
-        <div class="tools" data-zone="2">
-          <aside aria-label="Фільтр за тегом">
-            <details>
-              <summary>Теги</summary>
-              <ul class="chips">
-                <li><a href="board.html#tag-home">вдома</a></li>
-                <li><a href="board.html#tag-tired">мало сил</a></li>
-                <li><a href="board.html#tag-kids">з дітьми</a></li>
-              </ul>
-            </details>
-          </aside>
-          <div class="actions stack" data-zone="7">
-            <a href="random-loading.html">Вибрати навмання</a>
-          </div>
-        </div>
       </div>
 
       <!-- Під увімкненим тегом дій немає -->
@@ -122,21 +128,6 @@
             <a href="board.html">Зняти тег</a>
           </div>
         </div>
-
-        <div class="tools" data-zone="2">
-          <aside aria-label="Фільтр за тегом">
-            <details>
-              <summary>Теги</summary>
-              <ul class="chips">
-                <li><a href="board.html#tag-home">вдома</a></li>
-                <li><a href="board.html#tag-tired">мало сил</a></li>
-                <li><a href="board.html#tag-kids">з дітьми</a></li>
-                <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
-              </ul>
-            </details>
-            <a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег"><span>на свіжому повітрі</span> ×</a>
-          </aside>
-        </div>
       </div>
     </main>
 
@@ -144,7 +135,7 @@
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html" aria-current="page">Дошка</a></li>
-          <li><a href="capture.html">Записати</a></li>
+          <li><a class="base" href="random-empty.html">Навмання</a><a href="random.html" data-with="group">Навмання</a><a href="random-empty.html#tag" data-with="tag">Навмання</a></li>
           <li>
             <details>
               <summary>Ще</summary>
@@ -158,6 +149,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
@@ -168,11 +160,10 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Тегів ще немає і вибирати нема з чого, тому нижнього ряду немає.</li>
+      <li><strong>Теги</strong> Тегів ще немає, тому кнопки «Теги» немає.</li>
       <li><strong>Перевірене</strong> Дій немає, лишається назва списку. На <a href="board-empty.html#tag">порожньому тегу</a> так само.</li>
       <li><strong>Хочу спробувати</strong> Дій немає. Відкрито цей список: сюди потрапить перший запис. Коли порожній лише він, <a href="board-empty.html#group">текст</a> каже про це, а «Перевірене» лишається поруч. Під назвами — головна дія стану: «Записати», відкриває Запис. Прикладів і підказок, що записати, немає.</li>
-      <li><strong>Глобальна навігація</strong> Без змін. «Записати» веде туди ж, куди й кнопка у вмісті. Через «Ще» → Резервна копія можна відновити дошку з файлу.</li>
-      <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>
+      <li><strong>Глобальна навігація</strong> Без змін. «Записати» веде туди ж, куди й кнопка у вмісті. «Навмання» відкриває <a href="random-empty.html">порожній стан</a>. Через «Ще» → Резервна копія можна відновити дошку з файлу.</li>
     </ol>
     <p><strong>8. Підказка про встановлення</strong> Лише в <a href="board-empty.html#install">браузері на iPhone</a>. Дій ще немає, тому кроки видно одразу: краще встановити до першого запису. «Записати» доступне, підказка нічого не блокує. «Закрити» прибирає її, сама вона не повертається.</p>
     <nav aria-label="Далі за flow">

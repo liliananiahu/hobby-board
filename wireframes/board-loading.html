@@ -34,6 +34,9 @@
   <div class="device">
     <header data-zone="1">
       <h1>Дошка</h1>
+      <aside data-zone="2" aria-hidden="true">
+        <span class="stub"></span>
+      </aside>
     </header>
 
     <main>
@@ -70,18 +73,13 @@
           <p>Повертаємо…</p>
         </div>
       </div>
-
-      <div class="tools" data-zone="2" aria-hidden="true">
-        <span class="stub"></span>
-        <span class="stub"></span>
-      </div>
     </main>
 
     <footer data-zone="5">
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html" aria-current="page">Дошка</a></li>
-          <li><a href="capture.html">Записати</a></li>
+          <li><a href="random.html">Навмання</a></li>
           <li>
             <details>
               <summary>Ще</summary>
@@ -95,6 +93,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
@@ -105,7 +104,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Сірі заглушки на місці «Теги» і «Вибрати навмання». Натиснути їх не можна.</li>
+      <li><strong>Теги</strong> Сіра заглушка на місці «Теги». Натиснути її не можна.</li>
       <li><strong>Перевірене</strong> Назва списку вже є, відкрито той, який людина дивилась останнім. На місці дій — заглушки того самого розміру, що й картки. Їхня кількість умовна.</li>
       <li><strong>Хочу спробувати</strong> Так само, тап по назві відкриває цей список. Під ним — короткий текст, що відбувається. Дії тут немає: стан минає сам і веде в робочий вигляд, порожній або помилку.</li>
       <li><strong>Глобальна навігація</strong> Без змін. Записати можна, не чекаючи, доки дошка відкриється.</li>

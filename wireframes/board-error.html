@@ -32,6 +32,16 @@
   <div class="device">
     <header data-zone="1">
       <h1>Дошка</h1>
+      <aside data-with="return" data-zone="2" aria-label="Фільтр за тегом">
+        <details>
+          <summary>Теги</summary>
+          <ul class="chips">
+            <li><a href="board.html#tag-home">вдома</a></li>
+            <li><a href="board.html#tag-tired">мало сил</a></li>
+            <li><a href="board.html#tag-kids">з дітьми</a></li>
+          </ul>
+        </details>
+      </aside>
     </header>
 
     <main>
@@ -86,22 +96,6 @@
             </ul>
           </section>
         </div>
-
-        <div class="tools" data-zone="2">
-          <aside aria-label="Фільтр за тегом">
-            <details>
-              <summary>Теги</summary>
-              <ul class="chips">
-                <li><a href="board.html#tag-home">вдома</a></li>
-                <li><a href="board.html#tag-tired">мало сил</a></li>
-                <li><a href="board.html#tag-kids">з дітьми</a></li>
-              </ul>
-            </details>
-          </aside>
-          <div class="actions stack" data-zone="7">
-            <a href="random-loading.html">Вибрати навмання</a>
-          </div>
-        </div>
       </div>
     </main>
 
@@ -109,7 +103,7 @@
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html" aria-current="page">Дошка</a></li>
-          <li><a href="capture.html">Записати</a></li>
+          <li><a href="random.html">Навмання</a></li>
           <li>
             <details>
               <summary>Ще</summary>
@@ -123,6 +117,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
@@ -133,12 +128,11 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Теги й дії не прочитано, тому нижнього ряду немає.</li>
+      <li><strong>Теги</strong> Теги не прочитано, тому кнопки «Теги» немає.</li>
       <li><strong>Перевірене</strong> Дії не прочитано, лишається назва списку. Перемикати нічого, тому назви не натискаються.</li>
       <li><strong>Хочу спробувати</strong> Так само. Під назвами — головна дія стану: «Спробувати ще раз», веде в завантаження, без ліміту спроб. Нижче — куди звернутись. На закритому тесті це людина, яка дала посилання. Для публічного запуску потрібен окремий контакт.</li>
       <li><strong>Глобальна навігація</strong> Без змін, пункти працюють.</li>
       <li><strong>Повідомлення</strong> Лише коли не вдалося повернути. Дошка під ним працює, дія чи варіант лишається там, куди потрапили. «Спробувати ще раз» — без ліміту спроб, «Закрити» прибирає повідомлення.</li>
-      <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
