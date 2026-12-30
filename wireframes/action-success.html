@@ -67,23 +67,26 @@
       </div>
 
       <div class="groups">
-        <section data-zone="3" aria-labelledby="known">
-          <h2 id="known">Перевірене</h2>
+        <div class="tabs" role="radiogroup" aria-label="Список дій">
+          <label id="known" data-zone="3"><input type="radio" name="group">Перевірене</label>
+          <label id="try" data-zone="4"><input type="radio" name="group" checked>Хочу спробувати</label>
+        </div>
+
+        <section aria-labelledby="known">
           <ul>
-            <li><article><a href="trio-loading.html"><h3>Кіно</h3><p>5 варіантів</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Прогулянка</h3><p>2 варіанти</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Читання</h3><p>3 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
-        <section data-zone="4" aria-labelledby="try">
-          <h2 id="try">Хочу спробувати</h2>
+        <section aria-labelledby="try">
           <ul>
-            <li class="base"><article><a href="action.html"><h3>Акварель</h3></a></article></li>
-            <li><article><a href="action.html"><h3>Кераміка</h3></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Настільні ігри</h3><p>2 варіанти</p></a></article></li>
-            <li><article><a href="action.html"><h3>Виставка в Мистецькому арсеналі</h3></a></article></li>
-            <li><article><a href="action.html"><h3>instagram.com/<wbr>p/DH4mRt…</h3></a></article></li>
+            <li class="base"><article><a href="action.html"><h2>Акварель</h2></a></article></li>
+            <li><article><a href="action.html"><h2>Кераміка</h2></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
+            <li><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
       </div>
@@ -119,8 +122,8 @@
     <ol>
       <li><strong>Шапка</strong> Це вже Дошка, тому й назва її.</li>
       <li><strong>Теги</strong> Без змін.</li>
-      <li><strong>Перевірене</strong> «Акварелі» тут більше немає.</li>
-      <li><strong>Хочу спробувати</strong> «Акварель» стоїть першою в групі. У випадках #archive і #moved її немає в жодній групі.</li>
+      <li><strong>Перевірене</strong> Список за тапом по назві. «Акварелі» тут більше немає.</li>
+      <li><strong>Хочу спробувати</strong> Відкрито цей список, бо «Акварель» тепер тут, вона стоїть першою. Після «Сподобалось» відкрилося б «Перевірене». Після архіву лишився б той список, що був, тобто «Перевірене»: у випадку #archive вайрфрейм цього не показує. У випадках #archive і #moved її немає в жодній групі.</li>
       <li><strong>Глобальна навігація</strong> Таб-бар без змін.</li>
       <li><strong>Повідомлення</strong> Каже, де тепер дія. Головна дія: «Повернути», якщо перенесли помилково. Закривати повідомлення не треба: зникає з наступним кроком людини.</li>
       <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>

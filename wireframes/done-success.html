@@ -57,26 +57,29 @@
       </div>
 
       <div class="groups">
-        <section data-zone="3" aria-labelledby="known">
-          <h2 id="known">Перевірене</h2>
+        <div class="tabs" role="radiogroup" aria-label="Список дій">
+          <label id="known" data-zone="3"><input type="radio" name="group" checked>Перевірене</label>
+          <label id="try" data-zone="4"><input type="radio" name="group">Хочу спробувати</label>
+        </div>
+
+        <section aria-labelledby="known">
           <ul>
-            <li class="base"><article><a href="action.html"><h3>Концерт у філармонії</h3></a></article></li>
-            <li data-with="unarchived"><article><a href="trio-loading.html"><h3>Серіали</h3><p>4 варіанти</p></a></article></li>
-            <li data-without="variant"><article><a href="trio-loading.html"><h3>Кіно</h3><p>5 варіантів</p></a></article></li>
-            <li data-with="variant"><article><a href="trio-loading.html"><h3>Кіно</h3><p>6 варіантів</p></a></article></li>
-            <li><article><a href="action.html"><h3>Акварель</h3></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Прогулянка</h3><p>2 варіанти</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Читання</h3><p>3 варіанти</p></a></article></li>
+            <li class="base"><article><a href="action.html"><h2>Концерт у філармонії</h2></a></article></li>
+            <li data-with="unarchived"><article><a href="trio-loading.html"><h2>Серіали</h2><p>4 варіанти</p></a></article></li>
+            <li data-without="variant"><article><a href="trio-loading.html"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
+            <li data-with="variant"><article><a href="trio-loading.html"><h2>Кіно</h2><p>6 варіантів</p></a></article></li>
+            <li><article><a href="action.html"><h2>Акварель</h2></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
-        <section data-zone="4" aria-labelledby="try">
-          <h2 id="try">Хочу спробувати</h2>
+        <section aria-labelledby="try">
           <ul>
-            <li><article><a href="action.html"><h3>Кераміка</h3></a></article></li>
-            <li><article><a href="trio-loading.html"><h3>Настільні ігри</h3><p>2 варіанти</p></a></article></li>
-            <li><article><a href="action.html"><h3>Виставка в Мистецькому арсеналі</h3></a></article></li>
-            <li><article><a href="action.html"><h3>instagram.com/<wbr>p/DH4mRt…</h3></a></article></li>
+            <li><article><a href="action.html"><h2>Кераміка</h2></a></article></li>
+            <li><article><a href="trio-loading.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
+            <li><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
       </div>
@@ -111,8 +114,8 @@
     <ol>
       <li><strong>Шапка</strong> Це вже Дошка, тому й назва її.</li>
       <li><strong>Теги</strong> Без змін.</li>
-      <li><strong>Перевірене</strong> «Концерт у філармонії» знову тут, першим у групі.</li>
-      <li><strong>Хочу спробувати</strong> Без змін. Дія, яку виключили чи виконали з цієї групи, повернулася б сюди.</li>
+      <li><strong>Перевірене</strong> Відкрито цей список, бо «Концерт у філармонії» знову тут, першим.</li>
+      <li><strong>Хочу спробувати</strong> Без змін, список за тапом по назві. Дія, яку виключили чи виконали з цієї групи, повернулася б сюди.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка.</li>
       <li><strong>Повідомлення</strong> Каже, куди повернулось. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
       <li value="7"><strong>Вибрати навмання</strong> Як на <a href="board.html">Дошці</a>: відкриває <a href="random.html">Навмання</a>.</li>
