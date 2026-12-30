@@ -35,9 +35,6 @@
     </header>
 
     <main>
-      <aside class="base" data-zone="2" aria-label="Фільтр за тегом">
-      </aside>
-
       <div class="groups base">
         <div class="tabs" role="radiogroup" aria-label="Список дій">
           <label id="known" data-zone="3"><input type="radio" name="group" checked disabled>Перевірене</label>
@@ -65,22 +62,6 @@
           <a href="board.html">Закрити</a>
         </div>
 
-        <div class="tools" data-zone="2">
-          <aside aria-label="Фільтр за тегом">
-            <details>
-              <summary>Теги</summary>
-              <ul class="chips">
-                <li><a href="board.html#tag-home">вдома</a></li>
-                <li><a href="board.html#tag-tired">мало сил</a></li>
-                <li><a href="board.html#tag-kids">з дітьми</a></li>
-              </ul>
-            </details>
-          </aside>
-          <div class="actions stack" data-zone="7">
-            <a href="random-loading.html">Вибрати навмання</a>
-          </div>
-        </div>
-
         <div class="groups">
           <div class="tabs" role="radiogroup" aria-label="Список дій">
             <label id="known-return" data-zone="3"><input type="radio" name="group-return" checked>Перевірене</label>
@@ -104,6 +85,22 @@
               <li><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
             </ul>
           </section>
+        </div>
+
+        <div class="tools" data-zone="2">
+          <aside aria-label="Фільтр за тегом">
+            <details>
+              <summary>Теги</summary>
+              <ul class="chips">
+                <li><a href="board.html#tag-home">вдома</a></li>
+                <li><a href="board.html#tag-tired">мало сил</a></li>
+                <li><a href="board.html#tag-kids">з дітьми</a></li>
+              </ul>
+            </details>
+          </aside>
+          <div class="actions stack" data-zone="7">
+            <a href="random-loading.html">Вибрати навмання</a>
+          </div>
         </div>
       </div>
     </main>
@@ -136,7 +133,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Теги не прочитано, тому кнопки «Теги» не видно. Місце зони збережено.</li>
+      <li><strong>Теги</strong> Теги й дії не прочитано, тому нижнього ряду немає.</li>
       <li><strong>Перевірене</strong> Дії не прочитано, лишається назва списку. Перемикати нічого, тому назви не натискаються.</li>
       <li><strong>Хочу спробувати</strong> Так само. Під назвами — головна дія стану: «Спробувати ще раз», веде в завантаження, без ліміту спроб. Нижче — куди звернутись. На закритому тесті це людина, яка дала посилання. Для публічного запуску потрібен окремий контакт.</li>
       <li><strong>Глобальна навігація</strong> Без змін, пункти працюють.</li>

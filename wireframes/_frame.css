@@ -182,15 +182,37 @@ body {
   scroll-margin-top: 120px;
 }
 
-.device aside > details[open] ~ a {
+.device main > aside > details[open] ~ a {
   display: none;
 }
 
-/* Дошка: «Теги» і «Вибрати навмання» в одному ряду, увімкнений тег — рядком нижче */
-.device .tools {
+/* Дошка: «Теги», увімкнений тег і «Вибрати навмання» в одному ряду над таб-баром */
+.device > main:has(.tools) {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.device .view:target:has(> .tools) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.device .tools {
+  position: sticky;
+  z-index: 1;
+  bottom: 57px;
+  display: flex;
   gap: 8px;
+  margin: auto -16px 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--w-line);
+  background: var(--w-paper);
+}
+
+.device .anchor {
+  scroll-margin-top: 120px;
 }
 
 .device .tools > aside {
@@ -198,12 +220,53 @@ body {
 }
 
 .device .tools > .actions {
-  flex: 1 1 calc(100% - 120px);
+  flex: 1 0 180px;
   margin-top: 0;
+  white-space: nowrap;
 }
 
+.device .tools summary {
+  white-space: nowrap;
+}
+
+/* Довга назва увімкненого тегу обрізається, «Вибрати навмання» лишається цілим */
 .device .tools > aside > a {
-  order: 1;
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.device .tools > aside > a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Теги розкриваються вгору, поверх списку */
+.device .tools > aside > details[open] {
+  width: auto;
+}
+
+.device .tools > aside > details > .chips {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  margin: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--w-ink);
+  background: var(--w-paper);
+}
+
+.device .tools > .stub {
+  flex: 1;
+  min-height: 44px;
+}
+
+.device .tools > .stub:first-child {
+  flex: 0 0 61px;
 }
 
 .device .chips :is(button[aria-pressed="true"], a[aria-current="true"], label:has(:checked)) {
@@ -213,7 +276,7 @@ body {
 
 /* Дві групи дій: назви поруч, видно один список. Перемикає радіокнопка в назві */
 .device .groups {
-  margin-top: 20px;
+  padding-bottom: 16px;
 }
 
 .device .tabs {
@@ -595,6 +658,7 @@ body {
 /* Глобальна навігація: таб-бар */
 .device > footer {
   position: sticky;
+  z-index: 2;
   bottom: 0;
   border-top: 1px solid var(--w-ink);
   background: var(--w-paper);
@@ -774,6 +838,10 @@ body {
 main [data-zone]::before {
   top: 0;
   left: -52px;
+}
+
+main .tools[data-zone]::before {
+  left: -36px;
 }
 
 .tools > .actions::before,

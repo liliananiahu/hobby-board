@@ -51,6 +51,11 @@
     </header>
 
     <main>
+      <!-- Адреси тегів стоять угорі, щоб тап по тегу внизу не прокручував сторінку -->
+      <span class="anchor" id="tag-home"></span>
+      <span class="anchor" id="tag-tired"></span>
+      <span class="anchor" id="tag-kids"></span>
+
       <!-- Лише в браузері, у встановленому застосунку цього немає -->
       <aside class="message hint" id="install" data-with="install" data-zone="8" aria-label="Як встановити застосунок">
         <p>Хочеш HobbyBoard на початковому екрані? Там не буде дій, записаних у браузері, тому спершу збережи копію.</p>
@@ -72,26 +77,6 @@
       <p class="message view" id="backup" role="status" data-zone="6">Каталог відновлено з копії.</p>
       <p class="message view" id="signed-out" role="status" data-zone="6">Вихід виконано. Дошка лишилась на цьому пристрої.</p>
       <p class="message view" id="account-deleted" role="status" data-zone="6">Акаунт видалено. Дошка лишилась на цьому пристрої.</p>
-
-      <div class="tools" data-zone="2">
-        <aside aria-label="Фільтр за тегом">
-          <details>
-            <summary>Теги</summary>
-            <ul class="chips">
-              <li><a href="#tag-home" data-without="tag-home">вдома</a><a href="#" data-with="tag-home" aria-current="true" aria-label="вдома, зняти тег">вдома</a></li>
-              <li><a href="#tag-tired" data-without="tag-tired">мало сил</a><a href="#" data-with="tag-tired" aria-current="true" aria-label="мало сил, зняти тег">мало сил</a></li>
-              <li><a href="#tag-kids" data-without="tag-kids">з дітьми</a><a href="#" data-with="tag-kids" aria-current="true" aria-label="з дітьми, зняти тег">з дітьми</a></li>
-            </ul>
-          </details>
-          <a id="tag-home" data-with="tag-home" href="#" aria-current="true" aria-label="вдома, зняти тег">вдома ×</a>
-          <a id="tag-tired" data-with="tag-tired" href="#" aria-current="true" aria-label="мало сил, зняти тег">мало сил ×</a>
-          <a id="tag-kids" data-with="tag-kids" href="#" aria-current="true" aria-label="з дітьми, зняти тег">з дітьми ×</a>
-        </aside>
-        <div class="actions stack" data-zone="7" data-tags="home">
-          <a href="random-loading.html" data-without="tag-home">Вибрати навмання</a>
-          <a href="random.html#tag" data-with="tag-home">Вибрати навмання</a>
-        </div>
-      </div>
 
       <div class="groups">
         <div class="tabs" role="radiogroup" aria-label="Список дій">
@@ -118,6 +103,26 @@
             <li data-tags=""><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
+      </div>
+
+      <div class="tools" data-zone="2">
+        <aside aria-label="Фільтр за тегом">
+          <details>
+            <summary>Теги</summary>
+            <ul class="chips">
+              <li><a href="#tag-home" data-without="tag-home">вдома</a><a href="#" data-with="tag-home" aria-current="true" aria-label="вдома, зняти тег">вдома</a></li>
+              <li><a href="#tag-tired" data-without="tag-tired">мало сил</a><a href="#" data-with="tag-tired" aria-current="true" aria-label="мало сил, зняти тег">мало сил</a></li>
+              <li><a href="#tag-kids" data-without="tag-kids">з дітьми</a><a href="#" data-with="tag-kids" aria-current="true" aria-label="з дітьми, зняти тег">з дітьми</a></li>
+            </ul>
+          </details>
+          <a data-with="tag-home" href="#" aria-current="true" aria-label="вдома, зняти тег"><span>вдома</span> ×</a>
+          <a data-with="tag-tired" href="#" aria-current="true" aria-label="мало сил, зняти тег"><span>мало сил</span> ×</a>
+          <a data-with="tag-kids" href="#" aria-current="true" aria-label="з дітьми, зняти тег"><span>з дітьми</span> ×</a>
+        </aside>
+        <div class="actions stack" data-zone="7" data-tags="home">
+          <a href="random-loading.html" data-without="tag-home">Вибрати навмання</a>
+          <a href="random.html#tag" data-with="tag-home">Вибрати навмання</a>
+        </div>
       </div>
     </main>
 
@@ -149,12 +154,12 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Одна кнопка, тап розкриває теги людини. Тап по тегу лишає дії з ним, по іншому — перемикає, ще один тап по тому самому знімає. Увімкнений один тег. Стоїть в одному ряду з «Вибрати навмання», щоб список починався вище. Коли теги згорнуто, увімкнений тег видно рядком нижче, а якщо «Вибрати навмання» немає — поруч. Тап по ньому знімає його. Кнопку бачить лише той, хто має теги.</li>
+      <li><strong>Теги</strong> Одна кнопка, тап розкриває теги людини. Тап по тегу лишає дії з ним, по іншому — перемикає, ще один тап по тому самому знімає. Увімкнений один тег. Стоїть унизу, над глобальною навігацією, під великим пальцем, і не прокручується зі списком. Теги розкриваються вгору. Увімкнений тег видно поруч, тап по ньому знімає його; довга назва обрізається. Кнопку бачить лише той, хто має теги.</li>
       <li><strong>Перевірене</strong> Назва перемикає список, видно лише один. Першим відкрито той, який людина дивилась останнім, тут це «Перевірене». Хто відкриває Дошку вперше, бачить «Хочу спробувати». Головна дія: тап по дії, перший крок main job. З варіантами відкриває Трійку (через завантаження), без них — Дію. У вайрфреймі картки з варіантами ведуть на один приклад, «Кіно», а без варіантів — на «Акварель».</li>
       <li><strong>Хочу спробувати</strong> Тап по назві відкриває цей список. Головна дія та сама: тап по дії. Група рівноцінна: назва такої самої ширини й на тій самій висоті. Без JavaScript вайрфрейм не пам'ятає вибраний список між сторінками.</li>
       <li><strong>Глобальна навігація</strong> Головна дія: «Записати» нову ідею в один тап. «Ще» відкриває меню: Виконано, Архів, Теги, Резервна копія, Акаунт, Приватність.</li>
       <li><strong>Повідомлення</strong> Лише в інших випадках: після повернення, відновлення з копії, виходу з акаунта чи його видалення. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
-      <li><strong>Вибрати навмання</strong> Для того, хто не знає, з чого почати: відкриває екран Навмання з трьома ідеями з різних дій. Увімкнений тег діє й там. Кнопка є, лише коли дій під тегом більше трьох.</li>
+      <li><strong>Вибрати навмання</strong> В одному ряду з «Теги», під пальцем і тоді, коли список прогорнуто. Для того, хто не знає, з чого почати: відкриває екран Навмання з трьома ідеями з різних дій. Увімкнений тег діє й там. Кнопка є, лише коли дій під тегом більше трьох.</li>
     </ol>
     <p><strong>8. Підказка про встановлення</strong> Лише в <a href="board.html#install">браузері на iPhone</a>. Дії вже є, тому головна дія: «Зберегти копію», інакше в застосунку дошка буде порожня. Кроки сховано за «Як встановити», щоб список не опускався ще нижче. «Закрити» прибирає підказку, сама вона не повертається. Поки на екрані є повідомлення, підказки не видно.</p>
     <nav aria-label="Далі за flow">

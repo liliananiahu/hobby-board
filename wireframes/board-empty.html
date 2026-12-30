@@ -46,9 +46,6 @@
         <a href="board-empty.html">Закрити</a>
       </aside>
 
-      <aside class="base" data-zone="2" aria-label="Фільтр за тегом">
-      </aside>
-
       <div class="groups base">
         <div class="tabs" role="radiogroup" aria-label="Список дій">
           <label id="known" data-zone="3"><input type="radio" name="group">Перевірене</label>
@@ -69,22 +66,6 @@
 
       <!-- Порожньо в одній з груп -->
       <div class="view" id="group">
-        <div class="tools" data-zone="2">
-          <aside aria-label="Фільтр за тегом">
-            <details>
-              <summary>Теги</summary>
-              <ul class="chips">
-                <li><a href="board.html#tag-home">вдома</a></li>
-                <li><a href="board.html#tag-tired">мало сил</a></li>
-                <li><a href="board.html#tag-kids">з дітьми</a></li>
-              </ul>
-            </details>
-          </aside>
-          <div class="actions stack" data-zone="7">
-            <a href="random-loading.html">Вибрати навмання</a>
-          </div>
-        </div>
-
         <div class="groups">
           <div class="tabs" role="radiogroup" aria-label="Список дій">
             <label id="known-group" data-zone="3"><input type="radio" name="group-group">Перевірене</label>
@@ -104,23 +85,26 @@
             <p>Тут поки порожньо.</p>
           </section>
         </div>
+
+        <div class="tools" data-zone="2">
+          <aside aria-label="Фільтр за тегом">
+            <details>
+              <summary>Теги</summary>
+              <ul class="chips">
+                <li><a href="board.html#tag-home">вдома</a></li>
+                <li><a href="board.html#tag-tired">мало сил</a></li>
+                <li><a href="board.html#tag-kids">з дітьми</a></li>
+              </ul>
+            </details>
+          </aside>
+          <div class="actions stack" data-zone="7">
+            <a href="random-loading.html">Вибрати навмання</a>
+          </div>
+        </div>
       </div>
 
       <!-- Під увімкненим тегом дій немає -->
       <div class="view" id="tag">
-        <aside data-zone="2" aria-label="Фільтр за тегом">
-          <details>
-            <summary>Теги</summary>
-            <ul class="chips">
-              <li><a href="board.html#tag-home">вдома</a></li>
-              <li><a href="board.html#tag-tired">мало сил</a></li>
-              <li><a href="board.html#tag-kids">з дітьми</a></li>
-              <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
-            </ul>
-          </details>
-          <a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі ×</a>
-        </aside>
-
         <div class="groups">
           <div class="tabs" role="radiogroup" aria-label="Список дій">
             <label id="known-tag" data-zone="3"><input type="radio" name="group-tag" checked>Перевірене</label>
@@ -137,6 +121,21 @@
             <p>З тегом «на свіжому повітрі» дій немає.</p>
             <a href="board.html">Зняти тег</a>
           </div>
+        </div>
+
+        <div class="tools" data-zone="2">
+          <aside aria-label="Фільтр за тегом">
+            <details>
+              <summary>Теги</summary>
+              <ul class="chips">
+                <li><a href="board.html#tag-home">вдома</a></li>
+                <li><a href="board.html#tag-tired">мало сил</a></li>
+                <li><a href="board.html#tag-kids">з дітьми</a></li>
+                <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
+              </ul>
+            </details>
+            <a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег"><span>на свіжому повітрі</span> ×</a>
+          </aside>
         </div>
       </div>
     </main>
@@ -169,7 +168,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
-      <li><strong>Теги</strong> Тегів ще немає, тому кнопки «Теги» не видно. Місце зони збережено, щоб порівнювати з робочим виглядом.</li>
+      <li><strong>Теги</strong> Тегів ще немає і вибирати нема з чого, тому нижнього ряду немає.</li>
       <li><strong>Перевірене</strong> Дій немає, лишається назва списку. На <a href="board-empty.html#tag">порожньому тегу</a> так само.</li>
       <li><strong>Хочу спробувати</strong> Дій немає. Відкрито цей список: сюди потрапить перший запис. Коли порожній лише він, <a href="board-empty.html#group">текст</a> каже про це, а «Перевірене» лишається поруч. Під назвами — головна дія стану: «Записати», відкриває Запис. Прикладів і підказок, що записати, немає.</li>
       <li><strong>Глобальна навігація</strong> Без змін. «Записати» веде туди ж, куди й кнопка у вмісті. Через «Ще» → Резервна копія можна відновити дошку з файлу.</li>
