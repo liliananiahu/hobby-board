@@ -104,27 +104,206 @@ body {
   gap: 8px;
 }
 
-.device .chips button {
+.device .chips :is(button, a, label) {
   font-size: 14px;
 }
 
-.device .chips button[aria-pressed="true"] {
+/* Фільтр — посилання, тег у формі — чекбокс. Обидва працюють без JS */
+.device .chips :is(a, label) {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--w-line);
+  background: var(--w-paper);
+  color: inherit;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.device .chips li label {
+  position: relative;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.device .chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.device .chips label:has(:focus-visible) {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device .chips label:has(:disabled) {
+  color: var(--w-mute);
+  cursor: default;
+}
+
+/* Фільтр за тегом: кнопка «Теги», поруч увімкнений тег, поки список згорнуто */
+.device main > aside:has(> details),
+.device .view > aside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.device aside > details[open] {
+  width: 100%;
+}
+
+.device aside > details > summary {
+  width: fit-content;
+  padding: 0 14px;
+  font-size: 14px;
+}
+
+.device aside > details > .chips {
+  margin-top: 8px;
+}
+
+.device :where(aside) > a[aria-current] {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-size: 14px;
+  scroll-margin-top: 120px;
+}
+
+.device aside > details[open] ~ a,
+.device > header > aside > details[open] ~ a[aria-current] {
+  display: none;
+}
+
+/* Дошка: «Теги» й увімкнений тег у шапці праворуч, назва ліворуч у тому самому ряду */
+.device > header:has(> aside) {
+  display: grid;
+}
+
+.device > header > :is(h1, aside) {
+  grid-area: 1 / 1;
+}
+
+.device > header > h1:has(~ aside) {
+  align-self: start;
+  line-height: 52px;
+}
+
+.device > header > aside {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 0 4px 92px;
+}
+
+.device > header > aside:has(> details[open]) {
+  display: block;
+  padding: 4px 0 12px;
+}
+
+.device > header > aside > details > summary {
+  margin-left: auto;
+}
+
+/* Довга назва увімкненого тегу обрізається */
+.device > header > aside > a[aria-current] {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.device > header > aside > a > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.device > header .stub {
+  width: 61px;
+  min-height: 44px;
+}
+
+.device .chips :is(button[aria-pressed="true"], a[aria-current="true"], label:has(:checked)) {
   background: var(--w-ink);
   color: var(--w-paper);
 }
 
-/* Дві групи дій: рівні колонки з однієї висоти */
-.device .groups {
+/* Дві групи дій: назви поруч, видно один список. Перемикає радіокнопка в назві */
+.device .tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
+}
+
+.device .groups .tabs label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  margin: 0;
+  border-bottom: 1px solid var(--w-line);
+  color: var(--w-mute);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.device .tabs label:has(:checked) {
+  box-shadow: inset 0 -3px var(--w-ink);
+  color: var(--w-ink);
+  font-weight: 700;
+}
+
+.device .tabs label:has(:disabled) {
+  cursor: default;
+}
+
+.device .tabs label:has(:focus-visible) {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.device .tabs input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.device .groups:has(.tabs label:first-child :checked) > section:nth-of-type(2),
+.device .groups:has(.tabs label:last-child :checked) > section:nth-of-type(1) {
+  display: none;
+}
+
+.device .groups .stub {
+  min-height: 56px;
+}
+
+.device .groups > section > p {
+  margin-top: 12px;
 }
 
 .device .groups ul {
   display: grid;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .device article a {
@@ -138,6 +317,19 @@ body {
   background: var(--w-fill);
 }
 
+/* Картка дії на всю ширину: назва ліворуч, кількість варіантів праворуч */
+.device .groups article a {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.device .groups article p {
+  flex: none;
+}
+
 .device article :is(h2, h3) {
   font-size: 16px;
   font-weight: 600;
@@ -149,12 +341,12 @@ body {
   font-size: 13px;
 }
 
-/* Зона чипів тримає висоту й тоді, коли чипів немає */
-.device main > aside {
-  min-height: 44px;
+/* Увімкнений тег на Навмання: завширшки як назва */
+.device main > aside > a[aria-current] {
+  width: fit-content;
 }
 
-/* Стан екрана: повідомлення й вихід під обома групами */
+/* Стан екрана: повідомлення й вихід під назвами груп */
 .device .state {
   display: grid;
   grid-column: 1 / -1;
@@ -437,7 +629,7 @@ body {
 
 .device > footer ul {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr 1.25fr 0.8fr 124px;
 }
 
 .device > footer :is(a, button) {
@@ -451,6 +643,23 @@ body {
 .device > footer [aria-current] {
   background: var(--w-fill);
   font-weight: 700;
+}
+
+/* Головна кнопка панелі */
+.device > footer nav > ul > li:last-child {
+  padding: 6px 12px 6px 4px;
+}
+
+.device > footer nav > ul > li:last-child > a {
+  min-height: 44px;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-weight: 700;
+}
+
+.device > footer nav > ul > li:last-child > a[aria-disabled="true"] {
+  background: var(--w-fill);
+  color: var(--w-mute);
 }
 
 /* Меню «Ще»: аркуш над таб-баром, без окремого файлу */
@@ -483,14 +692,26 @@ body {
 .device .view:not(:target),
 .device:has(#deleted:target) [data-without="deleted"],
 .device:has(.view:target) .base,
+.device:not(:has(#install:target)) [data-with="install"],
 .device:not(:has(#restored:target)) [data-with="restored"],
 .device:not(:has(#unarchived:target)) [data-with="unarchived"],
 .device:not(:has(#import:target)) [data-with="import"],
 .device:has(#import:target) [data-without="import"],
 .device:not(:has(#variant:target)) [data-with="variant"],
 .device:has(#variant:target) [data-without="variant"],
+.device:has(#tag-home:target) [data-tags]:not([data-tags~="home"]),
+.device:has(#tag-tired:target) [data-tags]:not([data-tags~="tired"]),
+.device:has(#tag-kids:target) [data-tags]:not([data-tags~="kids"]),
+.device:not(:has(#tag-home:target)) [data-with="tag-home"],
+.device:has(#tag-home:target) [data-without~="tag-home"],
+.device:not(:has(#tag-tired:target)) [data-with="tag-tired"],
+.device:has(#tag-tired:target) [data-without~="tag-tired"],
+.device:not(:has(#tag-kids:target)) [data-with="tag-kids"],
+.device:has(#tag-kids:target) [data-without~="tag-kids"],
 .device:not(:has(#tag:target)) [data-with="tag"],
 .device:has(#tag:target) [data-without="tag"],
+.device:not(:has(#group:target)) [data-with="group"],
+.device:not(:has(#return:target)) [data-with="return"],
 .device:not(:has(#list:target)) [data-with="list"],
 .device:has(#list:target) [data-without="list"],
 .device:has(#pending:target) [data-without="pending"],
@@ -510,6 +731,19 @@ body {
 .device .message:where(:has(a)) {
   display: grid;
   gap: 12px;
+}
+
+/* Підказка про встановлення */
+.device .hint :is(ol, .actions) {
+  margin: 0;
+}
+
+.device .hint ol {
+  padding-left: 20px;
+}
+
+.device .hint details > ol {
+  margin-top: 12px;
 }
 
 .device .message a {
@@ -588,7 +822,8 @@ main [data-zone]::before {
   left: -52px;
 }
 
-.groups > section + section::before {
+header > aside[data-zone]::before,
+.tabs > label + label::before {
   left: auto;
   right: -52px;
 }

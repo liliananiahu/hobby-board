@@ -33,6 +33,7 @@ window.NAV_TREE = [
         { title: "Завантаження", path: "wireframes/board-loading.html" }
       ] },
       { title: "Навмання", path: "wireframes/random.html", pages: [
+        { title: "Порожній", path: "wireframes/random-empty.html" },
         { title: "Помилка", path: "wireframes/random-error.html" },
         { title: "Завантаження", path: "wireframes/random-loading.html" }
       ] },

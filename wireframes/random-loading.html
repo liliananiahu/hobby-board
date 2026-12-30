@@ -2,7 +2,7 @@
 <!--
   Навмання · завантаження: збираємо ідеї. Основа — random.html.
 
-  flows.md, main job: «Вибрати навмання» на Дошці або «Інші три» →
+  flows.md, main job: «Навмання» в таб-барі або «Інші три» →
     зібрано    → Навмання (random.html)
     не зібрано → Навмання · помилка (random-error.html)
 -->
@@ -22,6 +22,7 @@
   <nav class="states" aria-label="Стани екрана Навмання">
     <ul>
       <li><a href="random.html">Робочий вигляд</a></li>
+      <li><a href="random-empty.html">Порожній</a></li>
       <li><a href="random-error.html">Помилка</a></li>
       <li><span aria-current="page">Завантаження</span></li>
     </ul>
@@ -29,7 +30,6 @@
 
   <div class="device">
     <header data-zone="1">
-      <a href="board.html">Назад</a>
       <h1 id="subject">Навмання</h1>
     </header>
 
@@ -49,8 +49,8 @@
     <footer data-zone="4">
       <nav aria-label="Головна навігація">
         <ul>
-          <li><a href="board.html" aria-current="true">Дошка</a></li>
-          <li><a href="capture.html">Записати</a></li>
+          <li><a href="board.html">Дошка</a></li>
+          <li><a href="random.html" aria-current="page">Навмання</a></li>
           <li>
             <details>
               <summary>Ще</summary>
@@ -64,6 +64,7 @@
               </ul>
             </details>
           </li>
+          <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
@@ -73,17 +74,17 @@
   <aside class="notes" aria-label="Підписи зон">
     <h2>Зони й головна дія кожної</h2>
     <ol>
-      <li><strong>Шапка</strong> «Назад» працює: чекати не обов'язково.</li>
+      <li><strong>Шапка</strong> Назва екрана. Чекати не обов'язково: таб-бар працює.</li>
       <li><strong>Ідеї</strong> Заглушки того самого розміру, що й картки. Під ними — короткий текст, що відбувається. Стан минає сам.</li>
       <li><strong>Інші три</strong> З'явиться разом з ідеями.</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Дошка: Навмання належить їй.</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
         <li>Ідеї зібрано: <a href="random.html">Навмання</a></li>
         <li>Не зібрано: <a href="random-error.html">Навмання · помилка</a></li>
-        <li>«Назад», не чекаючи: <a href="board.html">Дошка</a></li>
+        <li>«Дошка» в таб-барі, не чекаючи: <a href="board.html">Дошка</a></li>
       </ul>
     </nav>
   </aside>
