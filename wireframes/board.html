@@ -4,8 +4,8 @@
 
   Крок main flow (flows.md, «Main job: дістати своє у вільний час»):
   вузол «Дошка» після «На дошці є дії? — так». Звідси перший крок main job — «тап по дії»:
-    є активні варіанти  → Трійка · завантаження (trio-loading.html), потім Трійка
-    активних немає      → Дія (action.html), результат вибору — сама дія
+    є активні варіанти  → Дія зі списком варіантів (action.html)
+    активних немає      → Дія-картка (action.html#card), результат вибору — сама дія
   Або «Навмання» в таб-барі → Навмання · завантаження (random-loading.html) → Навмання
 
   Персона: П1 «Закладки без повернення». Застосунок уже встановлено,
@@ -94,21 +94,21 @@
 
         <section aria-labelledby="known">
           <ul>
-            <li data-with="restored" data-tags=""><article><a href="trio-loading.html"><h2>Серіали</h2><p>3 варіанти</p></a></article></li>
-            <li data-tags="home tired"><article><a href="trio-loading.html" data-without="tag-home tag-tired"><h2>Кіно</h2><p>5 варіантів</p></a><a href="trio.html#tag-home" data-with="tag-home"><h2>Кіно</h2><p>5 варіантів</p></a><a href="trio.html#tag-tired" data-with="tag-tired"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
-            <li data-tags="home"><article><a href="action.html"><h2>Акварель</h2></a></article></li>
-            <li data-tags="kids"><article><a href="trio-loading.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
-            <li data-tags="home tired"><article><a href="trio-loading.html" data-without="tag-home tag-tired"><h2>Читання</h2><p>3 варіанти</p></a><a href="trio.html#tag-home" data-with="tag-home"><h2>Читання</h2><p>3 варіанти</p></a><a href="trio.html#tag-tired" data-with="tag-tired"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
+            <li data-with="restored" data-tags=""><article><a href="action.html"><h2>Серіали</h2><p>3 варіанти</p></a></article></li>
+            <li data-tags="home tired"><article><a href="action.html" data-without="tag-home tag-tired"><h2>Кіно</h2><p>5 варіантів</p></a><a href="action.html#tag-home" data-with="tag-home"><h2>Кіно</h2><p>5 варіантів</p></a><a href="action.html#tag-tired" data-with="tag-tired"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
+            <li data-tags="home"><article><a href="action.html#card"><h2>Акварель</h2></a></article></li>
+            <li data-tags="kids"><article><a href="action.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
+            <li data-tags="home tired"><article><a href="action.html" data-without="tag-home tag-tired"><h2>Читання</h2><p>3 варіанти</p></a><a href="action.html#tag-home" data-with="tag-home"><h2>Читання</h2><p>3 варіанти</p></a><a href="action.html#tag-tired" data-with="tag-tired"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
         <section aria-labelledby="try">
           <ul>
-            <li data-tags=""><article><a href="action.html"><h2>Кераміка</h2></a></article></li>
-            <li data-tags="home kids"><article><a href="trio-loading.html" data-without="tag-home"><h2>Настільні ігри</h2><p>2 варіанти</p></a><a href="trio.html#tag-home" data-with="tag-home"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
-            <li data-tags=""><article><a href="action.html"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
+            <li data-tags=""><article><a href="action.html#card"><h2>Кераміка</h2></a></article></li>
+            <li data-tags="home kids"><article><a href="action.html" data-without="tag-home"><h2>Настільні ігри</h2><p>2 варіанти</p></a><a href="action.html#tag-home" data-with="tag-home"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
+            <li data-tags=""><article><a href="action.html#card"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
             <li data-with="tag-tired">З тегом «мало сил» тут дій немає.</li>
-            <li data-tags=""><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
+            <li data-tags=""><article><a href="action.html#card"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
       </div>
@@ -144,7 +144,7 @@
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Дії немає: це головний екран, «Назад» тут не потрібне.</li>
       <li><strong>Теги</strong> Одна кнопка, тап розкриває теги людини. Тап по тегу лишає дії з ним, по іншому — перемикає, ще один тап по тому самому знімає. Увімкнений один тег. Стоїть у шапці праворуч, теги розкриваються під нею. Коли їх згорнуто, увімкнений тег видно поруч, тап по ньому знімає його; довга назва обрізається. Кнопку бачить лише той, хто має теги.</li>
-      <li><strong>Перевірене</strong> Назва перемикає список, видно лише один. Першим відкрито той, який людина дивилась останнім, тут це «Перевірене». Хто відкриває Дошку вперше, бачить «Хочу спробувати». Головна дія: тап по дії, перший крок main job. З варіантами відкриває Трійку (через завантаження), без них — Дію. У вайрфреймі картки з варіантами ведуть на один приклад, «Кіно», а без варіантів — на «Акварель».</li>
+      <li><strong>Перевірене</strong> Назва перемикає список, видно лише один. Першим відкрито той, який людина дивилась останнім, тут це «Перевірене». Хто відкриває Дошку вперше, бачить «Хочу спробувати». Головна дія: тап по дії, перший крок main job. Відкриває Дію: зі списком варіантів або, якщо їх немає, саму картку. У вайрфреймі картки з варіантами ведуть на один приклад, «Кіно», а без варіантів — на «Акварель».</li>
       <li><strong>Хочу спробувати</strong> Тап по назві відкриває цей список. Головна дія та сама: тап по дії. Група рівноцінна: назва такої самої ширини й на тій самій висоті. Без JavaScript вайрфрейм не пам'ятає вибраний список між сторінками.</li>
       <li><strong>Глобальна навігація</strong> Одна панель унизу. Головна кнопка — «Записати», виділена. «Навмання» — для того, хто не знає, з чого почати: три ідеї з різних дій, увімкнений тег діє й там. «Ще» відкриває меню: Виконано, Архів, Теги, Резервна копія, Акаунт, Приватність.</li>
       <li><strong>Повідомлення</strong> Лише в інших випадках: після повернення, відновлення з копії, виходу з акаунта чи його видалення. Дії немає, закривати його не треба: зникає з наступним кроком людини.</li>
@@ -153,9 +153,9 @@
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
-        <li>Тап по дії з варіантами: <a href="trio-loading.html">Трійка · завантаження</a></li>
-        <li>Тап по дії з варіантами, коли тег увімкнено: Трійка з тим самим тегом, наприклад <a href="trio.html#tag-home">«вдома»</a>. Завантаження у вайрфреймі пропущено. Якщо жоден варіант дії цього тегу не має, Трійка показує всі, без тегу.</li>
-        <li>Тап по дії без варіантів: <a href="action.html">Дія</a></li>
+        <li>Тап по дії з варіантами: <a href="action.html">Дія</a>, список варіантів</li>
+        <li>Тап по дії з варіантами, коли тег увімкнено: Дія з тим самим тегом, наприклад <a href="action.html#tag-home">«вдома»</a>. Якщо жоден варіант дії цього тегу не має, видно всі.</li>
+        <li>Тап по дії без варіантів: <a href="action.html#card">Дія</a>, сама картка</li>
         <li>«Навмання» в таб-барі: <a href="random-loading.html">Навмання · завантаження</a>, далі <a href="random.html">Навмання</a>. З панелі у вайрфреймі завантаження пропущено.</li>
         <li>«Теги» → тап по тегу: на Дошці лишаються дії з ним. <a href="board.html#tag-home">«Вдома»</a> — 4 дії, <a href="board.html#tag-tired">«мало сил»</a> — 2 дії, список «Хочу спробувати» порожній, <a href="board.html#tag-kids">«з дітьми»</a> — по одній у групі. Якщо дій з тегом зовсім немає: <a href="board-empty.html#tag">Дошка · порожній</a></li>
         <li>«Записати»: <a href="capture.html">Запис</a></li>

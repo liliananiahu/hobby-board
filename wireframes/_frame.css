@@ -167,6 +167,14 @@ body {
   font-size: 14px;
 }
 
+/* Навмання: «Звідки: Кіно» одним рядком */
+.device main > aside > details > summary:has(> span) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
 .device aside > details > .chips {
   margin-top: 8px;
 }
@@ -230,6 +238,33 @@ body {
 .device > header > aside > a > span {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* Дія: «Назад», назва, «Теги» в одному ряду; розкриті теги займають усю ширину */
+.device > header:has(> a):has(> aside) {
+  grid-template-columns: auto minmax(0, 1fr) fit-content(190px);
+  align-items: start;
+}
+
+.device > header:has(> aside) > a {
+  z-index: 1;
+  grid-area: 1 / 1;
+  min-height: 52px;
+}
+
+.device > header:has(> a):has(> aside) > h1 {
+  grid-area: 1 / 2;
+  padding: 12px 0;
+  line-height: 28px;
+}
+
+.device > header:has(> a) > aside {
+  grid-area: 1 / 3;
+  padding-left: 0;
+}
+
+.device > header:has(> a) > aside:has(> details[open]) {
+  grid-area: 1 / 1 / auto / -1;
 }
 
 .device > header .stub {
@@ -364,16 +399,12 @@ body {
   border: 1px solid var(--w-line);
 }
 
-/* Трійка: назва дії в шапці веде в Дію */
 .device h1 {
   min-width: 0;
   overflow-wrap: anywhere;
 }
 
-.device h1 a {
-  text-decoration: underline;
-}
-
+/* Три картки на Навмання */
 .device .trio {
   margin-top: 20px;
 }
@@ -456,22 +487,57 @@ body {
   font-weight: 700;
 }
 
-.device .card .variants a {
-  border-color: var(--w-line);
-  background: var(--w-paper);
-  font-weight: 400;
-}
-
-.device :where(.card .variants) ul {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
 .device .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
+}
+
+/* Дія: список варіантів, за бажанням з розділами */
+.device .rows {
+  margin-bottom: 24px;
+}
+
+.device .rows ul {
+  display: grid;
+  gap: 8px;
+}
+
+.device .rows article a {
+  min-height: 56px;
+}
+
+.device .section {
+  margin-top: 16px;
+}
+
+.device .section > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-width: 0 0 1px;
+}
+
+.device .section[open] > summary {
+  background: none;
+}
+
+.device .section > summary::before {
+  content: "▸";
+}
+
+.device .section[open] > summary::before {
+  content: "▾";
+}
+
+.device .section > summary p {
+  margin-left: auto;
+  color: var(--w-mute);
+  font-size: 13px;
+}
+
+.device .section > ul {
+  margin-top: 8px;
 }
 
 /* Форма: поля, збереження, необов'язкове */
@@ -662,6 +728,26 @@ body {
   color: var(--w-mute);
 }
 
+/* Власна панель Дії: рівні кнопки, головна праворуч */
+.device > footer > ul {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 12px;
+}
+
+.device > footer > ul > li > a {
+  min-height: 44px;
+  border: 1px solid var(--w-ink);
+  font-weight: 700;
+}
+
+.device > footer > ul > li:last-child > a:not([aria-disabled="true"]) {
+  background: var(--w-ink);
+  color: var(--w-paper);
+}
+
 /* Меню «Ще»: аркуш над таб-баром, без окремого файлу */
 .device > footer summary {
   min-height: 56px;
@@ -708,12 +794,22 @@ body {
 .device:has(#tag-tired:target) [data-without~="tag-tired"],
 .device:not(:has(#tag-kids:target)) [data-with="tag-kids"],
 .device:has(#tag-kids:target) [data-without~="tag-kids"],
+.device:not(:has(#card:target)) [data-with="card"],
+.device:has(#card:target) [data-without~="card"],
+.device:not(:has(#cinema:target)) [data-with="cinema"],
+.device:has(#cinema:target) [data-without~="cinema"],
+.device:not(:has(#walk:target)) [data-with="walk"],
+.device:has(#walk:target) [data-without~="walk"],
+.device:not(:has(#reading:target)) [data-with="reading"],
+.device:has(#reading:target) [data-without~="reading"],
+.device:not(:has(#games:target)) [data-with="games"],
+.device:has(#games:target) [data-without~="games"],
+.device:not(:has(#sections:target)) [data-with="sections"],
+.device:has(#sections:target) [data-without~="sections"],
 .device:not(:has(#tag:target)) [data-with="tag"],
 .device:has(#tag:target) [data-without="tag"],
 .device:not(:has(#group:target)) [data-with="group"],
 .device:not(:has(#return:target)) [data-with="return"],
-.device:not(:has(#list:target)) [data-with="list"],
-.device:has(#list:target) [data-without="list"],
 .device:has(#pending:target) [data-without="pending"],
 .device:has(#leave:target) [data-without="leave"],
 .device:has(#delete:target) [data-without="delete"],

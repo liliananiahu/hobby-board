@@ -21,7 +21,7 @@
 | [wireframes/_conventions.md](wireframes/_conventions.md) | Правила вайрфреймів: рамка, навігація, розмітка, дані, стани |
 | [wireframes/_previews.js](wireframes/_previews.js) · [_previews/shoot.mjs](wireframes/_previews/shoot.mjs) | Прев'ю вайрфреймів на схемах ia.html: вузол → сторінка й скрипт знімків |
 | [wireframes/board.html](wireframes/board.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/board.html) | Вайрфрейм головного екрана, Дошка |
-| [wireframes/trio.html](wireframes/trio.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/trio.html) | Вайрфрейм екрана Трійка |
+| [wireframes/random.html](wireframes/random.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/random.html) | Вайрфрейм екрана Навмання |
 | [wireframes/variant.html](wireframes/variant.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/variant.html) | Вайрфрейм екрана Варіант |
 | [wireframes/capture.html](wireframes/capture.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/capture.html) | Вайрфрейм екрана Запис |
 | [wireframes/action.html](wireframes/action.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/action.html) | Вайрфрейм екрана Дія |

@@ -34,7 +34,20 @@
     </header>
 
     <main>
-      <section class="trio" data-zone="2" aria-labelledby="subject">
+      <aside data-zone="2" aria-label="Звідки ідеї">
+        <details>
+          <summary>Звідки: усі дії</summary>
+          <ul class="chips" aria-label="Звідки брати ідеї">
+            <li><a href="random.html" aria-current="true">усі дії</a></li>
+            <li><a href="random.html#cinema">Кіно</a></li>
+            <li><a href="random.html#walk">Прогулянка</a></li>
+            <li><a href="random.html#reading">Читання</a></li>
+            <li><a href="random.html#games">Настільні ігри</a></li>
+          </ul>
+        </details>
+      </aside>
+
+      <section class="trio" data-zone="3" aria-labelledby="subject">
         <ul aria-hidden="true">
           <li><span class="stub"></span></li>
           <li><span class="stub"></span></li>
@@ -46,7 +59,7 @@
       </section>
     </main>
 
-    <footer data-zone="4">
+    <footer data-zone="5">
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html">Дошка</a></li>
@@ -75,6 +88,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Чекати не обов'язково: таб-бар працює.</li>
+      <li><strong>Звідки</strong> Працює, як завжди: інша дія збирає ідеї наново. Якщо ідеї збирались з однієї дії, тут стоїть вона.</li>
       <li><strong>Ідеї</strong> Заглушки того самого розміру, що й картки. Під ними — короткий текст, що відбувається. Стан минає сам.</li>
       <li><strong>Інші три</strong> З'явиться разом з ідеями.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання.</li>
