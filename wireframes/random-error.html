@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -35,7 +36,11 @@
     </header>
 
     <main>
-      <section class="trio" data-zone="2" aria-labelledby="subject">
+      <aside data-zone="2" aria-label="Звідки ідеї">
+        <button type="button" popovertarget="drawer-source">Звідки: усі дії</button>
+      </aside>
+
+      <section class="trio" data-zone="3" aria-labelledby="subject">
         <div class="state" role="alert">
           <p><strong>Не вдалося зібрати ідеї</strong></p>
           <a href="random-loading.html">Спробувати ще раз</a>
@@ -43,28 +48,47 @@
       </section>
     </main>
 
-    <footer data-zone="4">
+    <footer data-zone="5">
       <nav aria-label="Головна навігація">
         <ul>
           <li><a href="board.html">Дошка</a></li>
           <li><a href="random.html" aria-current="page">Навмання</a></li>
           <li>
-            <details>
-              <summary>Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-source" class="drawer" role="dialog" aria-labelledby="drawer-source-title">
+      <header>
+        <h2 id="drawer-source-title">Звідки брати ідеї</h2>
+        <button type="button" popovertarget="drawer-source" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu" aria-label="Звідки брати ідеї">
+        <li><a href="random.html" aria-current="true">усі дії</a></li>
+        <li><a href="random.html#cinema">Кіно</a></li>
+        <li><a href="random.html#walk">Прогулянка</a></li>
+        <li><a href="random.html#reading">Читання</a></li>
+        <li><a href="random.html#games">Настільні ігри</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -72,6 +96,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. Другий вихід зі стану — «Дошка» в таб-барі.</li>
+      <li><strong>Звідки</strong> Працює, як завжди: інша дія збирає ідеї наново. Якщо ідеї збирались з однієї дії, тут стоїть вона.</li>
       <li><strong>Ідеї</strong> На місці карток — головна дія стану: «Спробувати ще раз», без ліміту спроб.</li>
       <li><strong>Інші три</strong> Не показуємо: ідей немає, міняти нічого.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання.</li>

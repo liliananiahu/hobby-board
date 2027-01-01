@@ -37,10 +37,11 @@ window.NAV_TREE = [
         { title: "Помилка", path: "wireframes/random-error.html" },
         { title: "Завантаження", path: "wireframes/random-loading.html" }
       ] },
-      { title: "Трійка", path: "wireframes/trio.html", pages: [
-        { title: "Порожній", path: "wireframes/trio-empty.html" },
-        { title: "Помилка", path: "wireframes/trio-error.html" },
-        { title: "Завантаження", path: "wireframes/trio-loading.html" }
+      { title: "Дія", path: "wireframes/action.html", pages: [
+        { title: "Порожній", path: "wireframes/action-empty.html" },
+        { title: "Помилка", path: "wireframes/action-error.html" },
+        { title: "Завантаження", path: "wireframes/action-loading.html" },
+        { title: "Успіх", path: "wireframes/action-success.html" }
       ] },
       { title: "Варіант", path: "wireframes/variant.html", pages: [
         { title: "Помилка", path: "wireframes/variant-error.html" },
@@ -54,11 +55,9 @@ window.NAV_TREE = [
         { title: "Завантаження", path: "wireframes/capture-loading.html" },
         { title: "Успіх", path: "wireframes/capture-success.html" }
       ] },
-      { title: "Дія", path: "wireframes/action.html", pages: [
-        { title: "Порожній", path: "wireframes/action-empty.html" },
-        { title: "Помилка", path: "wireframes/action-error.html" },
-        { title: "Завантаження", path: "wireframes/action-loading.html" },
-        { title: "Успіх", path: "wireframes/action-success.html" }
+      { title: "Редагування", path: "wireframes/edit.html", pages: [
+        { title: "Помилка", path: "wireframes/edit-error.html" },
+        { title: "Завантаження", path: "wireframes/edit-loading.html" }
       ] }
     ] },
     { section: "Прибране", pages: [

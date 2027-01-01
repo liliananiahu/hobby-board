@@ -7,9 +7,9 @@
     «Зберегти», немає ні того, ні того → capture-error.html#empty, людина дописує
     «Скасувати»                        → Дошка (через завантаження)
     посилання з YouTube, Vimeo, Spotify → підтягуємо назву (capture-loading.html#title)
-    «Новий тег»                        → поле на місці, помилка — capture-error.html#tag
+    «Новий тег»                        → дровер, помилка — capture-error.html#tag
 
-  flows.md, «Додати варіант»: Трійка або Дія → «Додати варіант» → capture.html#variant.
+  flows.md, «Додати варіант»: Дія → «Додати варіант» → capture.html#variant.
     Форма та сама, зверху видно, для якої дії цей варіант.
 
   Персона: П1 у транспорті, увага зайнята. Тому (jtbd.md, R1, E4):
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -42,7 +43,7 @@
   <div class="device">
     <header data-zone="1">
       <a class="base" href="board-loading.html">Скасувати</a>
-      <a data-with="variant" href="trio.html">Скасувати</a>
+      <a data-with="variant" href="action.html">Скасувати</a>
       <h1>Запис</h1>
     </header>
 
@@ -77,17 +78,25 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="new-tag">Назва тегу</label>
-              <input id="new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
     </main>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
+      <header>
+        <h2 id="drawer-new-tag-title">Новий тег</h2>
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="new-tag">Назва тегу</label>
+        <input id="new-tag" type="text">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -97,7 +106,7 @@
       <li><strong>Шапка</strong> «Скасувати» закриває Запис і повертає на Дошку. Таб-бару немає: відкрита клавіатура.</li>
       <li><strong>Назва й посилання</strong> Головна дія: набрати або вставити. Курсор одразу в «Назві». Якщо є лише посилання, воно стає назвою.</li>
       <li><strong>Збереження</strong> Головна дія екрана. Стоїть над рештою полів, щоб лишатись видною з відкритою клавіатурою.</li>
-      <li><strong>За бажанням</strong> Нотатка, локація, фото, теги. Хто їх не чіпає, зберігає за ті самі тапи. «Новий тег» розкриває поле на місці, «Додати» ставить тег серед чипів, уже вибраним. Тег зберігається разом із записом, «Скасувати» прибирає обидва.</li>
+      <li><strong>За бажанням</strong> Нотатка, локація, фото, теги. Хто їх не чіпає, зберігає за ті самі тапи. «Новий тег» відкриває <a href="capture.html#drawer-new-tag">дровер</a> з одним полем, «Додати» закриває його й ставить тег серед чипів, уже вибраним. Тег зберігається разом із записом, «Скасувати» прибирає обидва.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
@@ -113,8 +122,8 @@
       <h2>Інші випадки</h2>
       <ul>
         <li>Новий варіант дії, після «Додати варіант»: <a href="capture.html#variant">#variant</a>. У вайрфреймі приклад завжди «Кіно», хоч би звідки відкрили форму.</li>
-        <li>«Скасувати» для варіанта повертає туди, звідки відкрили: <a href="trio.html">Трійка</a> або <a href="action.html">Дія</a>. У вайрфреймі <a href="capture.html#variant">#variant</a> веде в Трійку.</li>
-        <li>Новий варіант після збереження видно там же, у <a href="trio.html">Трійці</a> чи <a href="action.html">Дії</a>.</li>
+        <li>«Скасувати» для варіанта повертає туди, звідки відкрили: <a href="action.html">Дія</a>. Вигляд для варіанта: <a href="capture.html#variant">#variant</a>.</li>
+        <li>Новий варіант після збереження видно там же, <a href="action.html#added">угорі списку на Дії</a>.</li>
         <li>«Записати» в таб-барі завжди створює дію, з будь-якого екрана. Варіант створює лише «Додати варіант».</li>
       </ul>
     </nav>

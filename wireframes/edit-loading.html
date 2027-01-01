@@ -1,0 +1,125 @@
+<!doctype html>
+<!--
+  Редагування · завантаження: зберігаємо зміни. Основа — edit.html#card, «Акварель».
+
+  flows.md, R4: «Зберегти» → Редагування · loading → «Збережено?»
+    так → Дія або Варіант, картка вже зі змінами, без повідомлення. Тому сторінки «успіх» немає
+    ні  → Редагування · помилка (edit-error.html)
+  Замість сірих смуг видно введене, як і в Записі. #variant — для варіанта «Амелі».
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редагування · завантаження</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Редагування">
+    <ul>
+      <li><a href="edit.html">Робочий вигляд</a></li>
+      <li><a href="edit-error.html">Помилка</a></li>
+      <li><span aria-current="page">Завантаження</span></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <button type="button" disabled>Скасувати</button>
+      <h1>Редагування</h1>
+    </header>
+
+    <main>
+      <form class="base">
+        <div class="fields" data-zone="2">
+          <label for="a-name">Назва</label>
+          <input id="a-name" type="text" value="Акварель" readonly>
+          <label for="a-link">Посилання</label>
+          <input id="a-link" type="text" inputmode="url" value="youtube.com/watch?v=…" readonly>
+          <label for="a-note">Нотатка</label>
+          <textarea id="a-note" rows="3" readonly>Папір і фарби в нижній шухляді, пензлі в склянці на полиці</textarea>
+          <label for="a-place">Локація</label>
+          <input id="a-place" type="text" value="Кухня" readonly>
+          <h3>Фото</h3>
+          <button type="button" disabled>Додати фото</button>
+          <h3 id="a-type">Тип</h3>
+          <ul class="chips" aria-labelledby="a-type">
+            <li><button type="button" aria-pressed="false" disabled>одноразова</button></li>
+            <li><button type="button" aria-pressed="true" disabled>багаторазова</button></li>
+          </ul>
+          <h3 id="a-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="a-tags">
+            <li><label><input type="checkbox" checked disabled>вдома</label></li>
+            <li><label><input type="checkbox" disabled>мало сил</label></li>
+            <li><label><input type="checkbox" disabled>з дітьми</label></li>
+          </ul>
+          <button type="button" disabled>Новий тег</button>
+        </div>
+      </form>
+
+      <form class="view" id="variant">
+        <div class="fields" data-zone="2">
+          <label for="v-name">Назва</label>
+          <input id="v-name" type="text" value="Амелі" readonly>
+          <label for="v-link">Посилання</label>
+          <input id="v-link" type="text" inputmode="url" value="imdb.com/title/…" readonly>
+          <label for="v-note">Нотатка</label>
+          <textarea id="v-note" rows="3" readonly>Радила Оля, добре йде під плед і чай</textarea>
+          <label for="v-place">Локація</label>
+          <input id="v-place" type="text" value="" readonly>
+          <h3>Фото</h3>
+          <button type="button" disabled>Додати фото</button>
+          <h3 id="v-type">Тип</h3>
+          <ul class="chips" aria-labelledby="v-type">
+            <li><button type="button" aria-pressed="true" disabled>одноразовий</button></li>
+            <li><button type="button" aria-pressed="false" disabled>багаторазовий</button></li>
+          </ul>
+          <h3 id="v-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="v-tags">
+            <li><label><input type="checkbox" checked disabled>вдома</label></li>
+            <li><label><input type="checkbox" checked disabled>мало сил</label></li>
+            <li><label><input type="checkbox" disabled>з дітьми</label></li>
+          </ul>
+          <button type="button" disabled>Новий тег</button>
+        </div>
+      </form>
+    </main>
+
+    <footer data-zone="3">
+      <ul aria-label="Збереження">
+        <li><p role="status">Зберігаємо зміни…</p></li>
+      </ul>
+    </footer>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Скасувати» на місці, але поки не натискається: зміни вже зберігаються.</li>
+      <li><strong>Зміст</strong> Введене видно, змінити його в цю мить не можна.</li>
+      <li><strong>Збереження</strong> На місці кнопки — короткий текст, що відбувається. Дії немає: стан минає сам.</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>Збережено: <a href="action.html#card">Дія</a> або <a href="variant.html">Варіант</a>, картка вже зі змінами. Повідомлення немає: зміни видно на самій картці.</li>
+        <li>Не збережено: <a href="edit-error.html">Редагування · помилка</a>, введене лишається</li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="edit-loading.html#variant">Зберігаємо варіант</a>, «Амелі».</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

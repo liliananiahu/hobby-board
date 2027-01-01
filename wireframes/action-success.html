@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -34,14 +35,7 @@
     <header data-zone="1">
       <h1>Дошка</h1>
       <aside data-zone="2" aria-label="Фільтр за тегом">
-        <details>
-          <summary>Теги</summary>
-          <ul class="chips">
-            <li><a href="board.html#tag-home">вдома</a></li>
-            <li><a href="board.html#tag-tired">мало сил</a></li>
-            <li><a href="board.html#tag-kids">з дітьми</a></li>
-          </ul>
-        </details>
+        <button type="button" popovertarget="drawer-tags">Теги</button>
       </aside>
     </header>
 
@@ -69,19 +63,19 @@
 
         <section aria-labelledby="known">
           <ul>
-            <li><article><a href="trio-loading.html"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Кіно</h2><p>5 варіантів</p></a></article></li>
+            <li><article><a href="action.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
         <section aria-labelledby="try">
           <ul>
-            <li class="base"><article><a href="action.html"><h2>Акварель</h2></a></article></li>
-            <li><article><a href="action.html"><h2>Кераміка</h2></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
-            <li><article><a href="action.html"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
-            <li><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
+            <li class="base"><article><a href="action.html#card"><h2>Акварель</h2></a></article></li>
+            <li><article><a href="action.html#card"><h2>Кераміка</h2></a></article></li>
+            <li><article><a href="action.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html#card"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
+            <li><article><a href="action.html#card"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
       </div>
@@ -93,22 +87,39 @@
           <li><a href="board.html" aria-current="page">Дошка</a></li>
           <li><a href="random.html">Навмання</a></li>
           <li>
-            <details>
-              <summary>Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-tags" class="drawer" role="dialog" aria-labelledby="drawer-tags-title">
+      <header>
+        <h2 id="drawer-tags-title">Теги</h2>
+        <button type="button" popovertarget="drawer-tags" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips">
+        <li><a href="board.html#tag-home">вдома</a></li>
+        <li><a href="board.html#tag-tired">мало сил</a></li>
+        <li><a href="board.html#tag-kids">з дітьми</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
 
@@ -134,7 +145,7 @@
       <h2>Інші випадки</h2>
       <ul>
         <li>В архіві: <a href="action-success.html#archive">#archive</a>. Повернути згодом можна з «Ще» → <a href="archive-loading.html">Архів</a></li>
-        <li>Стала варіантом: <a href="action-success.html#moved">#moved</a>. У продукті на картці «Кераміка» тепер «1 варіант» і тап відкриває Трійку. У вайрфреймі картка без змін: блок .view показує лише повідомлення.</li>
+        <li>Стала варіантом: <a href="action-success.html#moved">#moved</a>. У продукті на картці «Кераміка» тепер «1 варіант» і тап відкриває їхній список. У вайрфреймі картка без змін: блок .view показує лише повідомлення.</li>
         <li>Той самий вигляд після «Сподобалось»: дія стоїть у «Перевіреному», повідомлення «… тепер у «Перевіреному»».</li>
         <li>Той самий вигляд після «Виконано»: дії немає в жодній групі, повідомлення «… тепер у «Виконано»». Повернути згодом можна з «Ще» → <a href="done-loading.html">Виконано</a></li>
       </ul>

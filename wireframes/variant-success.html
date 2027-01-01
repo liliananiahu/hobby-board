@@ -3,7 +3,7 @@
   Варіант · успіх: варіант виконано. Структура Дошки, основа — board.html (_conventions.md, §7).
 
   flows.md, «Варіант: «Виконано» і «Прибрати з дії»»: «Вдалося? — так» → Дошка з повідомленням → «Помилково?»
-    ні  → варіант більше не потрапляє в трійки цієї дії
+    ні  → варіанта в цій дії більше немає
     так → «Повернути» → Дошка · повертаємо (board-loading.html#return)
   Інший випадок, #removed: варіант прибрано з його єдиної дії, тому повернути можна лише зараз.
   Повідомлення лишається до наступного кроку. Без похвали й лічби.
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -34,14 +35,7 @@
     <header data-zone="1">
       <h1>Дошка</h1>
       <aside data-zone="2" aria-label="Фільтр за тегом">
-        <details>
-          <summary>Теги</summary>
-          <ul class="chips">
-            <li><a href="board.html#tag-home">вдома</a></li>
-            <li><a href="board.html#tag-tired">мало сил</a></li>
-            <li><a href="board.html#tag-kids">з дітьми</a></li>
-          </ul>
-        </details>
+        <button type="button" popovertarget="drawer-tags">Теги</button>
       </aside>
     </header>
 
@@ -67,19 +61,19 @@
 
         <section aria-labelledby="known">
           <ul>
-            <li><article><a href="trio-loading.html"><h2>Кіно</h2><p>4 варіанти</p></a></article></li>
-            <li><article><a href="action.html"><h2>Акварель</h2></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Кіно</h2><p>4 варіанти</p></a></article></li>
+            <li><article><a href="action.html#card"><h2>Акварель</h2></a></article></li>
+            <li><article><a href="action.html"><h2>Прогулянка</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html"><h2>Читання</h2><p>3 варіанти</p></a></article></li>
           </ul>
         </section>
 
         <section aria-labelledby="try">
           <ul>
-            <li><article><a href="action.html"><h2>Кераміка</h2></a></article></li>
-            <li><article><a href="trio-loading.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
-            <li><article><a href="action.html"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
-            <li><article><a href="action.html"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
+            <li><article><a href="action.html#card"><h2>Кераміка</h2></a></article></li>
+            <li><article><a href="action.html"><h2>Настільні ігри</h2><p>2 варіанти</p></a></article></li>
+            <li><article><a href="action.html#card"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
+            <li><article><a href="action.html#card"><h2>instagram.com/<wbr>p/DH4mRt…</h2></a></article></li>
           </ul>
         </section>
       </div>
@@ -91,22 +85,39 @@
           <li><a href="board.html" aria-current="page">Дошка</a></li>
           <li><a href="random.html">Навмання</a></li>
           <li>
-            <details>
-              <summary>Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-tags" class="drawer" role="dialog" aria-labelledby="drawer-tags-title">
+      <header>
+        <h2 id="drawer-tags-title">Теги</h2>
+        <button type="button" popovertarget="drawer-tags" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips">
+        <li><a href="board.html#tag-home">вдома</a></li>
+        <li><a href="board.html#tag-tired">мало сил</a></li>
+        <li><a href="board.html#tag-kids">з дітьми</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -115,7 +126,7 @@
     <ol>
       <li><strong>Шапка</strong> Це вже Дошка, тому й назва її.</li>
       <li><strong>Теги</strong> Без змін.</li>
-      <li><strong>Перевірене</strong> Відкрито цей список, бо «Кіно» тут. У дії тепер 4 варіанти: «Амелі» в трійки цієї дії більше не потрапляє.</li>
+      <li><strong>Перевірене</strong> Відкрито цей список, бо «Кіно» тут. У дії тепер 4 варіанти: «Амелі» серед них немає.</li>
       <li><strong>Хочу спробувати</strong> Без змін, список за тапом по назві.</li>
       <li><strong>Глобальна навігація</strong> Без змін. Виконаний варіант згодом можна повернути через «Ще» → «Виконано».</li>
       <li><strong>Повідомлення</strong> Каже, де тепер варіант. Головна дія стану: «Повернути», якщо тап був помилковий. Закривати не треба: зникає з наступним кроком людини.</li>
