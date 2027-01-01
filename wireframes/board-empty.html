@@ -16,6 +16,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -33,25 +34,10 @@
     <header data-zone="1">
       <h1>Дошка</h1>
       <aside data-with="group" data-zone="2" aria-label="Фільтр за тегом">
-        <details>
-          <summary>Теги</summary>
-          <ul class="chips">
-            <li><a href="board.html#tag-home">вдома</a></li>
-            <li><a href="board.html#tag-tired">мало сил</a></li>
-            <li><a href="board.html#tag-kids">з дітьми</a></li>
-          </ul>
-        </details>
+        <button type="button" popovertarget="drawer-tags">Теги</button>
       </aside>
       <aside data-with="tag" data-zone="2" aria-label="Фільтр за тегом">
-        <details>
-          <summary>Теги</summary>
-          <ul class="chips">
-            <li><a href="board.html#tag-home">вдома</a></li>
-            <li><a href="board.html#tag-tired">мало сил</a></li>
-            <li><a href="board.html#tag-kids">з дітьми</a></li>
-            <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
-          </ul>
-        </details>
+        <button type="button" popovertarget="drawer-tags-on">Теги</button>
         <a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег"><span>на свіжому повітрі</span> ×</a>
       </aside>
     </header>
@@ -137,22 +123,51 @@
           <li><a href="board.html" aria-current="page">Дошка</a></li>
           <li><a class="base" href="random-empty.html">Навмання</a><a href="random.html" data-with="group">Навмання</a><a href="random-empty.html#tag" data-with="tag">Навмання</a></li>
           <li>
-            <details>
-              <summary>Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-tags" class="drawer" role="dialog" aria-labelledby="drawer-tags-title">
+      <header>
+        <h2 id="drawer-tags-title">Теги</h2>
+        <button type="button" popovertarget="drawer-tags" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips">
+        <li><a href="board.html#tag-home">вдома</a></li>
+        <li><a href="board.html#tag-tired">мало сил</a></li>
+        <li><a href="board.html#tag-kids">з дітьми</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-tags-on" class="drawer" role="dialog" aria-labelledby="drawer-tags-on-title">
+      <header>
+        <h2 id="drawer-tags-on-title">Теги</h2>
+        <button type="button" popovertarget="drawer-tags-on" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips">
+        <li><a href="board.html#tag-home">вдома</a></li>
+        <li><a href="board.html#tag-tired">мало сил</a></li>
+        <li><a href="board.html#tag-kids">з дітьми</a></li>
+        <li><a href="board.html" aria-current="true" aria-label="на свіжому повітрі, зняти тег">на свіжому повітрі</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->

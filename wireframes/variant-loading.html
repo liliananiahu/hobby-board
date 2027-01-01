@@ -5,7 +5,7 @@
   flows.md, «Варіант: «Виконано» і «Прибрати з дії»»: тап → Варіант · loading → «Вдалося?»
     так → Дошка з повідомленням (variant-success.html, #removed)
     ні  → Варіант · помилка (variant-error.html#move)
-  Інші випадки: #remove — прибираємо з дії; #save — зберігаємо зміни (R4) → variant.html або variant-error.html#save.
+  Інші випадки: #remove — прибираємо з дії; #section — переміщуємо в розділ.
   Сама картка відкривається без очікування.
 -->
 <html lang="uk">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -66,9 +67,6 @@
       <div class="state view" id="section" role="status">
         <p>Переміщуємо в розділ…</p>
       </div>
-      <div class="state view" id="save" role="status">
-        <p>Зберігаємо зміни…</p>
-      </div>
 
       <div class="actions" data-zone="5">
         <button type="button" disabled>Виконано</button>
@@ -82,7 +80,7 @@
   <aside class="notes" aria-label="Підписи зон">
     <h2>Зони й головна дія кожної</h2>
     <ol>
-      <li><strong>Шапка</strong> Назва варіанта замість назви екрана. «Назад» працює: людина виходить на Дію, а збереження чи перенесення завершується саме. Воно нічого не скасовує.</li>
+      <li><strong>Шапка</strong> Назва варіанта замість назви екрана. «Назад» працює: людина виходить на Дію, а перенесення завершується саме. Воно нічого не скасовує.</li>
       <li><strong>Нотатка</strong> Без змін.</li>
       <li><strong>Посилання</strong> Видно, але тимчасово недоступне.</li>
       <li><strong>Теги</strong> Без змін.</li>
@@ -93,9 +91,7 @@
       <ul>
         <li>Перенесено у «Виконано»: <a href="variant-success.html">Варіант · успіх</a>, повідомлення на Дошці</li>
         <li>Прибрано з дії: <a href="variant-success.html#removed">Варіант · успіх, прибрано</a></li>
-        <li>Зміни збережено: <a href="variant.html">Варіант</a>, картка з новими даними</li>
         <li>Не вдалося перенести чи прибрати: <a href="variant-error.html#move">Варіант · помилка</a>, варіант лишився на місці</li>
-        <li>Не вдалося зберегти: <a href="variant-error.html#save">Варіант · помилка</a>, введене лишається</li>
       </ul>
     </nav>
     <nav aria-label="Інші випадки">
@@ -103,7 +99,6 @@
       <ul>
         <li><a href="variant-loading.html#remove">Прибираємо з дії</a></li>
         <li><a href="variant-loading.html#section">Переміщуємо в розділ</a>. Далі <a href="variant.html#moved">Варіант</a> з повідомленням або <a href="variant-error.html#move">Варіант · помилка</a></li>
-        <li><a href="variant-loading.html#save">Зберігаємо зміни</a> після редагування</li>
       </ul>
     </nav>
   </aside>

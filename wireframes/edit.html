@@ -1,0 +1,257 @@
+<!doctype html>
+<!--
+  Редагування — базова сторінка: форма з даними. Один екран для Дії й Варіанта (рішення PM 01.01.2027).
+
+  flows.md, R4: Дія або Варіант → «Редагувати» → Редагування → «Зберегти» → Редагування · завантаження
+    «Скасувати», змін не було → одразу назад на картку
+    «Скасувати», щось змінено → дровер «Не зберігати зміни?»
+    «Новий тег»               → дровер, помилка — edit-error.html#tag
+
+  Приклади: «Кіно» (базовий, 5 варіантів), #sections — «Кіно» з розділами, #card — «Акварель» без варіантів,
+  #variant — варіант «Амелі». Розділи є лише в дії з варіантами, рефлексія — лише у варіанта.
+  Ні розділів, ні рефлексії застосунок заповнити не пропонує: це просто поля нижче за основні.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редагування</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
+</head>
+<body data-root="../">
+
+  <!-- Перемикач станів для читача вайрфрейму, не частина продукту -->
+  <nav class="states" aria-label="Стани екрана Редагування">
+    <ul>
+      <li><span aria-current="page">Робочий вигляд</span></li>
+      <li><a href="edit-error.html">Помилка</a></li>
+      <li><a href="edit-loading.html">Завантаження</a></li>
+    </ul>
+  </nav>
+
+  <div class="device">
+    <header data-zone="1">
+      <button type="button" popovertarget="drawer-leave">Скасувати</button>
+      <h1>Редагування</h1>
+    </header>
+
+    <main>
+      <form id="sections" data-without="card variant">
+        <div class="fields" data-zone="2">
+          <label for="k-name">Назва</label>
+          <input id="k-name" type="text" value="Кіно">
+          <label for="k-link">Посилання</label>
+          <input id="k-link" type="text" inputmode="url" value="">
+          <label for="k-note">Нотатка</label>
+          <textarea id="k-note" rows="3"></textarea>
+          <label for="k-place">Локація</label>
+          <input id="k-place" type="text" value="">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="k-type">Тип</h3>
+          <ul class="chips" aria-labelledby="k-type">
+            <li><button type="button" aria-pressed="false">одноразова</button></li>
+            <li><button type="button" aria-pressed="true">багаторазова</button></li>
+          </ul>
+          <h3 id="k-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="k-tags">
+            <li><label><input type="checkbox" checked>вдома</label></li>
+            <li><label><input type="checkbox" checked>мало сил</label></li>
+            <li><label><input type="checkbox">з дітьми</label></li>
+          </ul>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
+        </div>
+
+        <!-- Розділи є лише в дії з варіантами -->
+        <section class="fields" data-zone="3" aria-labelledby="k-sections">
+          <h2 id="k-sections">Розділи</h2>
+          <button type="button" data-with="sections" popovertarget="drawer-section-1">Різдвяні</button>
+          <button type="button" data-with="sections" popovertarget="drawer-section-2">Аніме</button>
+          <button type="button" popovertarget="drawer-new-section">Новий розділ</button>
+        </section>
+      </form>
+
+      <!-- Дія без варіантів: edit.html#card -->
+      <form class="view" id="card">
+        <div class="fields" data-zone="2">
+          <label for="a-name">Назва</label>
+          <input id="a-name" type="text" value="Акварель">
+          <label for="a-link">Посилання</label>
+          <input id="a-link" type="text" inputmode="url" value="youtube.com/watch?v=…">
+          <label for="a-note">Нотатка</label>
+          <textarea id="a-note" rows="3">Папір і фарби в нижній шухляді</textarea>
+          <label for="a-place">Локація</label>
+          <input id="a-place" type="text" value="">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="a-type">Тип</h3>
+          <ul class="chips" aria-labelledby="a-type">
+            <li><button type="button" aria-pressed="false">одноразова</button></li>
+            <li><button type="button" aria-pressed="true">багаторазова</button></li>
+          </ul>
+          <h3 id="a-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="a-tags">
+            <li><label><input type="checkbox" checked>вдома</label></li>
+            <li><label><input type="checkbox">мало сил</label></li>
+            <li><label><input type="checkbox">з дітьми</label></li>
+          </ul>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
+        </div>
+      </form>
+
+      <!-- Варіант: edit.html#variant -->
+      <form class="view" id="variant">
+        <div class="fields" data-zone="2">
+          <label for="v-name">Назва</label>
+          <input id="v-name" type="text" value="Амелі">
+          <label for="v-link">Посилання</label>
+          <input id="v-link" type="text" inputmode="url" value="imdb.com/title/…">
+          <label for="v-note">Нотатка</label>
+          <textarea id="v-note" rows="3">Радила Оля, добре йде під плед і чай</textarea>
+          <label for="v-place">Локація</label>
+          <input id="v-place" type="text" value="">
+          <h3>Фото</h3>
+          <button type="button">Додати фото</button>
+          <h3 id="v-type">Тип</h3>
+          <ul class="chips" aria-labelledby="v-type">
+            <li><button type="button" aria-pressed="true">одноразовий</button></li>
+            <li><button type="button" aria-pressed="false">багаторазовий</button></li>
+          </ul>
+          <h3 id="v-tags">Теги</h3>
+          <ul class="chips" aria-labelledby="v-tags">
+            <li><label><input type="checkbox" checked>вдома</label></li>
+            <li><label><input type="checkbox" checked>мало сил</label></li>
+            <li><label><input type="checkbox">з дітьми</label></li>
+          </ul>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
+        </div>
+
+        <section class="fields" data-zone="3" aria-labelledby="v-reflection">
+          <h2 id="v-reflection">Рефлексія</h2>
+          <label id="v-memo-label" for="v-memo">Нотатка</label>
+          <textarea id="v-memo" rows="3" aria-labelledby="v-reflection v-memo-label"></textarea>
+          <h3>Фото</h3>
+          <button type="button" aria-describedby="v-reflection">Додати фото</button>
+        </section>
+      </form>
+    </main>
+
+    <footer data-zone="4">
+      <ul aria-label="Збереження">
+        <li><a href="edit-loading.html" data-without="variant">Зберегти</a><a href="edit-loading.html#variant" data-with="variant">Зберегти</a></li>
+      </ul>
+    </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
+      <header>
+        <h2 id="drawer-new-tag-title">Новий тег</h2>
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="new-tag">Назва тегу</label>
+        <input id="new-tag" type="text">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
+    <div popover id="drawer-new-section" class="drawer" role="dialog" aria-labelledby="drawer-new-section-title">
+      <header>
+        <h2 id="drawer-new-section-title">Новий розділ</h2>
+        <button type="button" popovertarget="drawer-new-section" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="section-new">Назва розділу</label>
+        <input id="section-new" type="text">
+        <h3 id="section-pick">Що покласти</h3>
+        <ul class="chips" aria-labelledby="section-pick">
+          <li><label><input type="checkbox">Амелі</label></li>
+          <li><label><input type="checkbox">Тіні забутих предків</label></li>
+          <li><label><input type="checkbox">Мої думки тихі</label></li>
+          <li data-without="sections"><label><input type="checkbox">Віднесені привидами</label></li>
+          <li data-without="sections"><label><input type="checkbox">Готель "Ґранд Будапешт"</label></li>
+        </ul>
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-new-section" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
+    <div popover id="drawer-section-1" class="drawer" role="dialog" aria-labelledby="drawer-section-1-title">
+      <header>
+        <h2 id="drawer-section-1-title">Розділ «Різдвяні»</h2>
+        <button type="button" popovertarget="drawer-section-1" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="section-1">Назва розділу</label>
+        <input id="section-1" type="text" value="Різдвяні">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-section-1" popovertargetaction="hide">Готово</button>
+        <button type="button" popovertarget="drawer-section-1" popovertargetaction="hide" aria-describedby="section-1-hint">Видалити розділ</button>
+        <p id="section-1-hint">Варіанти лишаться в дії.</p>
+      </div>
+    </div>
+    <div popover id="drawer-section-2" class="drawer" role="dialog" aria-labelledby="drawer-section-2-title">
+      <header>
+        <h2 id="drawer-section-2-title">Розділ «Аніме»</h2>
+        <button type="button" popovertarget="drawer-section-2" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="section-2">Назва розділу</label>
+        <input id="section-2" type="text" value="Аніме">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-section-2" popovertargetaction="hide">Готово</button>
+        <button type="button" popovertarget="drawer-section-2" popovertargetaction="hide" aria-describedby="section-2-hint">Видалити розділ</button>
+        <p id="section-2-hint">Варіанти лишаться в дії.</p>
+      </div>
+    </div>
+    <div popover id="drawer-leave" class="drawer" role="dialog" aria-labelledby="drawer-leave-title">
+      <header>
+        <h2 id="drawer-leave-title">Не зберігати зміни?</h2>
+      </header>
+      <div class="actions stack">
+        <a href="action.html" data-without="card variant sections">Не зберігати</a>
+        <a href="action.html#sections" data-with="sections">Не зберігати</a>
+        <a href="action.html#card" data-with="card">Не зберігати</a>
+        <a href="variant.html" data-with="variant">Не зберігати</a>
+        <button type="button" popovertarget="drawer-leave" popovertargetaction="hide">Повернутись до редагування</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Підписи для читача вайрфрейму, не частина продукту -->
+  <aside class="notes" aria-label="Підписи зон">
+    <h2>Зони й головна дія кожної</h2>
+    <ol>
+      <li><strong>Шапка</strong> «Скасувати» повертає на картку, звідки людина прийшла. Якщо вона щось змінила, застосунок спершу <a href="edit.html#drawer-leave">перепитує</a>. Якщо ні, повертає одразу. Глобальної навігації немає: вихід або «Скасувати», або «Зберегти». У вайрфреймі дровер відкривається завжди.</li>
+      <li><strong>Зміст</strong> Ті самі поля, що й у Записі, і ще тип. Обов'язкова лише назва або посилання. Наявні теги — чипами тут же, <a href="edit.html#drawer-new-tag">«Новий тег»</a> — у дровері. Доданий тег стає серед чипів, уже вибраним.</li>
+      <li><strong>Розділи або рефлексія</strong> Розділи є лише в дії з варіантами. <a href="edit.html#drawer-new-section">Новий розділ</a> — назва і, за бажанням, варіанти. Тап по наявному відкриває дровер: перейменувати або видалити. Рефлексія, нотатка з фото, є лише у варіанта. Ні те, ні те заповнювати не треба.</li>
+      <li><strong>Збереження</strong> Головна дія екрана. Закріплена внизу, бо форма довша за екран. З відкритою клавіатурою її може бути не видно: перевірити на iPhone [?].</li>
+    </ol>
+    <nav aria-label="Далі за flow">
+      <h2>Далі за flow</h2>
+      <ul>
+        <li>«Зберегти»: <a href="edit-loading.html">Редагування · завантаження</a>, далі знову картка вже зі змінами</li>
+        <li>«Скасувати» → «Не зберігати»: <a href="action.html">Дія</a> або <a href="variant.html">Варіант</a>, без змін</li>
+        <li>«Новий тег» → «Додати», назва порожня або такий тег уже є: <a href="edit-error.html#tag">Редагування · помилка</a></li>
+        <li>Немає ні назви, ні посилання: як у Записі, <a href="capture-error.html#empty">повідомлення біля полів</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Інші випадки">
+      <h2>Інші випадки</h2>
+      <ul>
+        <li><a href="edit.html#sections">Дія з розділами</a>, «Кіно» згодом. Дровер <a href="edit.html#drawer-section-1">розділу «Різдвяні»</a>. Після «Видалити розділ» варіанти лишаються в дії. Зміни в розділах записує «Зберегти», як і решту.</li>
+        <li><a href="edit.html#card">Дія без варіантів</a>, «Акварель»: розділів немає.</li>
+        <li><a href="edit.html#variant">Варіант</a>, «Амелі»: є рефлексія.</li>
+      </ul>
+    </nav>
+  </aside>
+
+</body>
+</html>

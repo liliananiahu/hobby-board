@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -64,22 +65,28 @@
           <li><a href="board.html">Дошка</a></li>
           <li><a href="random.html">Навмання</a></li>
           <li>
-            <details>
-              <summary aria-current="true">Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html" aria-current="page">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more" aria-current="true">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html" aria-current="page">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->

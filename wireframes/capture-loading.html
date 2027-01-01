@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -98,17 +99,25 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="title-new-tag">Назва тегу</label>
-              <input id="title-new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
     </main>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
+      <header>
+        <h2 id="drawer-new-tag-title">Новий тег</h2>
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="new-tag">Назва тегу</label>
+        <input id="new-tag" type="text">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->

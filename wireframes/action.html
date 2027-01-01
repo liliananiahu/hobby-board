@@ -11,7 +11,7 @@
   flows.md, R5 «Після спроби», і R1 «Перенести в іншу дію як варіант?»:
     «Повернути…», «Виключити…», вибір дії → Дія · завантаження → Дія · успіх (структура Дошки)
     інших дій немає                       → Дія · порожній
-  «Редагувати» → форма на місці → «Зберегти» → Дія · завантаження (#save)
+  «Редагувати» → екран Редагування (edit.html), після «Зберегти» людина знову тут
 
   Список читається з пристрою разом з Дошкою, тому окремого завантаження немає (рішення PM 01.01.2027).
   Глобальної навігації немає: її місце займає панель самої дії.
@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -47,14 +48,7 @@
       <a href="board.html#tag-tired" data-with="tag-tired">Назад</a>
       <h1 id="subject"><span data-without="card">Кіно</span><span id="card" data-with="card">Акварель</span></h1>
       <aside data-zone="2" data-without="card" aria-label="Фільтр за тегом">
-        <details>
-          <summary>Теги</summary>
-          <ul class="chips">
-            <li><a href="#tag-home" data-without="tag-home">вдома</a><a href="#" data-with="tag-home" aria-current="true" aria-label="вдома, зняти тег">вдома</a></li>
-            <li><a href="#tag-tired" data-without="tag-tired">мало сил</a><a href="#" data-with="tag-tired" aria-current="true" aria-label="мало сил, зняти тег">мало сил</a></li>
-            <li><a href="action-empty.html#tag">з дітьми</a></li>
-          </ul>
-        </details>
+        <button type="button" popovertarget="drawer-tags">Теги</button>
         <a id="tag-home" data-with="tag-home" href="#" aria-current="true" aria-label="вдома, зняти тег"><span>вдома</span> ×</a>
         <a id="tag-tired" data-with="tag-tired" href="#" aria-current="true" aria-label="мало сил, зняти тег"><span>мало сил</span> ×</a>
       </aside>
@@ -121,142 +115,11 @@
         </section>
       </article>
 
-      <div class="actions stack" data-zone="5">
-        <details data-without="card">
-          <summary>Редагувати</summary>
-          <form>
-            <div class="fields">
-              <label for="list-name">Назва</label>
-              <input id="list-name" type="text" value="Кіно">
-              <label for="list-link">Посилання</label>
-              <input id="list-link" type="url">
-              <label for="list-note">Нотатка</label>
-              <textarea id="list-note" rows="3"></textarea>
-              <label for="list-place">Локація</label>
-              <input id="list-place" type="text">
-              <h3>Фото</h3>
-              <button type="button">Додати фото</button>
-              <h3 id="list-type">Тип</h3>
-              <ul class="chips" aria-labelledby="list-type">
-                <li><button type="button" aria-pressed="false">одноразова</button></li>
-                <li><button type="button" aria-pressed="true">багаторазова</button></li>
-              </ul>
-              <h3 id="list-tags">Теги</h3>
-              <ul class="chips" aria-labelledby="list-tags">
-                <li><label><input type="checkbox" checked>вдома</label></li>
-                <li><label><input type="checkbox" checked>мало сил</label></li>
-                <li><label><input type="checkbox">з дітьми</label></li>
-              </ul>
-              <details>
-                <summary>Новий тег</summary>
-                <div class="fields">
-                  <label for="list-new-tag">Назва тегу</label>
-                  <input id="list-new-tag" type="text">
-                  <button type="button">Додати</button>
-                </div>
-              </details>
-              <h3>Розділи</h3>
-              <details data-with="sections">
-                <summary>Різдвяні</summary>
-                <div class="fields">
-                  <label for="section-1">Назва розділу</label>
-                  <input id="section-1" type="text" value="Різдвяні">
-                  <button type="button" aria-describedby="section-1-hint">Видалити розділ</button>
-                  <p id="section-1-hint">Варіанти лишаться в дії.</p>
-                </div>
-              </details>
-              <details data-with="sections">
-                <summary>Аніме</summary>
-                <div class="fields">
-                  <label for="section-2">Назва розділу</label>
-                  <input id="section-2" type="text" value="Аніме">
-                  <button type="button" aria-describedby="section-2-hint">Видалити розділ</button>
-                  <p id="section-2-hint">Варіанти лишаться в дії.</p>
-                </div>
-              </details>
-              <details>
-                <summary>Новий розділ</summary>
-                <div class="fields">
-                  <label for="section-new">Назва розділу</label>
-                  <input id="section-new" type="text">
-                  <h3 id="section-pick">Що покласти</h3>
-                  <ul class="chips" aria-labelledby="section-pick">
-                    <li><label><input type="checkbox">Амелі</label></li>
-                    <li><label><input type="checkbox">Тіні забутих предків</label></li>
-                    <li><label><input type="checkbox">Мої думки тихі</label></li>
-                    <li><label><input type="checkbox">Віднесені привидами</label></li>
-                    <li><label><input type="checkbox">Готель "Ґранд Будапешт"</label></li>
-                  </ul>
-                  <button type="button">Додати</button>
-                </div>
-              </details>
-            </div>
-            <div class="save">
-              <a href="action-loading.html#save">Зберегти</a>
-            </div>
-          </form>
-        </details>
-        <details data-with="card">
-          <summary>Редагувати</summary>
-          <form>
-            <div class="fields">
-              <label for="edit-name">Назва</label>
-              <input id="edit-name" type="text" value="Акварель">
-              <label for="edit-link">Посилання</label>
-              <input id="edit-link" type="url" value="https://www.youtube.com/watch?v=…">
-              <label for="edit-note">Нотатка</label>
-              <textarea id="edit-note" rows="3">Папір і фарби в нижній шухляді</textarea>
-              <label for="edit-place">Локація</label>
-              <input id="edit-place" type="text">
-              <h3>Фото</h3>
-              <button type="button">Додати фото</button>
-              <h3 id="edit-type">Тип</h3>
-              <ul class="chips" aria-labelledby="edit-type">
-                <li><button type="button" aria-pressed="false">одноразова</button></li>
-                <li><button type="button" aria-pressed="true">багаторазова</button></li>
-              </ul>
-              <h3 id="edit-tags">Теги</h3>
-              <ul class="chips" aria-labelledby="edit-tags">
-                <li><label><input type="checkbox" checked>вдома</label></li>
-                <li><label><input type="checkbox">мало сил</label></li>
-                <li><label><input type="checkbox">з дітьми</label></li>
-              </ul>
-              <details>
-                <summary>Новий тег</summary>
-                <div class="fields">
-                  <label for="edit-new-tag">Назва тегу</label>
-                  <input id="edit-new-tag" type="text">
-                  <button type="button">Додати</button>
-                </div>
-              </details>
-            </div>
-            <div class="save">
-              <a href="action-loading.html#save">Зберегти</a>
-            </div>
-          </form>
-        </details>
-        <details>
-          <summary>Перемістити</summary>
-          <div class="actions stack">
-            <details data-with="card">
-              <summary>Перенести в іншу дію як варіант</summary>
-              <ul class="actions stack" aria-label="Куди перенести">
-                <li><a href="action-loading.html#variant-move">Кіно</a></li>
-                <li><a href="action-loading.html#variant-move">Прогулянка</a></li>
-                <li><a href="action-loading.html#variant-move">Читання</a></li>
-                <li><a href="action-loading.html#variant-move">Кераміка</a></li>
-                <li><a href="action-loading.html#variant-move">Настільні ігри</a></li>
-                <li><a href="action-loading.html#variant-move">Виставка в Мистецькому арсеналі</a></li>
-                <li><a href="action-loading.html#variant-move">instagram.com/<wbr>p/DH4mRt…</a></li>
-              </ul>
-              <div class="actions stack">
-                <a href="action.html#card">Скасувати</a>
-              </div>
-            </details>
-            <a href="action-loading.html">Повернути в «хочу спробувати»</a>
-            <a href="action-loading.html#archive">Виключити зі списку</a>
-          </div>
-        </details>
+      <div class="actions" data-zone="5">
+        <a href="edit.html" data-without="card sections">Редагувати</a>
+        <a href="edit.html#sections" data-with="sections">Редагувати</a>
+        <a href="edit.html#card" data-with="card">Редагувати</a>
+        <button type="button" popovertarget="drawer-move">Перемістити</button>
       </div>
     </main>
 
@@ -267,6 +130,43 @@
         <li><a href="capture.html#variant">Додати варіант</a></li>
       </ul>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-tags" class="drawer" role="dialog" aria-labelledby="drawer-tags-title">
+      <header>
+        <h2 id="drawer-tags-title">Теги</h2>
+        <button type="button" popovertarget="drawer-tags" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips">
+        <li><a href="#tag-home" data-without="tag-home">вдома</a><a href="#" data-with="tag-home" aria-current="true" aria-label="вдома, зняти тег">вдома</a></li>
+        <li><a href="#tag-tired" data-without="tag-tired">мало сил</a><a href="#" data-with="tag-tired" aria-current="true" aria-label="мало сил, зняти тег">мало сил</a></li>
+        <li><a href="action-empty.html#tag">з дітьми</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-move" class="drawer" role="dialog" aria-labelledby="drawer-move-title">
+      <header>
+        <h2 id="drawer-move-title">Перемістити</h2>
+        <button type="button" popovertarget="drawer-move" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li data-with="card">
+          <details class="step">
+            <summary><span>Перенести в іншу дію як варіант</span><span>Назад</span></summary>
+            <ul class="menu" aria-label="Куди перенести">
+              <li><a href="action-loading.html#variant-move">Кіно</a></li>
+              <li><a href="action-loading.html#variant-move">Прогулянка</a></li>
+              <li><a href="action-loading.html#variant-move">Читання</a></li>
+              <li><a href="action-loading.html#variant-move">Кераміка</a></li>
+              <li><a href="action-loading.html#variant-move">Настільні ігри</a></li>
+              <li><a href="action-loading.html#variant-move">Виставка в Мистецькому арсеналі</a></li>
+              <li><a href="action-loading.html#variant-move">instagram.com/<wbr>p/DH4mRt…</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="action-loading.html">Повернути в «хочу спробувати»</a></li>
+        <li><a href="action-loading.html#archive">Виключити зі списку</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -274,10 +174,10 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва дії замість назви екрана. «Назад» повертає туди, звідки прийшла людина: на Дошку з тим самим списком і тегом або до тих самих ідей на Навмання. У вайрфреймі веде на Дошку.</li>
-      <li><strong>Теги</strong> Та сама кнопка, що й на Дошці, і той самий тег: увімкнений там діє й тут, змінений тут діє й там. Лишає варіанти з цим тегом. Якщо жоден варіант дії тегу з Дошки не має, видно всі. Кнопки немає в того, хто не має тегів, і в дії без варіантів.</li>
+      <li><strong>Теги</strong> Та сама кнопка, що й на Дошці, відкриває той самий <a href="action.html#drawer-tags">дровер</a>. Тап по тегу вмикає його й одразу закриває дровер. Це і той самий тег: увімкнений там діє й тут, змінений тут діє й там. Лишає варіанти з цим тегом. Якщо жоден варіант дії тегу з Дошки не має, видно всі. Кнопки немає в того, хто не має тегів, і в дії без варіантів.</li>
       <li><strong>Варіанти</strong> Головна дія екрана: тап по варіанту відкриває його картку, там вибір закінчується. Видно всі активні варіанти, найновіші вгорі. Розділи є, лише якщо людина сама їх створила. У вайрфреймі всі варіанти ведуть на один приклад, «Амелі».</li>
       <li><strong>Про дію</strong> Тип, група, нотатка, посилання й теги, якщо вони є. Коли варіантів немає, це і є результат вибору, тому картка стоїть першою.</li>
-      <li><strong>Дії з дією</strong> Другорядні, тому внизу. «Редагувати» розкриває форму на місці, ще один тап згортає її без змін. Там само розділи: новий, перейменувати, видалити. Деінде застосунок про них не згадує. «Перемістити» розкриває решту, там лише те, що цій дії підходить. «Перенести…» є в дії без варіантів, «Виключити зі списку» — завжди. Багаторазова з «перевіреного» має «Повернути в «хочу спробувати»», з «хочу спробувати» — «Сподобалось». Одноразова має «Виконано» в обох групах, а «Сподобалось» не має ніколи.</li>
+      <li><strong>Дії з дією</strong> Другорядні, тому внизу. «Редагувати» відкриває окремий екран, <a href="edit.html">Редагування</a>. Там само розділи: новий, перейменувати, видалити. Деінде застосунок про них не згадує. «Перемістити» відкриває <a href="action.html#drawer-move">дровер</a>, там лише те, що цій дії підходить. Тап поза ним або «Закрити» нічого не міняє. «Перенести…» є в дії без варіантів, «Виключити зі списку» — завжди. Багаторазова з «перевіреного» має «Повернути в «хочу спробувати»», з «хочу спробувати» — «Сподобалось». Одноразова має «Виконано» в обох групах, а «Сподобалось» не має ніколи.</li>
       <li><strong>Панель дії</strong> Стоїть на місці глобальної навігації. «Додати варіант» — головна кнопка, відкриває Запис для цієї дії. «Навмання» показує три випадкові варіанти саме з неї. Кнопка є, коли під тегом більше трьох варіантів: інакше всі вони вже на екрані.</li>
     </ol>
     <nav aria-label="Далі за flow">
@@ -290,14 +190,14 @@
         <li>«Теги» → «з дітьми», варіантів з ним немає: <a href="action-empty.html#tag">Дія · порожній</a></li>
         <li>«Повернути в «хочу спробувати»»: <a href="action-loading.html">Дія · завантаження</a>. Так само «Сподобалось» і «Виконано» в дій, які їх мають. У вайрфреймі відкриється приклад «Акварель».</li>
         <li>«Виключити зі списку»: <a href="action-loading.html#archive">Дія · завантаження, в архів</a></li>
-        <li>«Редагувати» → «Зберегти»: <a href="action-loading.html#save">Дія · завантаження, зберігаємо зміни</a></li>
+        <li>«Редагувати»: <a href="edit.html">Редагування</a>. Після «Зберегти» людина знову тут, зі змінами.</li>
       </ul>
     </nav>
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
-        <li><a href="action.html#card">Дія без варіантів</a>, приклад «Акварель»: результат вибору — вона сама. Посилання не потрібне або відкрилось — job закрито. Не відкрилось: <a href="action-error.html">Дія · помилка</a>, у вайрфреймі тап по посиланню показує саме цю гілку. «Перемістити» має ще «Перенести в іншу дію як варіант»: <a href="action-loading.html#variant-move">Дія · завантаження</a> або, якщо інших дій немає, <a href="action-empty.html">Дія · порожній</a>.</li>
-        <li><a href="action.html#sections">Дія з розділами</a>, те саме «Кіно» згодом, варіантів уже 8. Варіанти без розділу стоять угорі без заголовка. Розділ згортається тапом по назві. Варіант лежить в одному розділі, переносять його на картці Варіанта. Якщо розділ видалити, варіанти лишаються в списку. Порожній розділ видно лише в «Редагувати». Під тегом у розділах лишаються тільки відповідні варіанти.</li>
+        <li><a href="action.html#card">Дія без варіантів</a>, приклад «Акварель»: результат вибору — вона сама. Посилання не потрібне або відкрилось — job закрито. Не відкрилось: <a href="action-error.html">Дія · помилка</a>, у вайрфреймі тап по посиланню показує саме цю гілку. «Перемістити» має ще «Перенести в іншу дію як варіант»: список дій відкривається в тому самому дровері, «Назад» повертає до попереднього кроку. Далі <a href="action-loading.html#variant-move">Дія · завантаження</a> або, якщо інших дій немає, <a href="action-empty.html">Дія · порожній</a>.</li>
+        <li><a href="action.html#sections">Дія з розділами</a>, те саме «Кіно» згодом, варіантів уже 8. Варіанти без розділу стоять угорі без заголовка. Розділ згортається тапом по назві. Варіант лежить в одному розділі, переносять його на картці Варіанта. Якщо розділ видалити, варіанти лишаються в списку. Порожній розділ видно лише в <a href="edit.html#sections">Редагуванні</a>. Під тегом у розділах лишаються тільки відповідні варіанти.</li>
         <li>Увімкнено тег: <a href="action.html#tag-home">«вдома»</a>, 4 варіанти; <a href="action.html#tag-tired">«мало сил»</a>, 2 варіанти, тому «Навмання» немає.</li>
         <li><a href="action.html#added">Варіант щойно додано</a>: він угорі списку, повідомлення зникає з наступним кроком людини.</li>
       </ul>

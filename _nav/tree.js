@@ -54,6 +54,10 @@ window.NAV_TREE = [
         { title: "Помилка", path: "wireframes/capture-error.html" },
         { title: "Завантаження", path: "wireframes/capture-loading.html" },
         { title: "Успіх", path: "wireframes/capture-success.html" }
+      ] },
+      { title: "Редагування", path: "wireframes/edit.html", pages: [
+        { title: "Помилка", path: "wireframes/edit-error.html" },
+        { title: "Завантаження", path: "wireframes/edit-loading.html" }
       ] }
     ] },
     { section: "Прибране", pages: [

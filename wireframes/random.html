@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -45,17 +46,8 @@
     <main>
       <!-- Увімкнено тег: random.html#tag-home, #tag-tired, #tag-kids -->
       <aside data-zone="2" aria-label="Звідки ідеї та увімкнений тег">
-        <!-- Джерело ідей: random.html#cinema, #walk, #reading, #games. «?» у посиланнях лише перезавантажує вайрфрейм, щоб список згорнувся -->
-        <details>
-          <summary>Звідки: <span data-without="cinema walk reading games">усі дії</span><span id="cinema" data-with="cinema">Кіно</span><span id="walk" data-with="walk">Прогулянка</span><span id="reading" data-with="reading">Читання</span><span id="games" data-with="games">Настільні ігри</span></summary>
-          <ul class="chips" aria-label="Звідки брати ідеї">
-            <li><a href="random.html" data-without="cinema walk reading games" aria-current="true">усі дії</a><a href="random.html?all" data-with="cinema">усі дії</a><a href="random.html?all" data-with="walk">усі дії</a><a href="random.html?all" data-with="reading">усі дії</a><a href="random.html?all" data-with="games">усі дії</a></li>
-            <li><a href="random.html?cinema#cinema" data-without="cinema">Кіно</a><a href="random.html?cinema#cinema" data-with="cinema" aria-current="true">Кіно</a></li>
-            <li><a href="random.html?walk#walk" data-without="walk">Прогулянка</a><a href="random.html?walk#walk" data-with="walk" aria-current="true">Прогулянка</a></li>
-            <li><a href="random.html?reading#reading" data-without="reading">Читання</a><a href="random.html?reading#reading" data-with="reading" aria-current="true">Читання</a></li>
-            <li><a href="random.html?games#games" data-without="games">Настільні ігри</a><a href="random.html?games#games" data-with="games" aria-current="true">Настільні ігри</a></li>
-          </ul>
-        </details>
+        <!-- Джерело ідей: random.html#cinema, #walk, #reading, #games. -->
+        <button type="button" popovertarget="drawer-source">Звідки: <span data-without="cinema walk reading games">усі дії</span><span id="cinema" data-with="cinema">Кіно</span><span id="walk" data-with="walk">Прогулянка</span><span id="reading" data-with="reading">Читання</span><span id="games" data-with="games">Настільні ігри</span></button>
         <a id="tag-home" data-with="tag-home" href="random.html" aria-current="true" aria-label="вдома, зняти тег">вдома ×</a>
         <a id="tag-tired" data-with="tag-tired" href="random.html" aria-current="true" aria-label="мало сил, зняти тег">мало сил ×</a>
         <a id="tag-kids" data-with="tag-kids" href="random.html" aria-current="true" aria-label="з дітьми, зняти тег">з дітьми ×</a>
@@ -94,22 +86,41 @@
           <li><a href="board.html" data-without="tag-home tag-tired tag-kids">Дошка</a><a href="board.html#tag-home" data-with="tag-home">Дошка</a><a href="board.html#tag-tired" data-with="tag-tired">Дошка</a><a href="board.html#tag-kids" data-with="tag-kids">Дошка</a></li>
           <li><a href="random.html" aria-current="page">Навмання</a></li>
           <li>
-            <details>
-              <summary>Ще</summary>
-              <ul>
-                <li><a href="done.html">Виконано</a></li>
-                <li><a href="archive.html">Архів</a></li>
-                <li><a href="tags.html">Теги</a></li>
-                <li><a href="backup.html">Резервна копія</a></li>
-                <li><a href="login.html">Акаунт</a></li>
-                <li><a href="backup.html#privacy">Приватність</a></li>
-              </ul>
-            </details>
+            <button type="button" popovertarget="drawer-more">Ще</button>
           </li>
           <li><a href="capture.html">Записати</a></li>
         </ul>
       </nav>
     </footer>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-source" class="drawer" role="dialog" aria-labelledby="drawer-source-title">
+      <header>
+        <h2 id="drawer-source-title">Звідки брати ідеї</h2>
+        <button type="button" popovertarget="drawer-source" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu" aria-label="Звідки брати ідеї">
+        <li><button type="button" popovertarget="drawer-source" popovertargetaction="hide" data-without="cinema walk reading games" aria-current="true">усі дії</button><a href="#" data-with="cinema">усі дії</a><a href="#" data-with="walk">усі дії</a><a href="#" data-with="reading">усі дії</a><a href="#" data-with="games">усі дії</a></li>
+        <li><a href="#cinema" data-without="cinema">Кіно</a><a href="#cinema" data-with="cinema" aria-current="true">Кіно</a></li>
+        <li><a href="#walk" data-without="walk">Прогулянка</a><a href="#walk" data-with="walk" aria-current="true">Прогулянка</a></li>
+        <li><a href="#reading" data-without="reading">Читання</a><a href="#reading" data-with="reading" aria-current="true">Читання</a></li>
+        <li><a href="#games" data-without="games">Настільні ігри</a><a href="#games" data-with="games" aria-current="true">Настільні ігри</a></li>
+      </ul>
+    </div>
+    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
+      <header>
+        <h2 id="drawer-more-title">Ще</h2>
+        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="menu">
+        <li><a href="done.html">Виконано</a></li>
+        <li><a href="archive.html">Архів</a></li>
+        <li><a href="tags.html">Теги</a></li>
+        <li><a href="backup.html">Резервна копія</a></li>
+        <li><a href="login.html">Акаунт</a></li>
+        <li><a href="backup.html#privacy">Приватність</a></li>
+      </ul>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -117,7 +128,7 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. «Назад» є, лише коли людина прийшла з Дії, і веде туди. З глобальної навігації його немає. У вайрфреймі він видний у всіх випадках з «Кіно».</li>
-      <li><strong>Звідки</strong> Необов'язковий вибір: усі дії або одна. З глобальної навігації завжди «усі дії», і ідеї видно одразу. З Дії вже стоїть вона. У списку лише дії, які мають варіанти. Поруч увімкнений тег, якщо він є.</li>
+      <li><strong>Звідки</strong> Необов'язковий вибір у <a href="random.html#drawer-source">дровері</a>: усі дії або одна. Тап одразу показує ідеї звідти. З глобальної навігації завжди «усі дії», і ідеї видно одразу. З Дії вже стоїть вона. У списку лише дії, які мають варіанти. Поруч увімкнений тег, якщо він є.</li>
       <li><strong>Ідеї</strong> Головна дія екрана: тап по ідеї відкриває її картку, там вибір закінчується. Ідея — дія без варіантів або один варіант з дії, яка їх має, тоді під назвою видно, з якої. Усі три з різних дій, з обох груп, рівноцінні. Якщо вибрано одну дію, це три випадкові її варіанти. У вайрфреймі варіанти ведуть на один приклад, «Амелі», а дії — на «Акварель».</li>
       <li><strong>Інші три</strong> Збирає три нові ідеї. Є, лише коли є з чого міняти: дій під тегом, а для однієї дії — її варіантів більше трьох. Інакше на екрані все, що є.</li>
       <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання. Повторний тап повертає «усі дії», якщо вибрано одну. Якщо вже «усі дії», нічого не міняє: нові ідеї збирає лише «Інші три».</li>

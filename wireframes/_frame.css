@@ -24,6 +24,8 @@ body {
 
 /* Рамка: outline, а не border, щоб усередині лишалось рівно 390px */
 .device {
+  position: relative;
+  anchor-name: --device;
   display: flex;
   flex-direction: column;
   flex: 0 1 390px;
@@ -149,34 +151,20 @@ body {
   cursor: default;
 }
 
-/* Фільтр за тегом: кнопка «Теги», поруч увімкнений тег, поки список згорнуто */
-.device main > aside:has(> details),
-.device .view > aside {
+/* Кнопка дровера й увімкнений тег поруч: «Теги» в шапці, «Звідки» на Навмання */
+.device main > aside:has(> button) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.device aside > details[open] {
-  width: 100%;
-}
-
-.device aside > details > summary {
-  width: fit-content;
-  padding: 0 14px;
-  font-size: 14px;
-}
-
-/* Навмання: «Звідки: Кіно» одним рядком */
-.device main > aside > details > summary:has(> span) {
+.device aside > button {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 4px;
+  font-size: 14px;
   white-space: nowrap;
-}
-
-.device aside > details > .chips {
-  margin-top: 8px;
 }
 
 .device :where(aside) > a[aria-current] {
@@ -190,40 +178,19 @@ body {
   scroll-margin-top: 120px;
 }
 
-.device aside > details[open] ~ a,
-.device > header > aside > details[open] ~ a[aria-current] {
-  display: none;
-}
-
-/* Дошка: «Теги» й увімкнений тег у шапці праворуч, назва ліворуч у тому самому ряду */
-.device > header:has(> aside) {
-  display: grid;
-}
-
-.device > header > :is(h1, aside) {
-  grid-area: 1 / 1;
-}
-
-.device > header > h1:has(~ aside) {
-  align-self: start;
-  line-height: 52px;
-}
-
+/* «Теги» й увімкнений тег у шапці праворуч, назва ліворуч у тому самому ряду */
 .device > header > aside {
   display: flex;
+  flex: none;
   flex-direction: row-reverse;
   gap: 8px;
-  min-width: 0;
-  padding: 4px 0 4px 92px;
-}
-
-.device > header > aside:has(> details[open]) {
-  display: block;
-  padding: 4px 0 12px;
-}
-
-.device > header > aside > details > summary {
+  max-width: 250px;
   margin-left: auto;
+  padding: 4px 0;
+}
+
+.device > header > a ~ aside {
+  max-width: 190px;
 }
 
 /* Довга назва увімкненого тегу обрізається */
@@ -240,31 +207,10 @@ body {
   text-overflow: ellipsis;
 }
 
-/* Дія: «Назад», назва, «Теги» в одному ряду; розкриті теги займають усю ширину */
-.device > header:has(> a):has(> aside) {
-  grid-template-columns: auto minmax(0, 1fr) fit-content(190px);
-  align-items: start;
-}
-
-.device > header:has(> aside) > a {
-  z-index: 1;
-  grid-area: 1 / 1;
-  min-height: 52px;
-}
-
-.device > header:has(> a):has(> aside) > h1 {
-  grid-area: 1 / 2;
-  padding: 12px 0;
-  line-height: 28px;
-}
-
-.device > header:has(> a) > aside {
-  grid-area: 1 / 3;
-  padding-left: 0;
-}
-
-.device > header:has(> a) > aside:has(> details[open]) {
-  grid-area: 1 / 1 / auto / -1;
+/* «Скасувати» в Редагуванні спершу перепитує, тому це кнопка */
+.device > header > button {
+  padding: 0;
+  border: 0;
 }
 
 .device > header .stub {
@@ -748,43 +694,127 @@ body {
   color: var(--w-paper);
 }
 
-/* Меню «Ще»: аркуш над таб-баром, без окремого файлу */
-.device > footer summary {
+/* Редагування: повідомлення про збій над кнопкою збереження */
+.device > footer > div[role="alert"] {
+  padding: 12px 16px 6px;
+  text-align: center;
+}
+
+.device > footer p[role="status"] {
+  padding: 12px;
+  text-align: center;
+}
+
+/* Дровер: один на всі вибори й короткі форми. Стоїть унизу рамки, на телефоні — унизу екрана.
+   Без прив'язки до рамки (старіші браузери) — просто внизу посередині */
+.device .drawer {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 390px;
+  max-height: 80vh;
+  margin: 0 auto;
+  padding: 0 16px 20px;
+  overflow: auto;
+  border: 0;
+  border-top: 1px solid var(--w-ink);
+  background: var(--w-paper);
+  color: inherit;
+}
+
+@supports (width: anchor-size(--device width)) {
+  .device .drawer {
+    right: auto;
+    bottom: max(0px, anchor(--device bottom));
+    left: anchor(--device left);
+    width: anchor-size(--device width);
+    margin: 0;
+  }
+}
+
+.device .drawer > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 56px;
+}
+
+.device .drawer > header > button {
+  padding: 0;
   border: 0;
 }
 
-.device > footer details ul {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  grid-template-columns: minmax(0, 1fr);
-  border-top: 1px solid var(--w-ink);
-  border-bottom: 1px solid var(--w-line);
-  background: var(--w-paper);
+.device .drawer > .actions {
+  margin-top: 16px;
 }
 
-.device > footer details li + li {
+.device .drawer > .actions p {
+  color: var(--w-mute);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Решта рамки під дровером приглушена й не натискається: тап поза ним лише закриває його */
+.device:has(:popover-open)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgb(0 0 0 / 0.35);
+}
+
+html:has(.drawer:popover-open) {
+  overflow: hidden;
+}
+
+/* Вибір одного з переліку: меню «Ще», «Звідки», «Перемістити» */
+.device .menu li + li {
   border-top: 1px solid var(--w-line);
 }
 
-.device > footer details a {
-  place-items: center start;
-  padding: 0 16px;
+.device .menu :is(a, button, summary) {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.device .menu [aria-current] {
+  background: var(--w-fill);
+  font-weight: 700;
+}
+
+/* Другий крок у тому самому дровері: решта рядків ховається, кнопка стає «Назад» */
+.device .step:not([open]) > summary > span + span,
+.device .step[open] > summary > span:first-child,
+.device .menu > li:has(> .step[open]) ~ li {
+  display: none;
+}
+
+.device .step[open] > summary {
+  background: none;
+}
+
+.device .step > .menu {
+  border-top: 1px solid var(--w-line);
 }
 
 /* Інший випадок тієї самої сторінки: видно за адресою з #id замість .base */
 .device .view:not(:target),
-.device:has(#deleted:target) [data-without="deleted"],
+.device:has(#deleted:target) [data-without~="deleted"],
 .device:has(.view:target) .base,
 .device:not(:has(#install:target)) [data-with="install"],
 .device:not(:has(#restored:target)) [data-with="restored"],
 .device:not(:has(#unarchived:target)) [data-with="unarchived"],
 .device:not(:has(#import:target)) [data-with="import"],
-.device:has(#import:target) [data-without="import"],
+.device:has(#import:target) [data-without~="import"],
 .device:not(:has(#variant:target)) [data-with="variant"],
-.device:has(#variant:target) [data-without="variant"],
+.device:has(#variant:target) [data-without~="variant"],
 .device:has(#tag-home:target) [data-tags]:not([data-tags~="home"]),
 .device:has(#tag-tired:target) [data-tags]:not([data-tags~="tired"]),
 .device:has(#tag-kids:target) [data-tags]:not([data-tags~="kids"]),
@@ -807,14 +837,16 @@ body {
 .device:not(:has(#sections:target)) [data-with="sections"],
 .device:has(#sections:target) [data-without~="sections"],
 .device:not(:has(#tag:target)) [data-with="tag"],
-.device:has(#tag:target) [data-without="tag"],
+.device:has(#tag:target) [data-without~="tag"],
 .device:not(:has(#group:target)) [data-with="group"],
 .device:not(:has(#return:target)) [data-with="return"],
-.device:has(#pending:target) [data-without="pending"],
-.device:has(#leave:target) [data-without="leave"],
-.device:has(#delete:target) [data-without="delete"],
+.device:has(#pending:target) [data-without~="pending"],
+.device:has(#leave:target) [data-without~="leave"],
+.device:has(#delete:target) [data-without~="delete"],
 .device:not(:has(#delete:target)) [data-with="delete"],
 .device:not(:has(#title:target)) [data-with="title"],
+.device:not(:has(#photo:target)) [data-with="photo"],
+.device:has(#photo:target) [data-without~="photo"],
 .device:not(:has(#added:target)) [data-with="added"] {
   display: none;
 }
@@ -850,11 +882,7 @@ body {
   border: 1px solid var(--w-ink);
 }
 
-/* Редагування на місці: форма всередині розкривної кнопки */
-.device .actions > details[open] {
-  grid-column: 1 / -1;
-}
-
+/* Теги: форма всередині розкривної кнопки */
 .device details > form {
   margin-top: 12px;
 }
@@ -865,6 +893,10 @@ body {
 
 .device .list article summary {
   background: var(--w-paper);
+}
+
+.device .actions > .wide {
+  grid-column: 1 / -1;
 }
 
 /* Перемикач станів над рамкою, поза продуктом */

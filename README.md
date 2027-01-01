@@ -24,6 +24,7 @@
 | [wireframes/random.html](wireframes/random.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/random.html) | Вайрфрейм екрана Навмання |
 | [wireframes/variant.html](wireframes/variant.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/variant.html) | Вайрфрейм екрана Варіант |
 | [wireframes/capture.html](wireframes/capture.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/capture.html) | Вайрфрейм екрана Запис |
+| [wireframes/edit.html](wireframes/edit.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/edit.html) | Вайрфрейм екрана Редагування |
 | [wireframes/action.html](wireframes/action.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/action.html) | Вайрфрейм екрана Дія |
 | [wireframes/done.html](wireframes/done.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/done.html) | Вайрфрейм екрана Виконано |
 | [wireframes/archive.html](wireframes/archive.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/archive.html) | Вайрфрейм екрана Архів |

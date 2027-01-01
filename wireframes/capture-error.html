@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -69,14 +70,7 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="new-tag">Назва тегу</label>
-              <input id="new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
 
@@ -109,14 +103,7 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="empty-new-tag">Назва тегу</label>
-              <input id="empty-new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
 
@@ -152,14 +139,7 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="title-new-tag">Назва тегу</label>
-              <input id="title-new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
 
@@ -191,18 +171,7 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details open>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="tag-new-tag">Назва тегу</label>
-              <input id="tag-new-tag" type="text" value="вдома" aria-invalid="true" aria-describedby="tag-tag-error">
-              <div id="tag-tag-error" role="alert">
-                <p><strong>Такий тег уже є</strong></p>
-                <p>Вибери його серед тегів або зміни назву.</p>
-              </div>
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-tag-error">Новий тег</button>
         </section>
       </form>
 
@@ -238,17 +207,42 @@
             <li><label><input type="checkbox">мало сил</label></li>
             <li><label><input type="checkbox">з дітьми</label></li>
           </ul>
-          <details>
-            <summary>Новий тег</summary>
-            <div class="fields">
-              <label for="photo-new-tag">Назва тегу</label>
-              <input id="photo-new-tag" type="text">
-              <button type="button">Додати</button>
-            </div>
-          </details>
+          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
         </section>
       </form>
     </main>
+
+    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
+      <header>
+        <h2 id="drawer-new-tag-title">Новий тег</h2>
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="new-tag">Назва тегу</label>
+        <input id="new-tag" type="text">
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-new-tag" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
+    <div popover id="drawer-tag-error" class="drawer" role="dialog" aria-labelledby="drawer-tag-error-title" data-open="tag">
+      <header>
+        <h2 id="drawer-tag-error-title">Новий тег</h2>
+        <button type="button" popovertarget="drawer-tag-error" popovertargetaction="hide">Закрити</button>
+      </header>
+      <div class="fields">
+        <label for="tag-new-tag">Назва тегу</label>
+        <input id="tag-new-tag" type="text" value="вдома" aria-invalid="true" aria-describedby="tag-tag-error">
+        <div id="tag-tag-error" role="alert">
+          <p><strong>Такий тег уже є</strong></p>
+          <p>Вибери його серед тегів або зміни назву.</p>
+        </div>
+      </div>
+      <div class="actions stack">
+        <button type="button" popovertarget="drawer-tag-error" popovertargetaction="hide">Додати</button>
+      </div>
+    </div>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -273,7 +267,7 @@
         <li><a href="capture-error.html#photo">Фото не додалось</a>. Повідомлення стоїть біля поля фото, решта введеного на місці. «Додати інше фото» знову відкриває системний вибір. Можна й просто зберегти без фото.</li>
         <li>Немає ні назви, ні посилання: <a href="capture-error.html#empty">#empty</a>. Курсор повертається в «Назву». Людина дописує і зберігає: <a href="capture-loading.html">Запис · завантаження</a>, або виходить через «Скасувати».</li>
         <li>Назву з посилання не отримано: <a href="capture-error.html#title">#title</a>. «Зберегти» працює: посилання стане назвою. Назву можна й написати самій.</li>
-        <li>Назва тегу порожня або такий тег уже є: <a href="capture-error.html#tag">#tag</a>. Для порожньої на тому самому місці — «Дай тегу назву». Передумала: ще раз тап по «Новий тег», поле згортається, а запис лишається.</li>
+        <li>Назва тегу порожня або такий тег уже є: <a href="capture-error.html#tag">#tag</a>. Для порожньої на тому самому місці — «Дай тегу назву». Передумала: «Закрити», дровер зникає, а запис лишається.</li>
         <li>Для нового варіанта помилки ті самі, а «Скасувати» повертає туди, звідки відкрили: <a href="action.html">Дія</a>.</li>
       </ul>
     </nav>

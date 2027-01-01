@@ -5,7 +5,7 @@
   flows.md, R5 «Після спроби» і R1: Дія → Дія · loading → «Перенесено?»
     так → Дошка з повідомленням (action-success.html)
     ні  → Дія · помилка (action-error.html#move)
-  Інші випадки: #archive, #variant-move, #save.
+  Інші випадки: #archive, #variant-move. Дровер «Перемістити» закривається одразу після вибору.
   Замість сірих смуг — сама картка: вона вже є, ховати її не треба.
 -->
 <html lang="uk">
@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="_frame.css">
   <script src="../_nav/tree.js" defer></script>
   <script src="../_nav/nav.js" defer></script>
+  <script src="_frame.js" defer></script>
 </head>
 <body data-root="../">
 
@@ -59,12 +60,11 @@
         </section>
       </article>
 
-      <div class="actions stack" data-zone="6">
-        <div class="save">
+      <div class="actions" data-zone="6">
+        <div class="save wide">
           <p class="base" role="status">Переносимо в «хочу спробувати»…</p>
           <p class="view" id="archive" role="status">Переносимо в архів…</p>
           <p class="view" id="variant-move" role="status">Переносимо як варіант…</p>
-          <p class="view" id="save" role="status">Зберігаємо зміни…</p>
         </div>
         <button type="button" disabled>Редагувати</button>
         <button type="button" disabled>Перемістити</button>
@@ -83,7 +83,7 @@
   <aside class="notes" aria-label="Підписи зон">
     <h2>Зони й головна дія кожної</h2>
     <ol>
-      <li><strong>Шапка</strong> «Назад» працює: людина виходить на Дошку, а збереження чи перенесення завершується саме. Воно нічого не скасовує.</li>
+      <li><strong>Шапка</strong> «Назад» працює: людина виходить на Дошку, а перенесення завершується саме. Воно нічого не скасовує.</li>
       <li><strong>Тип і група</strong> Ще стара група: перенесення триває.</li>
       <li><strong>Нотатка</strong> Без змін.</li>
       <li><strong>Посилання</strong> Видно, але поки не натискається.</li>
@@ -103,7 +103,6 @@
       <ul>
         <li>Переносимо в архів: <a href="action-loading.html#archive">#archive</a>. Далі <a href="action-success.html#archive">Дія · успіх</a> або <a href="action-error.html#move">Дія · помилка</a></li>
         <li>Переносимо як варіант: <a href="action-loading.html#variant-move">#variant-move</a>. Далі <a href="action-success.html#moved">Дія · успіх</a> або <a href="action-error.html#move">Дія · помилка</a></li>
-        <li>Зберігаємо зміни: <a href="action-loading.html#save">#save</a>. Далі <a href="action.html#card">Дія</a> вже зі змінами, без повідомлення, або <a href="action-error.html#save">Дія · помилка</a></li>
         <li>«Сподобалось» і «Виконано» мають той самий вигляд: «Переносимо в «перевірене»…», «Переносимо у «Виконано»…».</li>
       </ul>
     </nav>
