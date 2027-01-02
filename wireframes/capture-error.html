@@ -45,24 +45,20 @@
           <input id="name" type="text" aria-describedby="enough" value="Ліплення з глини">
           <label for="link">Посилання</label>
           <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…">
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="more">
-          <h2 id="more">За бажанням</h2>
+          <h3 id="where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="where">
+            <li><label><input type="radio" name="group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="group">Перевірене</label></li>
+          </ul>
           <label for="note">Нотатка</label>
           <textarea id="note" rows="3"></textarea>
-          <label for="place">Локація</label>
-          <input id="place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="tags">Теги</h3>
-          <ul class="chips" aria-labelledby="tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra">Додатково</button>
+          </div>
+        </div>
       </form>
 
       <!-- Немає ні назви, ні посилання -->
@@ -74,24 +70,20 @@
           <label for="empty-link">Посилання</label>
           <input id="empty-link" type="url" aria-describedby="empty-enough empty-error" aria-invalid="true">
           <p id="empty-error" role="alert"><strong>Додай назву або посилання</strong></p>
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="empty-more">
-          <h2 id="empty-more">За бажанням</h2>
+          <h3 id="empty-where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="empty-where">
+            <li><label><input type="radio" name="empty-group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="empty-group">Перевірене</label></li>
+          </ul>
           <label for="empty-note">Нотатка</label>
           <textarea id="empty-note" rows="3"></textarea>
-          <label for="empty-place">Локація</label>
-          <input id="empty-place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="empty-tags">Теги</h3>
-          <ul class="chips" aria-labelledby="empty-tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra">Додатково</button>
+          </div>
+        </div>
       </form>
 
       <!-- Назву з посилання не отримано. Зберегти це не заважає -->
@@ -106,24 +98,20 @@
             <p><strong>Не вдалося отримати назву</strong></p>
             <p>Посилання збережеться і без неї.</p>
           </div>
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="title-more">
-          <h2 id="title-more">За бажанням</h2>
+          <h3 id="title-where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="title-where">
+            <li><label><input type="radio" name="title-group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="title-group">Перевірене</label></li>
+          </ul>
           <label for="title-note">Нотатка</label>
           <textarea id="title-note" rows="3"></textarea>
-          <label for="title-place">Локація</label>
-          <input id="title-place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="title-tags">Теги</h3>
-          <ul class="chips" aria-labelledby="title-tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra">Додатково</button>
+          </div>
+        </div>
       </form>
 
       <!-- Назва нового тегу порожня або вже є. Приклад — друге -->
@@ -134,24 +122,29 @@
           <input id="tag-name" type="text" aria-describedby="tag-enough" value="Ліплення з глини">
           <label for="tag-link">Посилання</label>
           <input id="tag-link" type="url" aria-describedby="tag-enough" value="https://www.instagram.com/p/DKw7sQ…">
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="tag-more">
-          <h2 id="tag-more">За бажанням</h2>
+          <h3 id="tag-where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="tag-where">
+            <li><label><input type="radio" name="tag-group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="tag-group">Перевірене</label></li>
+          </ul>
           <label for="tag-note">Нотатка</label>
           <textarea id="tag-note" rows="3"></textarea>
-          <label for="tag-place">Локація</label>
-          <input id="tag-place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="tag-tags">Теги</h3>
-          <ul class="chips" aria-labelledby="tag-tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-tag-error">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="fields">
+            <h3 id="tag-tags">Теги</h3>
+            <ul class="chips" aria-labelledby="tag-tags">
+              <li><label><input type="checkbox">вдома</label></li>
+              <li><label><input type="checkbox">мало сил</label></li>
+              <li><label><input type="checkbox">з дітьми</label></li>
+            </ul>
+            <button type="button" popovertarget="drawer-tag-error">Новий тег</button>
+          </div>
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra-tags">Додатково</button>
+          </div>
+        </div>
       </form>
 
       <!-- Фото не додалось, решта зберігається: capture-error.html#photo -->
@@ -162,28 +155,28 @@
           <input id="photo-name" type="text" aria-describedby="photo-enough" value="Ліплення з глини">
           <label for="photo-link">Посилання</label>
           <input id="photo-link" type="url" aria-describedby="photo-enough" value="https://www.instagram.com/p/DKw7sQ…">
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="photo-more">
-          <h2 id="photo-more">За бажанням</h2>
+          <h3 id="photo-where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="photo-where">
+            <li><label><input type="radio" name="photo-group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="photo-group">Перевірене</label></li>
+          </ul>
           <label for="photo-note">Нотатка</label>
           <textarea id="photo-note" rows="3"></textarea>
-          <label for="photo-place">Локація</label>
-          <input id="photo-place" type="text">
-          <h3>Фото</h3>
-          <div role="alert">
-            <p><strong>Фото не додалось</strong></p>
-            <p>Решта збережеться і без нього.</p>
+        </div>
+
+        <div data-zone="3">
+          <div class="fields">
+            <h3>Фото</h3>
+            <div role="alert">
+              <p><strong>Фото не додалось</strong></p>
+              <p>Решта збережеться і без нього.</p>
+            </div>
+            <button type="button">Додати інше фото</button>
           </div>
-          <button type="button">Додати інше фото</button>
-          <h3 id="photo-tags">Теги</h3>
-          <ul class="chips" aria-labelledby="photo-tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra-photo">Додатково</button>
+          </div>
+        </div>
       </form>
     </main>
 
@@ -200,6 +193,42 @@
     </footer>
 
     <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-extra" class="drawer" role="dialog" aria-labelledby="drawer-extra-title">
+      <header>
+        <h2 id="drawer-extra-title">Додатково</h2>
+        <button type="button" popovertarget="drawer-extra" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips" aria-labelledby="drawer-extra-title">
+        <li><label><input type="checkbox">Тип</label></li>
+        <li><label><input type="checkbox">Теги</label></li>
+        <li><label><input type="checkbox">Локація</label></li>
+        <li><label><input type="checkbox">Фото</label></li>
+      </ul>
+    </div>
+    <div popover id="drawer-extra-tags" class="drawer" role="dialog" aria-labelledby="drawer-extra-tags-title">
+      <header>
+        <h2 id="drawer-extra-tags-title">Додатково</h2>
+        <button type="button" popovertarget="drawer-extra-tags" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips" aria-labelledby="drawer-extra-tags-title">
+        <li><label><input type="checkbox">Тип</label></li>
+        <li><label><input type="checkbox" checked>Теги</label></li>
+        <li><label><input type="checkbox">Локація</label></li>
+        <li><label><input type="checkbox">Фото</label></li>
+      </ul>
+    </div>
+    <div popover id="drawer-extra-photo" class="drawer" role="dialog" aria-labelledby="drawer-extra-photo-title">
+      <header>
+        <h2 id="drawer-extra-photo-title">Додатково</h2>
+        <button type="button" popovertarget="drawer-extra-photo" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips" aria-labelledby="drawer-extra-photo-title">
+        <li><label><input type="checkbox">Тип</label></li>
+        <li><label><input type="checkbox">Теги</label></li>
+        <li><label><input type="checkbox">Локація</label></li>
+        <li><label><input type="checkbox" checked>Фото</label></li>
+      </ul>
+    </div>
     <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
       <header>
         <h2 id="drawer-new-tag-title">Новий тег</h2>
@@ -237,8 +266,8 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> «Скасувати» виходить на Дошку без збереження.</li>
-      <li><strong>Назва й посилання</strong> Усе введене на місці, його можна змінити.</li>
-      <li><strong>За бажанням</strong> Без змін.</li>
+      <li><strong>Основне</strong> Усе введене на місці, його можна змінити.</li>
+      <li><strong>Додатково</strong> Без змін. У випадках #tag і #photo відповідне поле вже ввімкнено.</li>
       <li><strong>Збереження</strong> Закріплене внизу, повідомлення стоїть над кнопками. Причина — у пам'яті телефона немає місця, тому браузер не дає записати нове. Таке буває рідко, найімовірніше з фото. Головна дія стану: «Спробувати ще раз», без ліміту спроб. Запасна: «Скопіювати текст», щоб вставити ідею деінде. Копіює на місці, сторінку не змінює.</li>
     </ol>
     <nav aria-label="Далі за flow">

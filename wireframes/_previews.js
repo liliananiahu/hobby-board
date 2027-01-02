@@ -62,7 +62,7 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дія · немає мережі, посилання не відкрилось", page: "wireframes/action-error.html" },
     { node: "Запис · зберігаємо на пристрої", page: "wireframes/capture-loading.html" },
     { node: "Запис · не вдалося зберегти, текст лишається в полі", page: "wireframes/capture-error.html" },
-    { node: "Дошка · дію щойно записано в «хочу спробувати»", page: "wireframes/capture-success.html" },
+    { node: "Дошка · дію щойно записано у вибрану групу", page: "wireframes/capture-success.html" },
     { node: "Дошка · дію записано в «хочу спробувати»", page: "wireframes/capture-success.html" },
 
     { node: "Дошка · повертаємо", page: "wireframes/board-loading.html#return" },

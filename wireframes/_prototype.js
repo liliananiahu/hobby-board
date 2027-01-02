@@ -25,7 +25,7 @@
   };
 
   // ---------- Дані: набір прикладів з _conventions.md, §5 ----------
-  const emptyDb = () => ({ actions: [], variants: [], tags: [], list: "try", account: null, shown: {}, picked: null });
+  const emptyDb = () => ({ actions: [], variants: [], tags: [], list: "try", account: null, shown: {}, picked: null, fields: [] });
 
   function seedDb() {
     const db = emptyDb();
@@ -36,7 +36,7 @@
     const variants = (actionId, type, rows) => rows.forEach(([name, tags = [], extra]) =>
       db.variants.push(item(`${actionId}-${db.variants.length}`, name, { actionId, type, tags, section: null, memo: "", memoPhotos: 0, ...extra })));
 
-    action("cinema", "Кіно", "known", { tags: ["home", "tired"] });
+    action("cinema", "Кіно", "known", { tags: ["home", "tired"], sections: [{ id: "xmas", name: "Різдвяні" }, { id: "anime", name: "Аніме" }] });
     action("aquarelle", "Акварель", "known", { tags: ["home"], note: "Папір і фарби в нижній шухляді", link: "youtube.com/watch?v=…" });
     action("walk", "Прогулянка", "known", { tags: ["kids"] });
     action("reading", "Читання", "known", { tags: ["home", "tired"] });
@@ -54,7 +54,7 @@
       ["Амелі", ["home", "tired"], { link: "imdb.com/title/…", note: "Радила Оля, добре йде під плед і чай" }],
       ["Тіні забутих предків", ["home"]],
       ["Мої думки тихі", ["tired"]],
-      ["Віднесені привидами", ["home"]],
+      ["Віднесені привидами", ["home"], { section: "anime" }],
       ['Готель "Ґранд Будапешт"', ["home"]],
       ["Паразити", [], { status: "done", doneAt: 4 }],
     ]);
@@ -335,14 +335,14 @@
           return own.length ? `<details class="section" data-section="${h(s.id)}"${s.closed ? "" : " open"}><summary><h2>${h(s.name)}</h2><p>${count(own.length)}</p></summary><ul>${own.map(row("h3")).join("")}</ul></details>` : "";
         }).join("")}</section>`;
       }
-      const PENDING = { try: "Переносимо в «хочу спробувати»…", known: "Переносимо в «перевірене»…", archive: "Переносимо в архів…", done: "Переносимо у «Виконано»…", into: "Переносимо як варіант…" };
+      const PENDING = { try: "Переносимо в «хочу спробувати»…", known: "Переносимо в «перевірене»…", archive: "Переносимо в архів…", done: "Переносимо у «Виконано»…", into: "Переносимо як варіант…", section: "Створюємо розділ…" };
       const empty = all.length && !shown.length;
       const main = empty
         ? state("status", p(`З тегом ${q(tagOf(ui.tag).name)} варіантів немає.`), link("tag-off", "Зняти тег"))
         : `${rows}<article class="card"><p>${a.type === "once" ? "Одноразова" : "Багаторазова"}, ${inGroup(a.group)}</p>${details(e, a)}</article>
-          ${e.error === "pick" ? pickError(a) : e.error ? state("alert", strong("Не вдалося перенести"), p(`Дія ${q(a.name)} лишилась ${inGroup(a.group)}.`), link("retry", "Спробувати ще раз")) : ""}
+          ${e.error === "pick" ? pickError(a) : e.error === "section" ? state("alert", strong("Не вдалося створити розділ"), p("Варіанти лишились на місці."), link("retry", "Спробувати ще раз")) : e.error ? state("alert", strong("Не вдалося перенести"), p(`Дія ${q(a.name)} лишилась ${inGroup(a.group)}.`), link("retry", "Спробувати ще раз")) : ""}
           <div class="actions">${off ? `<div class="save wide"><p role="status">${PENDING[e.pending]}</p></div>` : ""}
-            ${off ? "<button type=\"button\" disabled>Редагувати</button>" : link("edit", "Редагувати")}${button("drawer", "Перемістити", { "data-name": "move", disabled: off })}</div>`;
+            ${off ? "<button type=\"button\" disabled>Редагувати</button>" : link("edit", "Редагувати")}${button("drawer", "Перемістити", { "data-name": "move", disabled: off })}${all.length ? button("drawer", "Новий розділ", { "data-name": "section-new", disabled: off }) : ""}</div>`;
       return header(backLink(), h(a.name), all.length ? tagFilter() : "") + `<main>${message()}${main}</main>
         <footer><ul aria-label="Панель дії">${shown.length > 3 ? `<li>${link("random-here", "Навмання", { off })}</li>` : ""}<li>${link("add-variant", "Додати варіант", { off })}</li>${all.length ? "" : `<li>${pickButton(a, off)}</li>`}</ul></footer>`;
     },
@@ -373,23 +373,23 @@
       return header(link("capture-cancel", "Скасувати", { off }), "Запис") + `<main><form>
         ${a ? `<h2>Новий варіант для ${q(a.name)}</h2>` : ""}
         <div class="fields"><p>Досить назви або посилання.</p>${field("name", "Назва", d, off, bad)}${title}${field("link", "Посилання", d, off, bad + ' inputmode="url" autocapitalize="off"')}${titleError}
-          ${e.invalid ? '<p role="alert"><strong>Додай назву або посилання</strong></p>' : ""}</div>
-        <section class="fields"><h2>За бажанням</h2>${area("note", "Нотатка", d, off)}${field("place", "Локація", d, off)}${photoField(e, "photos", off)}${tagField(d, off)}</section>
+          ${e.invalid ? '<p role="alert"><strong>Додай назву або посилання</strong></p>' : ""}
+          ${a ? "" : groupField(d, off)}${area("note", "Нотатка", d, off)}</div>
+        ${Object.keys(EXTRA).filter((k) => db.fields.includes(k)).map((k) => `<div class="fields" id="extra-${k}">${EXTRA[k].draw(e, off)}</div>`).join("")}
+        <div class="actions stack">${button("drawer", "Додатково", { "data-name": "extra", disabled: off })}</div>
       </form></main>
         <footer>${problem}<ul aria-label="Збереження">${under.map((x) => `<li>${x}</li>`).join("")}</ul></footer>`;
     },
 
     edit(e) {
       const d = e.draft, off = e.pending === "save", isVariant = e.kind === "variant";
-      const [once, multi] = isVariant ? ["одноразовий", "багаторазовий"] : ["одноразова", "багаторазова"];
-      const type = (value, label) => `<li>${button("type", label, { "data-value": value, "aria-pressed": String(d.type === value), disabled: off })}</li>`;
       let extra = "";
       if (isVariant) extra = `<section class="fields"><h2>Рефлексія</h2>${area("memo", "Нотатка", d, off)}${photoField(e, "memoPhotos", off)}</section>`;
       else if (activeOf(actionOf(e.id)).length) extra = `<section class="fields"><h2>Розділи</h2>${d.sections.map((s) => button("drawer", h(s.name), { "data-name": "section", "data-id": s.id, disabled: off })).join("")}${button("drawer", "Новий розділ", { "data-name": "section-new", disabled: off })}</section>`;
       return header(button("edit-cancel", "Скасувати", { disabled: off }), "Редагування") + `<main><form><div class="fields">
         ${field("name", "Назва", d, off)}${field("link", "Посилання", d, off, ' inputmode="url" autocapitalize="off"')}${e.invalid ? '<p role="alert"><strong>Додай назву або посилання</strong></p>' : ""}
         ${area("note", "Нотатка", d, off)}${field("place", "Локація", d, off)}${photoField(e, "photos", off)}
-        <h3>Тип</h3><ul class="chips">${type("once", once)}${type("multi", multi)}</ul>${tagField(d, off)}</div>${extra}</form></main>
+        ${typeField(d, off, isVariant)}${tagField(d, off)}</div>${extra}</form></main>
         <footer>${e.error ? `<div role="alert">${strong("Не вдалося зберегти зміни")}${p("Введене лишилось у полях.")}</div>` : ""}
         <ul aria-label="Збереження"><li>${off ? '<p role="status">Зберігаємо зміни…</p>' : link("edit-save", e.error ? "Спробувати ще раз" : "Зберегти")}</li></ul></footer>`;
     },
@@ -528,6 +528,20 @@
     return `<h3>Теги</h3>${all.length ? `<ul class="chips">${all.map((t) => `<li><label><input type="checkbox" id="t-${h(t.id)}" data-tag-pick="${h(t.id)}"${d.tags.includes(t.id) ? " checked" : ""}${off ? " disabled" : ""}>${h(t.name)}</label></li>`).join("")}</ul>` : ""}${button("drawer", "Новий тег", { "data-name": "tag-new", disabled: off })}`;
   };
 
+  const typeField = (d, off, isVariant) => {
+    const chip = (value, label) => `<li>${button("type", label, { "data-value": value, "aria-pressed": String(d.type === value), disabled: off })}</li>`;
+    return `<h3>Тип</h3><ul class="chips">${isVariant ? chip("once", "одноразовий") + chip("multi", "багаторазовий") : chip("once", "одноразова") + chip("multi", "багаторазова")}</ul>`;
+  };
+  const groupField = (d, off) => `<h3 id="f-group">Куди записати</h3><ul class="chips" role="radiogroup" aria-labelledby="f-group">${["try", "known"].map((g) => `<li><label><input type="radio" name="draft-group" id="g-${g}" value="${g}" data-draft="group"${d.group === g ? " checked" : ""}${off ? " disabled" : ""}>${GROUPS[g]}</label></li>`).join("")}</ul>`;
+
+  // Додаткові поля Запису: людина вмикає їх у дровері «Додатково», вибір лишається для наступних записів
+  const EXTRA = {
+    type: { name: "Тип", draw: (e, off) => typeField(e.draft, off, !!e.actionId), filled: (d) => d.type !== "multi" },
+    tags: { name: "Теги", draw: (e, off) => tagField(e.draft, off), filled: (d) => d.tags.length > 0 },
+    place: { name: "Локація", draw: (e, off) => field("place", "Локація", e.draft, off), filled: (d) => !!d.place.trim() },
+    photo: { name: "Фото", draw: (e, off) => photoField(e, "photos", off), filled: (d) => d.photos > 0 },
+  };
+
   // ---------- Дровер: один за раз, стоїть наприкінці рамки ----------
   const drawers = {
     tags: () => ["Теги", `<ul class="chips">${db.tags.map((t) => `<li>${link(ui.tag === t.id ? "tag-off" : "tag-on", h(t.name), { "data-id": t.id, "aria-current": ui.tag === t.id && "true" })}</li>`).join("")}</ul>`],
@@ -552,7 +566,7 @@
           : state("status", p("Інших дій ще немає, тож переносити нема куди."))}</details>`);
       }
       if (a.type === "once") rows.push(link("move", "Виконано", { "data-to": "done" }));
-      if (a.type === "multi" && a.group === "try") rows.push(link("move", "Сподобалось", { "data-to": "known" }));
+      if (a.group === "try") rows.push(link("move", "Перенести в «перевірене»", { "data-to": "known" }));
       if (a.group === "known") rows.push(link("move", "Повернути в «хочу спробувати»", { "data-to": "try" }));
       rows.push(link("move", "В архів", { "data-to": "archive" }));
       return ["Перемістити", `<ul class="menu">${rows.map((r) => `<li>${r}</li>`).join("")}</ul>`];
@@ -562,10 +576,15 @@
       const now = a.sections.some((s) => s.id === v.section) ? v.section : "";
       return ["Перемістити в розділ", `<ul class="menu">${[{ id: "", name: "Без розділу" }, ...a.sections].map((s) => `<li>${link("section-set", h(s.name), { "data-id": s.id, "aria-current": s.id === now && "true" })}</li>`).join("")}</ul>`];
     },
+    extra: () => {
+      const d = top().draft, keys = Object.keys(EXTRA), stuck = keys.some((k) => db.fields.includes(k) && EXTRA[k].filled(d));
+      return ["Додатково", `<ul class="chips">${keys.map((k) => `<li><label><input type="checkbox" id="x-${k}" data-field-pick="${k}"${db.fields.includes(k) ? " checked" : ""}${db.fields.includes(k) && EXTRA[k].filled(d) ? " disabled" : ""}>${EXTRA[k].name}</label></li>`).join("")}</ul>${stuck ? `<div class="fields">${p("Заповнені поля лишаються на екрані.")}</div>` : ""}`];
+    },
     "tag-new": (d) => ["Новий тег", drawerField("Назва тегу", d) + `<div class="actions stack">${button("draft-tag", "Додати")}</div>`],
     "section-new": (d) => {
-      const e = top(), known = new Set(e.draft.sections.map((s) => s.id));
-      const loose = activeOf(actionOf(e.id)).filter((v) => !known.has(e.draft.places[v.id]));
+      // На Дії розділ зберігається одразу, у Редагуванні — разом з рештою змін
+      const e = top(), a = actionOf(e.id), known = new Set((e.draft || a).sections.map((s) => s.id));
+      const loose = activeOf(a).filter((v) => !known.has(e.draft ? e.draft.places[v.id] : v.section));
       return ["Новий розділ", drawerField("Назва розділу", d, loose.length ? `<h3>Що покласти</h3><ul class="chips">${loose.map((v) => `<li><label><input type="checkbox" id="s-${h(v.id)}" data-section-pick="${h(v.id)}"${d.picks.includes(v.id) ? " checked" : ""}>${h(v.name)}</label></li>`).join("")}</ul>` : "") +
         `<div class="actions stack">${button("section-add", "Додати")}</div>`];
     },
@@ -767,7 +786,7 @@
     },
 
     // Запис
-    capture: () => { toBoard(); go("capture", { draft: blank(), focus: "f-name" }); },
+    capture: () => { toBoard(); go("capture", { draft: { ...blank(), group: "try" }, focus: "f-name" }); },
     "add-variant": () => go("capture", { draft: blank(), actionId: top().id, focus: "f-name" }),
     "capture-cancel": back,
     "copy-text": () => {
@@ -789,8 +808,8 @@
             db.variants.unshift(Object.assign(made, { actionId: e.actionId, section: null, memo: "", memoPhotos: 0 }));
             return { text: `Варіант «${made.name}» додано.` };
           }
-          db.actions.unshift(Object.assign(made, { group: "try", sections: [] }));
-          return { text: `Записано: «${made.name}» тепер у «Хочу спробувати».` };
+          db.actions.unshift(Object.assign(made, { group: d.group, sections: [] }));
+          return { text: `Записано: «${made.name}» тепер ${inGroup(made.group)}.` };
         },
         leave: () => {
           if (!e.actionId) return showOnBoard(made);
@@ -840,11 +859,21 @@
       });
     },
     "section-add": () => {
-      const d = top().draft, name = ui.drawer.value.trim();
+      const e = top(), d = e.draft, name = ui.drawer.value.trim(), picks = ui.drawer.picks;
       if (!name) { ui.drawer.error = ["Додай назву розділу"]; return; }
       const id = uid();
+      if (!d) {
+        run(e, "section", { commit: () => {
+          const a = actionOf(e.id);
+          if (!a) return;
+          a.sections.push({ id, name });
+          db.variants.forEach((v) => { if (picks.includes(v.id)) v.section = id; });
+          return { text: `Розділ «${name}» створено.${picks.length ? "" : " У списку він з'явиться, коли в ньому буде варіант."}` };
+        } });
+        return;
+      }
       d.sections.push({ id, name });
-      ui.drawer.picks.forEach((v) => { d.places[v] = id; });
+      picks.forEach((v) => { d.places[v] = id; });
       ui.drawer = null;
     },
     "section-rename": () => {
@@ -1006,6 +1035,7 @@
     if (d.draft) { e.draft[d.draft] = el.value; if (d.draft === "link" && e.screen === "capture") askTitle(e); }
     else if (d.entry) e[d.entry] = el.value;
     else if (d.tagPick) flip(e.draft.tags, d.tagPick);
+    else if (d.fieldPick) { flip(db.fields, d.fieldPick); if (el.checked) e.jump = `extra-${d.fieldPick}`; save(); render(); }
     else if (d.sectionPick) flip(ui.drawer.picks, d.sectionPick);
     else if ("drawer" in d) ui.drawer.value = el.value;
     else if ("rename" in d) e.rename = el.value;

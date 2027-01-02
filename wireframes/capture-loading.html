@@ -46,24 +46,20 @@
           <input id="name" type="text" aria-describedby="enough" value="Ліплення з глини" readonly>
           <label for="link">Посилання</label>
           <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…" readonly>
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="more">
-          <h2 id="more">За бажанням</h2>
+          <h3 id="where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="where">
+            <li><label><input type="radio" name="group" checked disabled>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="group" disabled>Перевірене</label></li>
+          </ul>
           <label for="note">Нотатка</label>
           <textarea id="note" rows="3" readonly></textarea>
-          <label for="place">Локація</label>
-          <input id="place" type="text" readonly>
-          <h3>Фото</h3>
-          <button type="button" disabled>Додати фото</button>
-          <h3 id="tags">Теги</h3>
-          <ul class="chips" aria-labelledby="tags">
-            <li><label><input type="checkbox" disabled>вдома</label></li>
-            <li><label><input type="checkbox" disabled>мало сил</label></li>
-            <li><label><input type="checkbox" disabled>з дітьми</label></li>
-          </ul>
-          <button type="button" disabled>Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="actions stack">
+            <button type="button" disabled>Додатково</button>
+          </div>
+        </div>
       </form>
 
       <!-- Підтягуємо назву з посилання. Чекати не треба: поля й «Зберегти» доступні -->
@@ -75,24 +71,20 @@
           <p role="status">Підтягуємо назву…</p>
           <label for="title-link">Посилання</label>
           <input id="title-link" type="url" aria-describedby="title-enough" value="https://www.youtube.com/watch?v=…">
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="title-more">
-          <h2 id="title-more">За бажанням</h2>
+          <h3 id="title-where">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="title-where">
+            <li><label><input type="radio" name="title-group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="title-group">Перевірене</label></li>
+          </ul>
           <label for="title-note">Нотатка</label>
           <textarea id="title-note" rows="3"></textarea>
-          <label for="title-place">Локація</label>
-          <input id="title-place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="title-tags">Теги</h3>
-          <ul class="chips" aria-labelledby="title-tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra">Додатково</button>
+          </div>
+        </div>
       </form>
     </main>
 
@@ -104,6 +96,18 @@
     </footer>
 
     <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-extra" class="drawer" role="dialog" aria-labelledby="drawer-extra-title">
+      <header>
+        <h2 id="drawer-extra-title">Додатково</h2>
+        <button type="button" popovertarget="drawer-extra" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips" aria-labelledby="drawer-extra-title">
+        <li><label><input type="checkbox">Тип</label></li>
+        <li><label><input type="checkbox">Теги</label></li>
+        <li><label><input type="checkbox">Локація</label></li>
+        <li><label><input type="checkbox">Фото</label></li>
+      </ul>
+    </div>
     <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
       <header>
         <h2 id="drawer-new-tag-title">Новий тег</h2>
@@ -124,8 +128,8 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> «Скасувати» на місці, але поки не натискається: запис уже зберігається.</li>
-      <li><strong>Назва й посилання</strong> Введене видно, змінити його в цю мить не можна.</li>
-      <li><strong>За бажанням</strong> Без змін, поля тимчасово недоступні.</li>
+      <li><strong>Основне</strong> Введене видно, змінити його в цю мить не можна.</li>
+      <li><strong>Додатково</strong> Без змін, кнопка тимчасово недоступна.</li>
       <li><strong>Збереження</strong> На місці кнопки — короткий текст, що відбувається. Дії немає: стан минає сам.</li>
     </ol>
     <nav aria-label="Далі за flow">

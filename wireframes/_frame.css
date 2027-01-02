@@ -855,6 +855,19 @@ html:has(.drawer:popover-open) {
   border-top: 1px solid var(--w-line);
 }
 
+/* Додаткове поле Запису видно, лише коли його ввімкнено в дровері «Додатково» */
+.device:not(:has(#pick-type:checked)) [data-field="type"],
+.device:not(:has(#pick-tags:checked)) [data-field="tags"],
+.device:not(:has(#pick-place:checked)) [data-field="place"],
+.device:not(:has(#pick-photo:checked)) [data-field="photo"] {
+  display: none;
+}
+
+.device [data-field] + [data-field],
+.device .drawer > .chips + .fields {
+  margin-top: 16px;
+}
+
 /* Інший випадок тієї самої сторінки: видно за адресою з #id замість .base */
 .device .view:not(:target),
 .device:has(#deleted:target) [data-without~="deleted"],

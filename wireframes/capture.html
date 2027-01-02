@@ -16,7 +16,8 @@
     курсор одразу в полі «Назва», посилання можна вставити й туди
     «Зберегти» закріплене внизу, як у Редагуванні (рішення PM 02.01.2027)
     «Готово» на клавіатурі теж зберігає, тому закривати її не треба
-    групу, дію й тип не питаємо: запис іде в «хочу спробувати»
+    група вже вибрана, «Хочу спробувати», змінити її — один тап (рішення PM 02.01.2027)
+    тип, теги, локація й фото — у дровері «Додатково», на екрані лише ті, які людина ввімкнула
 -->
 <html lang="uk">
 <head>
@@ -59,24 +60,45 @@
           <input id="name" type="text" aria-describedby="enough" autofocus>
           <label for="link">Посилання</label>
           <input id="link" type="url" aria-describedby="enough">
-        </div>
-
-        <section class="fields" data-zone="3" aria-labelledby="more">
-          <h2 id="more">За бажанням</h2>
+          <h3 id="where" data-without="variant">Куди записати</h3>
+          <ul class="chips" role="radiogroup" aria-labelledby="where" data-without="variant">
+            <li><label><input type="radio" name="group" checked>Хочу спробувати</label></li>
+            <li><label><input type="radio" name="group">Перевірене</label></li>
+          </ul>
           <label for="note">Нотатка</label>
           <textarea id="note" rows="3"></textarea>
-          <label for="place">Локація</label>
-          <input id="place" type="text">
-          <h3>Фото</h3>
-          <button type="button">Додати фото</button>
-          <h3 id="tags">Теги</h3>
-          <ul class="chips" aria-labelledby="tags">
-            <li><label><input type="checkbox">вдома</label></li>
-            <li><label><input type="checkbox">мало сил</label></li>
-            <li><label><input type="checkbox">з дітьми</label></li>
-          </ul>
-          <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
-        </section>
+        </div>
+
+        <div data-zone="3">
+          <!-- Поля, увімкнені в «Додатково»: capture.html#extra -->
+          <div class="fields" data-field="type">
+            <h3 id="type">Тип</h3>
+            <ul class="chips" aria-labelledby="type">
+              <li><button type="button" aria-pressed="false">одноразова</button></li>
+              <li><button type="button" aria-pressed="true">багаторазова</button></li>
+            </ul>
+          </div>
+          <div class="fields" data-field="tags">
+            <h3 id="tags">Теги</h3>
+            <ul class="chips" aria-labelledby="tags">
+              <li><label><input type="checkbox">вдома</label></li>
+              <li><label><input type="checkbox">мало сил</label></li>
+              <li><label><input type="checkbox">з дітьми</label></li>
+            </ul>
+            <button type="button" popovertarget="drawer-new-tag">Новий тег</button>
+          </div>
+          <div class="fields" data-field="place">
+            <label for="place">Локація</label>
+            <input id="place" type="text">
+          </div>
+          <div class="fields" data-field="photo">
+            <h3>Фото</h3>
+            <button type="button">Додати фото</button>
+          </div>
+          <div class="actions stack">
+            <button type="button" popovertarget="drawer-extra">Додатково</button>
+          </div>
+        </div>
       </form>
     </main>
 
@@ -87,6 +109,18 @@
     </footer>
 
     <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
+    <div popover id="drawer-extra" class="drawer" role="dialog" aria-labelledby="drawer-extra-title">
+      <header>
+        <h2 id="drawer-extra-title">Додатково</h2>
+        <button type="button" popovertarget="drawer-extra" popovertargetaction="hide">Закрити</button>
+      </header>
+      <ul class="chips" aria-labelledby="drawer-extra-title">
+        <li><label><input type="checkbox" id="pick-type" data-check="extra">Тип</label></li>
+        <li><label><input type="checkbox" id="pick-tags" data-check="extra">Теги</label></li>
+        <li><label><input type="checkbox" id="pick-place">Локація</label></li>
+        <li><label><input type="checkbox" id="pick-photo">Фото</label></li>
+      </ul>
+    </div>
     <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
       <header>
         <h2 id="drawer-new-tag-title">Новий тег</h2>
@@ -107,8 +141,8 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> «Скасувати» закриває Запис і повертає на Дошку. Таб-бару немає: на його місці «Зберегти».</li>
-      <li><strong>Назва й посилання</strong> Головна дія: набрати або вставити. Курсор одразу в «Назві». Якщо є лише посилання, воно стає назвою.</li>
-      <li><strong>За бажанням</strong> Нотатка, локація, фото, теги. Хто їх не чіпає, зберігає за ті самі тапи. «Новий тег» відкриває <a href="capture.html#drawer-new-tag">дровер</a> з одним полем, «Додати» закриває його й ставить тег серед чипів, уже вибраним. Тег зберігається разом із записом, «Скасувати» прибирає обидва.</li>
+      <li><strong>Основне</strong> Головна дія: набрати або вставити. Курсор одразу в «Назві». Якщо є лише посилання, воно стає назвою. «Куди записати» можна не чіпати: «Хочу спробувати» вибрано щоразу. «Перевірене» — для занять, які людина вже любить. Для варіанта цього вибору немає: на групи варіанти не діляться. «Нотатка» теж необов'язкова, але видна одразу: один рядок про те, навіщо це збережено, згодом допомагає згадати.</li>
+      <li><strong>Додатково</strong> Відкриває <a href="capture.html#drawer-extra">дровер</a> з переліком: тип, теги, локація, фото. Вибране поле <a href="capture.html#extra">з'являється у формі</a>, ще один тап у дровері його прибирає. Можна ввімкнути кілька, тому дровер закриває сама людина. Увімкнені поля лишаються й для наступних записів, порожні нічого не вимагають. Заповнене поле не ховається, щоб введене не зникло. Без вибраного типу запис багаторазовий. «Новий тег» відкриває <a href="capture.html#drawer-new-tag">дровер</a> з одним полем, «Додати» закриває його й ставить тег серед чипів, уже вибраним. Тег зберігається разом із записом, «Скасувати» прибирає обидва.</li>
       <li><strong>Збереження</strong> Головна дія екрана. Закріплена внизу, як у Редагуванні, тож видна на будь-якому місці форми. «Готово» на клавіатурі робить те саме.</li>
     </ol>
     <nav aria-label="Далі за flow">
@@ -124,6 +158,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li><a href="capture.html#extra">Увімкнено додаткові поля</a>, приклад — «Тип» і «Теги». Для варіанта тип зветься «одноразовий» і «багаторазовий».</li>
         <li>Новий варіант дії, після «Додати варіант»: <a href="capture.html#variant">#variant</a>. У вайрфреймі приклад завжди «Кіно», хоч би звідки відкрили форму.</li>
         <li>«Скасувати» для варіанта повертає туди, звідки відкрили: <a href="action.html">Дія</a>. Вигляд для варіанта: <a href="capture.html#variant">#variant</a>.</li>
         <li>Новий варіант після збереження видно там же, <a href="action.html#added">угорі списку на Дії</a>.</li>
