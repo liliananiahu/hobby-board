@@ -48,10 +48,6 @@
             <p>Перевір інтернет. Пошта лишилась у полі.</p>
           </div>
         </div>
-
-        <div class="save" data-zone="4">
-          <a href="login-loading.html">Спробувати ще раз</a>
-        </div>
       </form>
 
       <form class="view" id="mail">
@@ -62,10 +58,6 @@
             <p><strong>Це не схоже на адресу</strong></p>
             <p>Перевір, чи немає помилки.</p>
           </div>
-        </div>
-
-        <div class="save" data-zone="4">
-          <a href="login-loading.html">Надіслати код</a>
         </div>
       </form>
 
@@ -78,10 +70,6 @@
             <p><strong>Код не підійшов</strong></p>
             <p>Перевір цифри або надішли новий код.</p>
           </div>
-        </div>
-
-        <div class="save" data-zone="4">
-          <a href="login-loading.html#check">Увійти</a>
         </div>
 
         <div class="actions stack">
@@ -101,10 +89,6 @@
           </div>
         </div>
 
-        <div class="save" data-zone="4">
-          <a href="login-loading.html#check">Спробувати ще раз</a>
-        </div>
-
         <div class="actions stack">
           <a href="login-loading.html">Надіслати новий код</a>
           <a href="login.html">Змінити пошту</a>
@@ -112,34 +96,14 @@
       </form>
     </main>
 
-    <footer data-zone="5">
-      <nav aria-label="Головна навігація">
-        <ul>
-          <li><a href="board.html">Дошка</a></li>
-          <li><a href="random.html">Навмання</a></li>
-          <li>
-            <button type="button" popovertarget="drawer-more" aria-current="true">Ще</button>
-          </li>
-          <li><a href="capture.html">Записати</a></li>
-        </ul>
-      </nav>
-    </footer>
-
-    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
-    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
-      <header>
-        <h2 id="drawer-more-title">Ще</h2>
-        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
-      </header>
-      <ul class="menu">
-        <li><a href="done.html">Виконано</a></li>
-        <li><a href="archive.html">Архів</a></li>
-        <li><a href="tags.html">Теги</a></li>
-        <li><a href="backup.html">Резервна копія</a></li>
-        <li><a href="login.html" aria-current="page">Акаунт</a></li>
-        <li><a href="backup.html#privacy">Приватність</a></li>
+    <footer data-zone="4">
+      <ul aria-label="Вхід">
+        <li class="base main"><a href="login-loading.html">Спробувати ще раз</a></li>
+        <li data-with="mail" class="main"><a href="login-loading.html">Надіслати код</a></li>
+        <li data-with="code" class="main"><a href="login-loading.html#check">Увійти</a></li>
+        <li data-with="check"><a href="login-loading.html#check">Спробувати ще раз</a></li>
       </ul>
-    </div>
+    </footer>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -149,8 +113,7 @@
       <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
       <li><strong>Пояснення</strong> Без змін.</li>
       <li><strong>Поле</strong> Помилка стоїть одразу під полем, введене лишається.</li>
-      <li><strong>Повтор</strong> Головна дія: виправити або спробувати ще раз. Вихід — «Назад».</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Повтор</strong> Головна дія, закріплена внизу: виправити або спробувати ще раз. Вихід — «Назад».</li>
     </ol>
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>

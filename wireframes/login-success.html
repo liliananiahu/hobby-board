@@ -46,10 +46,6 @@
           <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code">
         </div>
 
-        <div class="save" data-zone="4">
-          <a href="login-loading.html#check">Увійти</a>
-        </div>
-
         <div class="actions stack">
           <a href="login-loading.html">Надіслати новий код</a>
           <a href="login.html">Змінити пошту</a>
@@ -57,34 +53,11 @@
       </form>
     </main>
 
-    <footer data-zone="5">
-      <nav aria-label="Головна навігація">
-        <ul>
-          <li><a href="board.html">Дошка</a></li>
-          <li><a href="random.html">Навмання</a></li>
-          <li>
-            <button type="button" popovertarget="drawer-more" aria-current="true">Ще</button>
-          </li>
-          <li><a href="capture.html">Записати</a></li>
-        </ul>
-      </nav>
-    </footer>
-
-    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
-    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
-      <header>
-        <h2 id="drawer-more-title">Ще</h2>
-        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
-      </header>
-      <ul class="menu">
-        <li><a href="done.html">Виконано</a></li>
-        <li><a href="archive.html">Архів</a></li>
-        <li><a href="tags.html">Теги</a></li>
-        <li><a href="backup.html">Резервна копія</a></li>
-        <li><a href="login.html" aria-current="page">Акаунт</a></li>
-        <li><a href="backup.html#privacy">Приватність</a></li>
+    <footer data-zone="4">
+      <ul aria-label="Вхід">
+        <li><a href="login-loading.html#check">Увійти</a></li>
       </ul>
-    </div>
+    </footer>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -94,8 +67,7 @@
       <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
       <li><strong>Пояснення</strong> Без змін.</li>
       <li><strong>Код з листа</strong> Видно, на яку пошту пішов лист. iPhone може підставити код сам.</li>
-      <li><strong>Увійти</strong> Головна дія. Нижче — «Надіслати новий код» і «Змінити пошту».</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Увійти</strong> Головна дія, закріплена внизу. «Надіслати новий код» і «Змінити пошту» — під полем.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>

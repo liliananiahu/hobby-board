@@ -41,10 +41,6 @@
           <label for="mail">Пошта</label>
           <input id="mail" type="email" autocomplete="email" value="poshta@example.com" readonly>
         </div>
-
-        <div class="save" data-zone="4">
-          <p role="status">Надсилаємо код…</p>
-        </div>
       </form>
 
       <form class="view" id="check">
@@ -53,41 +49,15 @@
           <label for="code">Код з листа</label>
           <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" value="482 913" readonly>
         </div>
-
-        <div class="save" data-zone="4">
-          <p role="status">Перевіряємо код…</p>
-        </div>
       </form>
     </main>
 
-    <footer data-zone="5">
-      <nav aria-label="Головна навігація">
-        <ul>
-          <li><a href="board.html">Дошка</a></li>
-          <li><a href="random.html">Навмання</a></li>
-          <li>
-            <button type="button" popovertarget="drawer-more" aria-current="true">Ще</button>
-          </li>
-          <li><a href="capture.html">Записати</a></li>
-        </ul>
-      </nav>
-    </footer>
-
-    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
-    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
-      <header>
-        <h2 id="drawer-more-title">Ще</h2>
-        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
-      </header>
-      <ul class="menu">
-        <li><a href="done.html">Виконано</a></li>
-        <li><a href="archive.html">Архів</a></li>
-        <li><a href="tags.html">Теги</a></li>
-        <li><a href="backup.html">Резервна копія</a></li>
-        <li><a href="login.html" aria-current="page">Акаунт</a></li>
-        <li><a href="backup.html#privacy">Приватність</a></li>
+    <footer data-zone="4">
+      <ul aria-label="Вхід">
+        <li class="base"><p role="status">Надсилаємо код…</p></li>
+        <li data-with="check"><p role="status">Перевіряємо код…</p></li>
       </ul>
-    </div>
+    </footer>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -98,7 +68,6 @@
       <li><strong>Пояснення</strong> Без змін.</li>
       <li><strong>Поле</strong> Введене видно, але змінити його не можна.</li>
       <li><strong>Стан</strong> На місці кнопки — що відбувається. Минає сам.</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
     </ol>
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>

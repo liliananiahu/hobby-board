@@ -52,6 +52,8 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дія · тег «вдома»", page: "wireframes/action.html#tag-home" },
     { node: "Дія · тег «мало сил»", page: "wireframes/action.html#tag-tired" },
     { node: "Дія · фільтр нічого не лишив", page: "wireframes/action-empty.html#tag" },
+    { node: "Дошка · вибране вгорі", page: "wireframes/board.html#picked" },
+    { node: "Варіант · уже вибрано", page: "wireframes/variant.html#picked" },
     { node: "Варіант · у дії є розділи", page: "wireframes/variant.html#sections" },
     { node: "Варіант · переміщуємо в розділ", page: "wireframes/variant-loading.html#section" },
     { node: "Варіант · щойно переміщено в розділ", page: "wireframes/variant.html#moved" },
@@ -60,7 +62,7 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дія · немає мережі, посилання не відкрилось", page: "wireframes/action-error.html" },
     { node: "Запис · зберігаємо на пристрої", page: "wireframes/capture-loading.html" },
     { node: "Запис · не вдалося зберегти, текст лишається в полі", page: "wireframes/capture-error.html" },
-    { node: "Дошка · дію щойно записано в «хочу спробувати»", page: "wireframes/capture-success.html" },
+    { node: "Дошка · дію щойно записано у вибрану групу", page: "wireframes/capture-success.html" },
     { node: "Дошка · дію записано в «хочу спробувати»", page: "wireframes/capture-success.html" },
 
     { node: "Дошка · повертаємо", page: "wireframes/board-loading.html#return" },
