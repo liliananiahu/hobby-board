@@ -20,6 +20,7 @@
 | [ia.html](ia.html) · [на сайті](https://liliananiahu.github.io/hobby-board/ia.html) | Знімок IA однією сторінкою: дерево екранів, схеми flows, трасування |
 | [wireframes/_conventions.md](wireframes/_conventions.md) | Правила вайрфреймів: рамка, навігація, розмітка, дані, стани |
 | [wireframes/_previews.js](wireframes/_previews.js) · [_previews/shoot.mjs](wireframes/_previews/shoot.mjs) | Прев'ю вайрфреймів на схемах ia.html: вузол → сторінка й скрипт знімків |
+| [wireframes/prototype.html](wireframes/prototype.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/prototype.html) | Клікабельний прототип: усі екрани як один застосунок, зі справжніми даними в браузері |
 | [wireframes/board.html](wireframes/board.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/board.html) | Вайрфрейм головного екрана, Дошка |
 | [wireframes/random.html](wireframes/random.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/random.html) | Вайрфрейм екрана Навмання |
 | [wireframes/variant.html](wireframes/variant.html) · [на сайті](https://liliananiahu.github.io/hobby-board/wireframes/variant.html) | Вайрфрейм екрана Варіант |

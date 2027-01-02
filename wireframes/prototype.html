@@ -1,0 +1,58 @@
+<!doctype html>
+<!--
+  Клікабельний прототип: усі екрани вайрфреймів як один застосунок. Тексти, розмітка й правила — з поекранних
+  сторінок, flows.md і CLAUDE.md §11. Вигляд — _frame.css, логіка — _prototype.js. Дані лежать у localStorage браузера.
+-->
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Клікабельний прототип</title>
+  <link rel="stylesheet" href="../_nav/nav.css">
+  <link rel="stylesheet" href="_frame.css">
+  <link rel="stylesheet" href="_prototype.css">
+  <script src="../_nav/tree.js" defer></script>
+  <script src="../_nav/nav.js" defer></script>
+  <script src="_prototype.js" defer></script>
+</head>
+<body data-root="../" class="proto">
+
+  <div class="device" id="device"><noscript>Прототипу потрібен JavaScript.</noscript></div>
+
+  <!-- Керування для того, хто перевіряє флови, не частина продукту -->
+  <aside class="notes panel" aria-label="Керування прототипом">
+    <details id="panel" open>
+      <summary>Прототип · керування</summary>
+      <div>
+        <h2>Керування прототипом</h2>
+        <p>Усе працює як у застосунку: записуй, переноси, вмикай теги. Дані лишаються в цьому браузері.</p>
+        <p>Зараз на екрані: <a id="screen-link" href="board.html">Дошка</a></p>
+
+        <h3>Дані</h3>
+        <button type="button" data-panel="seed">Скинути до прикладів</button>
+        <button type="button" data-panel="empty">Почати з порожньої дошки</button>
+        <button type="button" data-panel="launch">Відкрити застосунок заново</button>
+
+        <h3>Помилки й завантаження</h3>
+        <label><input type="checkbox" id="fail"> Наступна дія з помилкою</label>
+        <p>Увімкни перед тапом: зламається одне збереження, відкриття чи посилання. Потім перемикач вимкнеться сам, тож «Спробувати ще раз» спрацює.</p>
+        <label><input type="checkbox" id="slow"> Повільне завантаження, 4 секунди</label>
+        <label><input type="checkbox" id="browser"> Відкрито в браузері: підказка про встановлення на Дошці</label>
+
+        <h3>Що тут несправжнє</h3>
+        <ul>
+          <li>Посилання з прикладів нікуди не ведуть, твої справжні відкриються в новій вкладці.</li>
+          <li>«Додати фото» одразу ставить сірий прямокутник.</li>
+          <li>Вхід: підійде будь-яка адреса й будь-які 6 цифр. Листа не буде, нічого нікуди не надсилається.</li>
+          <li>Назва з YouTube, Vimeo чи Spotify — заглушка.</li>
+        </ul>
+        <p>Резервна копія справжня: файл збережеться, і з нього можна відновити дошку.</p>
+        <p class="home"><a href="../index.html">На сайт HobbyBoard</a></p>
+      </div>
+    </details>
+  </aside>
+
+  <p id="outside" role="status" hidden></p>
+  <input type="file" id="file" accept=".json,application/json" hidden>
+</body>
+</html>
