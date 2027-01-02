@@ -1,5 +1,5 @@
 /* Рамка і каркас вайрфреймів HobbyBoard. Правила — _conventions.md.
-   Лише сірий, системний шрифт, без тіней та іконок.
+   Лише сірий, системний шрифт, без тіней та іконок. Виняток — знак оклику в помилках.
    Каркас продукту — тільки всередині .device, щоб не зачепити навігатор репо (.hbnav). */
 
 :root {
@@ -433,6 +433,11 @@ body {
   font-weight: 700;
 }
 
+/* Посилання не відкрилось: рядок просто під ним */
+.device .card section > p[role="alert"] {
+  font-size: 14px;
+}
+
 .device .tags {
   display: flex;
   flex-wrap: wrap;
@@ -553,11 +558,50 @@ body {
   font-weight: 700;
 }
 
+/* Помилка: знак оклику перед заголовком, текст темний, поле в товстішій рамці.
+   Запитання (.ask) теж має role="alert", але помилкою не є */
+.device [role="alert"] strong {
+  color: var(--w-ink);
+}
+
+.device [role="alert"]:not(.ask) strong::before {
+  content: "!";
+  content: "!" / "";
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--w-ink);
+  color: var(--w-paper);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.device [aria-invalid="true"] {
+  border: 2px solid var(--w-ink);
+}
+
 /* Повідомлення на Дошці */
 .device .message {
   margin-bottom: 12px;
   padding: 12px;
   border: 1px solid var(--w-ink);
+}
+
+/* Вибране на Дошці: назва веде на картку, під нею дії */
+.device .message.picked > a {
+  place-items: center start;
+  padding: 0;
+  border: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.device .picked > .actions {
+  margin: 0;
 }
 
 /* Заглушки завантаження */
@@ -674,7 +718,7 @@ body {
   color: var(--w-mute);
 }
 
-/* Власна панель Дії: рівні кнопки, головна праворуч */
+/* Власна панель Дії: рівні кнопки, головна праворуч. Якщо за нею в розмітці є сховані — клас main */
 .device > footer > ul {
   grid-template-columns: none;
   grid-auto-flow: column;
@@ -683,18 +727,18 @@ body {
   padding: 6px 12px;
 }
 
-.device > footer > ul > li > a {
+.device > footer > ul > li > :is(a, button) {
   min-height: 44px;
   border: 1px solid var(--w-ink);
   font-weight: 700;
 }
 
-.device > footer > ul > li:last-child > a:not([aria-disabled="true"]) {
+.device > footer > ul > li:is(:last-child, .main) > a:not([aria-disabled="true"]) {
   background: var(--w-ink);
   color: var(--w-paper);
 }
 
-/* Редагування: повідомлення про збій над кнопкою збереження */
+/* Запис і Редагування: повідомлення про збій над кнопкою збереження */
 .device > footer > div[role="alert"] {
   padding: 12px 16px 6px;
   text-align: center;
@@ -743,6 +787,13 @@ body {
 .device .drawer > header > button {
   padding: 0;
   border: 0;
+}
+
+.device .drawer > h3 {
+  margin: 16px 0 4px;
+  padding: 0 12px;
+  color: var(--w-mute);
+  font-size: 14px;
 }
 
 .device .drawer > .actions {
@@ -844,6 +895,16 @@ html:has(.drawer:popover-open) {
 .device:has(#leave:target) [data-without~="leave"],
 .device:has(#delete:target) [data-without~="delete"],
 .device:not(:has(#delete:target)) [data-with="delete"],
+.device:not(:has(.view:target)) [data-with="view"],
+.device:not(:has(#picked:target)) [data-with="picked"],
+.device:has(#picked:target) [data-without~="picked"],
+.device:not(:has(#known:target)) [data-with="known"],
+.device:not(:has(#try:target)) [data-with="try"],
+.device:not(:has(#mail:target)) [data-with="mail"],
+.device:not(:has(#code:target)) [data-with="code"],
+.device:not(:has(#check:target)) [data-with="check"],
+.device:has(#known:target) [data-without~="known"],
+.device:has(#try:target) [data-without~="try"],
 .device:not(:has(#title:target)) [data-with="title"],
 .device:not(:has(#photo:target)) [data-with="photo"],
 .device:has(#photo:target) [data-without~="photo"],

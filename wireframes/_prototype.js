@@ -25,7 +25,7 @@
   };
 
   // ---------- Дані: набір прикладів з _conventions.md, §5 ----------
-  const emptyDb = () => ({ actions: [], variants: [], tags: [], list: "try", account: null, shown: {} });
+  const emptyDb = () => ({ actions: [], variants: [], tags: [], list: "try", account: null, shown: {}, picked: null });
 
   function seedDb() {
     const db = emptyDb();
@@ -94,7 +94,16 @@
     const all = activeOf(a), some = underTag(all);
     return some.length || pickedHere ? some : all;
   };
+  const GROUPS = { known: "Перевірене", try: "Хочу спробувати" };
   const inGroup = (g) => (g === "known" ? "у «Перевіреному»" : "у «Хочу спробувати»");
+  // Вибране: одна дія або варіант. Якщо воно вже не активне, рядка на Дошці немає
+  const pickedItem = () => {
+    const x = actionOf(db.picked) || variantOf(db.picked);
+    const a = x && x.actionId ? actionOf(x.actionId) : x;
+    return x && x.status === "active" && a && a.status === "active" ? x : null;
+  };
+  // Що логічно зробити з вибраним: разове — виконано, нове — сподобалось, решті нічого не треба
+  const nextStep = (x) => (x.type === "once" ? ["done", "Виконано"] : !x.actionId && x.group === "try" ? ["known", "Сподобалось"] : null);
   const byNewestDone = (a, b) => b.doneAt - a.doneAt;
   const doneItems = () => [
     ...db.actions.filter((a) => a.status === "done"),
@@ -115,13 +124,15 @@
     return picked;
   }
 
+  // «Звідки»: "" — усі дії, "g:known" чи "g:try" — одна група, інакше — id дії
+  const sourceGroup = (e) => (/^g:/.test(e.source || "") ? e.source.slice(2) : "");
   function ideaPool(e) {
-    const a = e.source && actionOf(e.source);
-    return a ? visibleOf(a, e.pickedHere) : underTag(board());
+    const a = actionOf(e.source), g = sourceGroup(e);
+    return a ? visibleOf(a, e.pickedHere) : underTag(board().filter((x) => !g || x.group === g));
   }
   function collectIdeas(e) {
     const pool = ideaPool(e);
-    if (e.source) return pickThree(pool.map((v) => v.id), e.source).map((id) => ({ variant: id }));
+    if (actionOf(e.source)) return pickThree(pool.map((v) => v.id), e.source).map((id) => ({ variant: id }));
     return pickThree(pool.map((a) => a.id), "*").map((id) => {
       const inside = visibleOf(actionOf(id));
       return inside.length ? { variant: pickOne(inside, id) } : { action: id };
@@ -176,12 +187,13 @@
 
   // «Повернути» одразу після дії: каталог стає точно таким, як був
   function undoable(text, change, restored) {
-    const before = copy([db.actions, db.variants, db.tags]);
+    const before = copy([db.actions, db.variants, db.tags, db.picked]);
     change();
+    if (!pickedItem()) db.picked = null;
     return {
       text,
       undo: () => inBackground("Повертаємо…", () => {
-        [db.actions, db.variants, db.tags] = before;
+        [db.actions, db.variants, db.tags, db.picked] = before;
         return { text: restored() };
       }, "Не вдалося повернути"),
     };
@@ -228,6 +240,20 @@
     </ul></nav></footer>`;
   }
 
+  // Головна кнопка картки: «Вибрати», а для вже вибраного — наступний крок
+  function pickButton(x, off) {
+    if (pickedItem() !== x) return link("pick", "Вибрати", { off });
+    const next = nextStep(x);
+    return next ? link("finish", next[1], { off }) : link("unpick", "Прибрати вибір", { off });
+  }
+  const pickError = (x) => state("alert", strong("Не вдалося зберегти вибір"), p(`${q(x.name)} лишається на місці.`), link("pick", "Спробувати ще раз"));
+  function pickedRow() {
+    const x = pickedItem(), next = x && nextStep(x);
+    if (!x) return "";
+    return `<section class="message picked" aria-label="Вибране">${link(x.actionId ? "open-variant" : "open-action", `Вибрано: ${q(x.name)}`, { "data-id": x.id })}
+      <div class="actions">${next ? link("finish", next[1]) : ""}${next && next[0] === "known" ? link("finish", "В архів", { "data-to": "archive" }) : ""}${link("unpick", "Прибрати")}</div></section>`;
+  }
+
   const actionCard = (a) => {
     const n = activeOf(a).length;
     return `<li><article>${link("open-action", `<h2>${h(a.name)}</h2>${n ? p(count(n)) : ""}`, { "data-id": a.id })}</article></li>`;
@@ -238,9 +264,8 @@
     let out = "";
     if (x.note) out += section("Нотатка", p(h(x.note)));
     if (x.link) {
-      out += section("Посилання", e.linkError
-        ? p(h(shortLink(x.link))) + state("alert", strong("Посилання не відкрилось"), p("Немає інтернету. Решта картки доступна і без нього."), link("open-link", "Спробувати ще раз"))
-        : link("open-link", h(shortLink(x.link)), { off: !!e.pending }));
+      out += section("Посилання", link("open-link", h(shortLink(x.link)), { off: !!e.pending }) +
+        (e.linkError ? '<p role="alert"><strong>Немає інтернету, посилання не відкрилось</strong></p>' : ""));
     }
     if (x.place) out += section("Локація", p(h(x.place)));
     if (x.photos) out += section("Фото", photos(x.photos));
@@ -270,25 +295,28 @@
       const tab = (g, label) => `<label id="tab-${g}"><input type="radio" name="group" id="list-${g}" value="${g}"${db.list === g ? " checked" : ""}${e.error ? " disabled" : ""}>${label}</label>`;
       const ready = !busy && !e.error;
       return header("", "Дошка", ready ? tagFilter() : "") +
-        `<main>${ready && !ui.message ? installHint(all.length) : ""}${busy ? "" : message()}
+        `<main>${ready && !ui.message ? installHint(all.length) : ""}${busy ? "" : message()}${ready ? pickedRow() : ""}
         <div class="groups"><div class="tabs" role="radiogroup" aria-label="Список дій">${tab("known", "Перевірене")}${tab("try", "Хочу спробувати")}</div>
         <section aria-labelledby="tab-known">${list("known")}</section><section aria-labelledby="tab-try">${list("try")}</section>${below}</div></main>` + tabbar();
     },
 
     random(e) {
-      const pool = ideaPool(e), source = actionOf(e.source);
+      const pool = ideaPool(e), source = actionOf(e.source), group = sourceGroup(e);
       const fromAction = nav.length > 1 && nav[nav.length - 2].screen === "action";
       const noneAtAll = !board().length;
-      const aside = noneAtAll ? "" : `<aside aria-label="Звідки ідеї та увімкнений тег">${button("drawer", `Звідки: ${source ? h(source.name) : "усі дії"}`, { "data-name": "source" })}${tagChip(true)}</aside>`;
+      const aside = noneAtAll ? "" : `<aside aria-label="Звідки ідеї та увімкнений тег">${button("drawer", `Звідки: ${source ? h(source.name) : GROUPS[group] || "усі дії"}`, { "data-name": "source" })}${tagChip(true)}</aside>`;
       let body;
       if (e.pending || !(e.ideas || e.error)) body = `<ul aria-hidden="true">${'<li><span class="stub"></span></li>'.repeat(3)}</ul>` + state("status", p("Збираємо ідеї…"));
       else if (e.error) body = state("alert", strong("Не вдалося зібрати ідеї"), link("retry", "Спробувати ще раз"));
       else if (noneAtAll) body = state("status", p("Дій ще немає, вибирати нема з чого."), link("capture", "Записати"));
-      else if (!pool.length) body = state("status", p(`З тегом ${q(tagOf(ui.tag).name)} ${source ? "варіантів" : "дій"} немає.`), link("tag-off", "Зняти тег"));
+      else if (!pool.length) body = state("status", p(`З тегом ${q(tagOf(ui.tag).name)} ${source ? "варіантів" : group ? `${inGroup(group)} дій` : "дій"} немає.`), link("tag-off", "Зняти тег"));
       else body = `<ul>${e.ideas.map(({ action, variant }) => {
         const x = action ? actionOf(action) : variantOf(variant);
         if (!x || x.status !== "active") return "";
-        return `<li><article>${link(action ? "open-action" : "open-variant", `<h2>${h(x.name)}</h2>${variant && !source ? p(`з ${q(actionOf(x.actionId).name)}`) : ""}`, { "data-id": x.id })}</article></li>`;
+        const a = action ? x : actionOf(x.actionId);
+        // Група й дія — лише те, чого ще не каже «Звідки»
+        const where = source ? "" : [variant && `з ${q(a.name)}`, !group && GROUPS[a.group]].filter(Boolean).join(" · ");
+        return `<li><article>${link(action ? "open-action" : "open-variant", `<h2>${h(x.name)}</h2>${where ? p(where) : ""}`, { "data-id": x.id })}</article></li>`;
       }).join("")}</ul>`;
       const more = e.ideas && !e.pending && !e.error && pool.length > 3;
       return header(fromAction ? backLink() : "", "Навмання") +
@@ -312,11 +340,11 @@
       const main = empty
         ? state("status", p(`З тегом ${q(tagOf(ui.tag).name)} варіантів немає.`), link("tag-off", "Зняти тег"))
         : `${rows}<article class="card"><p>${a.type === "once" ? "Одноразова" : "Багаторазова"}, ${inGroup(a.group)}</p>${details(e, a)}</article>
-          ${e.error ? state("alert", strong("Не вдалося перенести"), p(`Дія ${q(a.name)} лишилась ${inGroup(a.group)}.`), link("retry", "Спробувати ще раз")) : ""}
+          ${e.error === "pick" ? pickError(a) : e.error ? state("alert", strong("Не вдалося перенести"), p(`Дія ${q(a.name)} лишилась ${inGroup(a.group)}.`), link("retry", "Спробувати ще раз")) : ""}
           <div class="actions">${off ? `<div class="save wide"><p role="status">${PENDING[e.pending]}</p></div>` : ""}
             ${off ? "<button type=\"button\" disabled>Редагувати</button>" : link("edit", "Редагувати")}${button("drawer", "Перемістити", { "data-name": "move", disabled: off })}</div>`;
       return header(backLink(), h(a.name), all.length ? tagFilter() : "") + `<main>${message()}${main}</main>
-        <footer><ul aria-label="Панель дії">${shown.length > 3 ? `<li>${link("random-here", "Навмання", { off })}</li>` : ""}<li>${link("add-variant", "Додати варіант", { off })}</li></ul></footer>`;
+        <footer><ul aria-label="Панель дії">${shown.length > 3 ? `<li>${link("random-here", "Навмання", { off })}</li>` : ""}<li>${link("add-variant", "Додати варіант", { off })}</li>${all.length ? "" : `<li>${pickButton(a, off)}</li>`}</ul></footer>`;
     },
 
     variant(e) {
@@ -325,26 +353,30 @@
       const act = (name, label) => (off ? `<button type="button" disabled>${label}</button>` : link(name, label));
       return header(backLink(), h(v.name)) + `<main>${message()}<article class="card">${details(e, v)}</article>
         ${off ? state("status", p(PENDING[e.pending])) : ""}
-        ${e.error ? state("alert", strong("Не вдалося перенести варіант"), p(`${q(v.name)} лишається на місці.`), link("retry", "Спробувати ще раз")) : ""}
-        <div class="actions">${v.type === "once" ? act("variant-done", "Виконано") : ""}${act("variant-remove", "Прибрати з дії")}${act("edit", "Редагувати")}</div>
-        ${a.sections.length ? `<div class="actions stack">${button("drawer", "Перемістити в розділ", { "data-name": "section-move", disabled: off })}</div>` : ""}</main>`;
+        ${e.error === "pick" ? pickError(v) : e.error ? state("alert", strong("Не вдалося перенести варіант"), p(`${q(v.name)} лишається на місці.`), link("retry", "Спробувати ще раз")) : ""}
+        <div class="actions">${act("variant-remove", "Прибрати з дії")}${act("edit", "Редагувати")}${v.type === "once" && pickedItem() !== v ? act("variant-done", "Виконано") : ""}</div>
+        ${a.sections.length ? `<div class="actions stack">${button("drawer", "Перемістити в розділ", { "data-name": "section-move", disabled: off })}</div>` : ""}</main>
+        <footer><ul aria-label="Панель варіанта"><li>${pickButton(v, off)}</li></ul></footer>`;
     },
 
     capture(e) {
       const d = e.draft, off = e.pending === "save", a = actionOf(e.actionId);
       const bad = e.invalid ? ' aria-invalid="true"' : "";
-      let under = link("save", "Зберегти");
-      if (off) under = '<p role="status">Зберігаємо…</p>';
-      else if (e.error) under = `<div role="alert">${strong("Не вдалося зберегти")}${p("На телефоні закінчилось місце. Текст лишився в полях.")}</div>${link("save", "Спробувати ще раз")}${button("copy-text", "Скопіювати текст")}`;
+      let problem = "", under = [link("save", "Зберегти")];
+      if (off) under = ['<p role="status">Зберігаємо…</p>'];
+      else if (e.error) {
+        problem = `<div role="alert">${strong("На телефоні немає вільного місця")}${p("Запис не зберігся, але введене лишилось у полях. Звільни трохи місця й спробуй ще раз.")}</div>`;
+        under = [button("copy-text", "Скопіювати текст"), link("save", "Спробувати ще раз")];
+      }
       const title = e.title === "load" ? '<p role="status">Підтягуємо назву…</p>' : "";
       const titleError = e.title === "error" ? `<div role="alert">${strong("Не вдалося отримати назву")}${p("Посилання збережеться і без неї.")}</div>` : "";
       return header(link("capture-cancel", "Скасувати", { off }), "Запис") + `<main><form>
         ${a ? `<h2>Новий варіант для ${q(a.name)}</h2>` : ""}
         <div class="fields"><p>Досить назви або посилання.</p>${field("name", "Назва", d, off, bad)}${title}${field("link", "Посилання", d, off, bad + ' inputmode="url" autocapitalize="off"')}${titleError}
           ${e.invalid ? '<p role="alert"><strong>Додай назву або посилання</strong></p>' : ""}</div>
-        <div class="save">${under}</div>
         <section class="fields"><h2>За бажанням</h2>${area("note", "Нотатка", d, off)}${field("place", "Локація", d, off)}${photoField(e, "photos", off)}${tagField(d, off)}</section>
-      </form></main>`;
+      </form></main>
+        <footer>${problem}<ul aria-label="Збереження">${under.map((x) => `<li>${x}</li>`).join("")}</ul></footer>`;
     },
 
     edit(e) {
@@ -411,7 +443,7 @@
       if (off) into += wide('<button type="button" disabled>Вибрати файл</button>') + (importing ? state("status", p("Відновлюємо дошку… Вийти можна буде, щойно закінчимо.")) : e.pending === "check" ? state("status", p("Перевіряємо файл…")) : "");
       else if (e.error === "check") into += state("alert", strong("Цей файл не підійшов"), p("На дошці нічого не змінилось. Потрібен файл, збережений у HobbyBoard."), pickFile("Вибрати інший файл"));
       else if (e.error === "import") into += state("alert", strong("Не вдалося відновити дошку"), p("Дошка лишилась, як була."), link("retry", "Спробувати ще раз"));
-      else if (e.found) into = `<div class="message" role="alert">${strong("Файл замінить усе, що зараз на дошці")}${db.account ? p("Дошка заміниться і в акаунті, і на інших твоїх пристроях.") : ""}${link("export", "Спершу зберегти копію")}${link("import", "Замінити")}${link("import-cancel", "Скасувати")}</div>`;
+      else if (e.found) into = `<div class="message ask" role="alert">${strong("Файл замінить усе, що зараз на дошці")}${db.account ? p("Дошка заміниться і в акаунті, і на інших твоїх пристроях.") : ""}${link("export", "Спершу зберегти копію")}${link("import", "Замінити")}${link("import-cancel", "Скасувати")}</div>`;
       else into += wide(pickFile("Вибрати файл"));
       return header(backLink(importing), "Резервна копія") + `<main class="blocks">${message()}<section><h2>Зберегти копію</h2>${out}</section><section><h2>Відновити з копії</h2>${into}</section>
         <section id="privacy"><h2>Приватність</h2>${p("Дошка зберігається на цьому пристрої. Без акаунта вона нікуди не надсилається. Якщо з телефоном щось станеться, зібране лишиться тільки в копії.")}
@@ -427,14 +459,17 @@
         check: ["Не вдалося перевірити код", "Перевір інтернет. Код лишився в полі."],
       }[e.error];
       const error = ERR ? `<div role="alert">${strong(ERR[0])}${p(ERR[1])}</div>` : "";
-      const form = e.stage === "code"
+      const isCode = e.stage === "code";
+      const main = off ? `<p role="status">${e.pending === "send" ? "Надсилаємо код…" : "Перевіряємо код…"}</p>`
+        : isCode ? link("check-code", e.error === "check" ? "Спробувати ще раз" : "Увійти")
+        : link("send-code", e.error === "send" ? "Спробувати ще раз" : "Надіслати код");
+      const form = isCode
         ? `<div class="fields"><p role="status">Код надіслано на ${h(e.mail)}. Якщо листа немає, перевір спам.</p><label for="code">Код з листа</label>
             <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" value="${h(e.code)}" data-entry="code"${off ? " readonly" : ""}>${error}</div>
-          <div class="save">${off ? `<p role="status">${e.pending === "send" ? "Надсилаємо код…" : "Перевіряємо код…"}</p>` : link("check-code", e.error === "check" ? "Спробувати ще раз" : "Увійти")}</div>
           ${off ? "" : `<div class="actions stack">${link("send-code", "Надіслати новий код")}${link("change-mail", "Змінити пошту")}</div>`}`
-        : `<div class="fields"><label for="mail">Пошта</label><input id="mail" type="email" autocomplete="email" value="${h(e.mail)}" data-entry="mail"${off ? " readonly" : ""}>${error}</div>
-          <div class="save">${off ? '<p role="status">Надсилаємо код…</p>' : link("send-code", e.error === "send" ? "Спробувати ще раз" : "Надіслати код")}</div>`;
-      return header(backLink(), "Вхід") + `<main>${message()}<p class="lead">Акаунт необов'язковий. З ним дошка є ще й на іншому твоєму пристрої. На нашому сервері зберігатимуться пошта й усе, що на дошці. Якщо в акаунті вже є дошка, вони об'єднаються.</p><form>${form}</form></main>` + tabbar();
+        : `<div class="fields"><label for="mail">Пошта</label><input id="mail" type="email" autocomplete="email" value="${h(e.mail)}" data-entry="mail"${off ? " readonly" : ""}>${error}</div>`;
+      return header(backLink(), "Вхід") + `<main>${message()}<p class="lead">Акаунт необов'язковий. З ним дошка є ще й на іншому твоєму пристрої. На нашому сервері зберігатимуться пошта й усе, що на дошці. Якщо в акаунті вже є дошка, вони об'єднаються.</p><form>${form}</form></main>
+        <footer><ul aria-label="Вхід"><li>${main}</li></ul></footer>`;
     },
 
     account(e) {
@@ -446,11 +481,11 @@
       else if (!db.account.synced) sync = state("alert", strong("Не вдалося синхронізувати"), p("Усе є на цьому пристрої. Коли з'явиться інтернет, спробуємо ще раз самі."), link("sync", "Спробувати ще раз"));
       else if (e.fresh) sync = `<div class="message" role="status">${strong("Дошку збережено в акаунті")}${p("Вона є і на цьому пристрої, і на сервері.")}</div>`;
       const leave = e.ask === "leave"
-        ? `<div class="message" role="alert">${strong("Вийти з акаунта?")}${p("Дошка лишиться на цьому пристрої. Нові зміни більше не потраплятимуть в акаунт.")}${link("sign-out", "Вийти")}${link("account-ask", "Скасувати")}</div>`
+        ? `<div class="message ask" role="alert">${strong("Вийти з акаунта?")}${p("Дошка лишиться на цьому пристрої. Нові зміни більше не потраплятимуть в акаунт.")}${link("sign-out", "Вийти")}${link("account-ask", "Скасувати")}</div>`
         : p("Дошка лишиться на цьому пристрої.") + act("leave", "Вийти");
       const GONE = "Пошта й дошка зникнуть з нашого сервера. На цьому пристрої дошка лишиться.";
       let del = p(GONE);
-      if (e.ask === "delete") del = `<div class="message" role="alert">${strong("Видалити акаунт назавжди?")}${p(GONE)}${link("account-delete", "Видалити акаунт")}${link("account-ask", "Скасувати")}</div>`;
+      if (e.ask === "delete") del = `<div class="message ask" role="alert">${strong("Видалити акаунт назавжди?")}${p(GONE)}${link("account-delete", "Видалити акаунт")}${link("account-ask", "Скасувати")}</div>`;
       else if (e.error === "delete") del += state("alert", strong("Не вдалося видалити акаунт"), p("Нічого не змінилось. Перевір інтернет."), link("account-delete", "Спробувати ще раз"));
       else del += act("delete", "Видалити акаунт") + (e.pending === "delete" ? state("status", p("Видаляємо акаунт…")) : "");
       return header(backLink(), "Акаунт") + `<main class="blocks">${message()}<section><h2>Пошта</h2>${p(h(db.account.mail))}</section><section><h2>Синхронізація</h2>${sync}</section>
@@ -497,13 +532,15 @@
   const drawers = {
     tags: () => ["Теги", `<ul class="chips">${db.tags.map((t) => `<li>${link(ui.tag === t.id ? "tag-off" : "tag-on", h(t.name), { "data-id": t.id, "aria-current": ui.tag === t.id && "true" })}</li>`).join("")}</ul>`],
     more: () => {
-      const s = top().screen === "login" ? "account" : top().screen;
+      const s = top().screen;
       return ["Ще", `<ul class="menu">${MORE.map(([id, label]) => `<li>${link("more", label, { "data-id": id, "aria-current": s === id && "page" })}</li>`).join("")}</ul>`];
     },
     source: () => {
       const now = top().source || "";
-      return ["Звідки брати ідеї", `<ul class="menu">${[{ id: "", name: "усі дії" }, ...board().filter((a) => activeOf(a).length)]
-        .map((a) => `<li>${link("source", h(a.name), { "data-id": a.id, "aria-current": now === a.id && "true" })}</li>`).join("")}</ul>`];
+      const menu = (list) => `<ul class="menu">${list.map((a) => `<li>${link("source", h(a.name), { "data-id": a.id, "aria-current": now === a.id && "true" })}</li>`).join("")}</ul>`;
+      const groups = Object.keys(GROUPS).filter((g) => board().some((a) => a.group === g)).map((g) => ({ id: `g:${g}`, name: GROUPS[g] }));
+      const own = board().filter((a) => activeOf(a).length);
+      return ["Звідки брати ідеї", menu([{ id: "", name: "усі дії" }, ...groups]) + (own.length ? `<h3>Лише одна дія</h3>${menu(own)}` : "")];
     },
     move: () => {
       const a = actionOf(top().id), rows = [];
@@ -517,7 +554,7 @@
       if (a.type === "once") rows.push(link("move", "Виконано", { "data-to": "done" }));
       if (a.type === "multi" && a.group === "try") rows.push(link("move", "Сподобалось", { "data-to": "known" }));
       if (a.group === "known") rows.push(link("move", "Повернути в «хочу спробувати»", { "data-to": "try" }));
-      rows.push(link("move", "Виключити зі списку", { "data-to": "archive" }));
+      rows.push(link("move", "В архів", { "data-to": "archive" }));
       return ["Перемістити", `<ul class="menu">${rows.map((r) => `<li>${r}</li>`).join("")}</ul>`];
     },
     "section-move": () => {
@@ -617,6 +654,20 @@
     if (e.screen === "random") reloadIdeas(e);
   }
 
+  // Перенесення дії й завершення варіанта: однакові з картки й з рядка «Вибрано»
+  function moveAction(a, to) {
+    const from = a.group;
+    return undoable(
+      { done: `«${a.name}» тепер у «Виконано».`, archive: `«${a.name}» тепер в архіві.`, known: `«${a.name}» тепер у «Перевіреному».`, try: `«${a.name}» тепер у «Хочу спробувати».` }[to],
+      () => {
+        if (to === "done") { a.status = "done"; a.doneAt = Date.now(); }
+        else if (to === "archive") a.status = "archived";
+        else { a.group = to; toFront(db.actions, a); if (to === "known" && db.picked === a.id) db.picked = null; }
+      },
+      () => { db.list = from; return `«${a.name}» знову ${inGroup(from).replace("у «П", "в «П")}.`; });
+  }
+  const finishVariant = (v) => undoable(`«${v.name}» тепер у «Виконано».`, () => { v.status = "done"; v.doneAt = Date.now(); }, () => `«${v.name}» знову в «${actionOf(v.actionId).name}».`);
+
   const acts = {
     back, retry: () => top().retry(),
     drawer: (d) => {
@@ -664,16 +715,9 @@
       else outside(`Поза застосунком: тут відкрився б сайт ${shortLink(x.link)}`);
     },
     move: ({ to }) => {
-      const e = top(), a = actionOf(e.id), from = a.group;
+      const e = top(), a = actionOf(e.id);
       run(e, to, {
-        commit: () => undoable(
-          { done: `«${a.name}» тепер у «Виконано».`, archive: `«${a.name}» тепер в архіві.`, known: `«${a.name}» тепер у «Перевіреному».`, try: `«${a.name}» тепер у «Хочу спробувати».` }[to],
-          () => {
-            if (to === "done") { a.status = "done"; a.doneAt = Date.now(); }
-            else if (to === "archive") a.status = "archived";
-            else { a.group = to; toFront(db.actions, a); }
-          },
-          () => { db.list = from; return `«${a.name}» знову ${inGroup(from).replace("у «П", "в «П")}.`; }),
+        commit: () => moveAction(a, to),
         leave: () => (to === "known" || to === "try" ? showOnBoard(a) : toBoard()),
       });
     },
@@ -688,9 +732,29 @@
         leave: () => showOnBoard(target),
       });
     },
+    // Вибір: одразу на Дошку, вибране завжди одне
+    pick: () => {
+      const e = top();
+      ui.message = null;
+      if (takeFail()) { e.error = "pick"; return; }
+      e.error = null;
+      db.picked = e.id;
+      toBoard();
+    },
+    unpick: () => { db.picked = null; ui.message = null; },
+    finish: (d) => {
+      const x = pickedItem(), to = d.to || nextStep(x)[0];
+      if (top().screen !== "board") { if (x.actionId) acts["variant-done"](); else acts.move({ to }); return; }
+      inBackground({ done: "Переносимо у «Виконано»…", known: "Переносимо в «перевірене»…", archive: "Переносимо в архів…" }[to], () => {
+        if (x.actionId) return finishVariant(x);
+        const done = moveAction(x, to);
+        if (to === "known" && top().screen === "board") showOnBoard(x);
+        return done;
+      });
+    },
     "variant-done": () => {
       const e = top(), v = variantOf(e.id);
-      run(e, "done", { leave: toBoard, commit: () => undoable(`«${v.name}» тепер у «Виконано».`, () => { v.status = "done"; v.doneAt = Date.now(); }, () => `«${v.name}» знову в «${actionOf(v.actionId).name}».`) });
+      run(e, "done", { leave: toBoard, commit: () => finishVariant(v) });
     },
     "variant-remove": () => {
       const e = top(), v = variantOf(e.id), name = actionOf(v.actionId).name;
@@ -887,7 +951,7 @@
     const data = e.found;
     run(e, "import", {
       commit: () => {
-        Object.assign(db, { actions: data.actions, variants: data.variants, tags: data.tags, shown: {} });
+        Object.assign(db, { actions: data.actions, variants: data.variants, tags: data.tags, shown: {}, picked: null });
         ui.tag = null;
         return { text: "Каталог відновлено з копії." };
       },
@@ -911,7 +975,8 @@
     if (ev.key !== "Enter" || !ev.target.matches("input[type=text], input[type=email]")) return;
     // «Готово» на клавіатурі телефона — те саме, що головна кнопка форми
     const scope = ev.target.closest(".drawer") || ev.target.closest("form") || device;
-    const main = scope.querySelector(".drawer .actions [data-act], .save [data-act], [data-act=tag-rename]");
+    const main = scope.querySelector(".drawer .actions [data-act], .save [data-act], [data-act=tag-rename]") ||
+      (ev.target.closest("main form") && device.querySelector("footer > ul > li:last-child [data-act]"));
     ev.preventDefault();
     if (main) main.click();
   });

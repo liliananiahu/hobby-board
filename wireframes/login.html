@@ -45,41 +45,14 @@
           <label for="mail">Пошта</label>
           <input id="mail" type="email" autocomplete="email">
         </div>
-
-        <div class="save" data-zone="4">
-          <a href="login-loading.html">Надіслати код</a>
-        </div>
       </form>
     </main>
 
-    <footer data-zone="5">
-      <nav aria-label="Головна навігація">
-        <ul>
-          <li><a href="board.html">Дошка</a></li>
-          <li><a href="random.html">Навмання</a></li>
-          <li>
-            <button type="button" popovertarget="drawer-more" aria-current="true">Ще</button>
-          </li>
-          <li><a href="capture.html">Записати</a></li>
-        </ul>
-      </nav>
-    </footer>
-
-    <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
-    <div popover id="drawer-more" class="drawer" role="dialog" aria-labelledby="drawer-more-title">
-      <header>
-        <h2 id="drawer-more-title">Ще</h2>
-        <button type="button" popovertarget="drawer-more" popovertargetaction="hide">Закрити</button>
-      </header>
-      <ul class="menu">
-        <li><a href="done.html">Виконано</a></li>
-        <li><a href="archive.html">Архів</a></li>
-        <li><a href="tags.html">Теги</a></li>
-        <li><a href="backup.html">Резервна копія</a></li>
-        <li><a href="login.html" aria-current="page">Акаунт</a></li>
-        <li><a href="backup.html#privacy">Приватність</a></li>
+    <footer data-zone="4">
+      <ul aria-label="Вхід">
+        <li><a href="login-loading.html">Надіслати код</a></li>
       </ul>
-    </div>
+    </footer>
   </div>
 
   <!-- Підписи для читача вайрфрейму, не частина продукту -->
@@ -89,15 +62,14 @@
       <li><strong>Шапка</strong> «Назад» повертає на екран, з якого відкрили меню «Ще». У вайрфреймі веде на Дошку.</li>
       <li><strong>Пояснення</strong> Що дає акаунт, що потрапить на сервер і що дошки об'єднаються, ще до введення пошти. На чужому телефоні це вбереже від змішаних каталогів. Дії немає.</li>
       <li><strong>Пошта</strong> Єдине поле.</li>
-      <li><strong>Надіслати код</strong> Головна дія екрана. Новий акаунт і вхід в наявний — той самий шлях.</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Ще.</li>
+      <li><strong>Надіслати код</strong> Головна дія екрана, закріплена внизу (рішення PM 02.01.2027). Меню тут немає, вихід — «Назад». Новий акаунт і вхід в наявний — той самий шлях.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
         <li>«Надіслати код»: <a href="login-loading.html">Вхід · завантаження</a></li>
         <li>Пошта не схожа на адресу: <a href="login-error.html#mail">Вхід · помилка</a></li>
-        <li>«Назад» або «Дошка»: <a href="board.html">Дошка</a>, усе працює й без акаунта.</li>
+        <li>«Назад»: <a href="board.html">Дошка</a>, усе працює й без акаунта.</li>
         <li>Якщо вхід уже виконано, пункт «Акаунт» відкриває <a href="account.html">Акаунт</a>. У вайрфреймі меню «Ще» веде сюди.</li>
       </ul>
     </nav>

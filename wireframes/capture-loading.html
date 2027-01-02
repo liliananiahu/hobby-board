@@ -48,11 +48,7 @@
           <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…" readonly>
         </div>
 
-        <div class="save" data-zone="3">
-          <p role="status">Зберігаємо…</p>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="more">
+        <section class="fields" data-zone="3" aria-labelledby="more">
           <h2 id="more">За бажанням</h2>
           <label for="note">Нотатка</label>
           <textarea id="note" rows="3" readonly></textarea>
@@ -81,11 +77,7 @@
           <input id="title-link" type="url" aria-describedby="title-enough" value="https://www.youtube.com/watch?v=…">
         </div>
 
-        <div class="save" data-zone="3">
-          <a href="capture-loading.html">Зберегти</a>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="title-more">
+        <section class="fields" data-zone="3" aria-labelledby="title-more">
           <h2 id="title-more">За бажанням</h2>
           <label for="title-note">Нотатка</label>
           <textarea id="title-note" rows="3"></textarea>
@@ -103,6 +95,13 @@
         </section>
       </form>
     </main>
+
+    <footer data-zone="4">
+      <ul aria-label="Збереження">
+        <li class="base"><p role="status">Зберігаємо…</p></li>
+        <li data-with="title"><a href="capture-loading.html">Зберегти</a></li>
+      </ul>
+    </footer>
 
     <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
     <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
@@ -126,8 +125,8 @@
     <ol>
       <li><strong>Шапка</strong> «Скасувати» на місці, але поки не натискається: запис уже зберігається.</li>
       <li><strong>Назва й посилання</strong> Введене видно, змінити його в цю мить не можна.</li>
-      <li><strong>Збереження</strong> На місці кнопки — короткий текст, що відбувається. Дії немає: стан минає сам.</li>
       <li><strong>За бажанням</strong> Без змін, поля тимчасово недоступні.</li>
+      <li><strong>Збереження</strong> На місці кнопки — короткий текст, що відбувається. Дії немає: стан минає сам.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>

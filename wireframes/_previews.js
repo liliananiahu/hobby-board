@@ -52,6 +52,8 @@ window.WIREFRAME_PREVIEWS = {
     { node: "Дія · тег «вдома»", page: "wireframes/action.html#tag-home" },
     { node: "Дія · тег «мало сил»", page: "wireframes/action.html#tag-tired" },
     { node: "Дія · фільтр нічого не лишив", page: "wireframes/action-empty.html#tag" },
+    { node: "Дошка · вибране вгорі", page: "wireframes/board.html#picked" },
+    { node: "Варіант · уже вибрано", page: "wireframes/variant.html#picked" },
     { node: "Варіант · у дії є розділи", page: "wireframes/variant.html#sections" },
     { node: "Варіант · переміщуємо в розділ", page: "wireframes/variant-loading.html#section" },
     { node: "Варіант · щойно переміщено в розділ", page: "wireframes/variant.html#moved" },

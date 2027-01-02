@@ -7,6 +7,7 @@
     тап по дії      → Дія (action.html)
     «Інші три»      → Навмання · завантаження
     «Дошка» в таб-барі → Дошка
+    «Звідки» → група → три ідеї лише з неї (#known, #try)
     «Звідки» → дія → три випадкові варіанти лише з неї (#cinema); туди ж веде «Навмання» з панелі Дії
 
   Персона: П1, вечір, втомлена, не знає, з якої дії почати. Що видно одразу (jtbd.md):
@@ -46,8 +47,8 @@
     <main>
       <!-- Увімкнено тег: random.html#tag-home, #tag-tired, #tag-kids -->
       <aside data-zone="2" aria-label="Звідки ідеї та увімкнений тег">
-        <!-- Джерело ідей: random.html#cinema, #walk, #reading, #games. -->
-        <button type="button" popovertarget="drawer-source">Звідки: <span data-without="cinema walk reading games">усі дії</span><span id="cinema" data-with="cinema">Кіно</span><span id="walk" data-with="walk">Прогулянка</span><span id="reading" data-with="reading">Читання</span><span id="games" data-with="games">Настільні ігри</span></button>
+        <!-- Джерело ідей: random.html#known, #try — група; #cinema, #walk, #reading, #games — одна дія. -->
+        <button type="button" popovertarget="drawer-source">Звідки: <span data-without="cinema walk reading games known try">усі дії</span><span id="known" data-with="known">Перевірене</span><span id="try" data-with="try">Хочу спробувати</span><span id="cinema" data-with="cinema">Кіно</span><span id="walk" data-with="walk">Прогулянка</span><span id="reading" data-with="reading">Читання</span><span id="games" data-with="games">Настільні ігри</span></button>
         <a id="tag-home" data-with="tag-home" href="random.html" aria-current="true" aria-label="вдома, зняти тег">вдома ×</a>
         <a id="tag-tired" data-with="tag-tired" href="random.html" aria-current="true" aria-label="мало сил, зняти тег">мало сил ×</a>
         <a id="tag-kids" data-with="tag-kids" href="random.html" aria-current="true" aria-label="з дітьми, зняти тег">з дітьми ×</a>
@@ -55,13 +56,19 @@
 
       <section class="trio" data-zone="3" aria-labelledby="subject">
         <ul>
-          <li data-without="cinema walk reading games" data-tags="home tired"><article><a href="variant.html"><h2>Амелі</h2><p>з «Кіно»</p></a></article></li>
-          <li data-with="tag-tired"><article><a href="variant.html"><h2>Місто</h2><p>з «Читання»</p></a></article></li>
-          <li data-without="cinema walk reading games" data-tags="home"><article><a href="action.html#card"><h2>Акварель</h2></a></article></li>
-          <li data-without="cinema walk reading games" data-tags=""><article><a href="action.html#card"><h2>Кераміка</h2></a></article></li>
-          <li data-with="tag-kids"><article><a href="variant.html"><h2>Ботанічний сад</h2><p>з «Прогулянка»</p></a></article></li>
-          <li data-with="tag-home"><article><a href="variant.html"><h2>Каркасон</h2><p>з «Настільні ігри»</p></a></article></li>
-          <li data-with="tag-kids"><article><a href="variant.html"><h2>Каркасон</h2><p>з «Настільні ігри»</p></a></article></li>
+          <li data-without="cinema walk reading games known try" data-tags="home tired"><article><a href="variant.html"><h2>Амелі</h2><p>з «Кіно» · Перевірене</p></a></article></li>
+          <li data-with="tag-tired"><article><a href="variant.html"><h2>Місто</h2><p>з «Читання» · Перевірене</p></a></article></li>
+          <li data-without="cinema walk reading games known try" data-tags="home"><article><a href="action.html#card"><h2>Акварель</h2><p>Перевірене</p></a></article></li>
+          <li data-without="cinema walk reading games known try" data-tags=""><article><a href="action.html#card"><h2>Кераміка</h2><p>Хочу спробувати</p></a></article></li>
+          <li data-with="tag-kids"><article><a href="variant.html"><h2>Ботанічний сад</h2><p>з «Прогулянка» · Перевірене</p></a></article></li>
+          <li data-with="tag-home"><article><a href="variant.html"><h2>Каркасон</h2><p>з «Настільні ігри» · Хочу спробувати</p></a></article></li>
+          <li data-with="tag-kids"><article><a href="variant.html"><h2>Каркасон</h2><p>з «Настільні ігри» · Хочу спробувати</p></a></article></li>
+          <li data-with="known"><article><a href="variant.html"><h2>Амелі</h2><p>з «Кіно»</p></a></article></li>
+          <li data-with="known"><article><a href="action.html#card"><h2>Акварель</h2></a></article></li>
+          <li data-with="known"><article><a href="variant.html"><h2>Ботанічний сад</h2><p>з «Прогулянка»</p></a></article></li>
+          <li data-with="try"><article><a href="action.html#card"><h2>Кераміка</h2></a></article></li>
+          <li data-with="try"><article><a href="variant.html"><h2>Каркасон</h2><p>з «Настільні ігри»</p></a></article></li>
+          <li data-with="try"><article><a href="action.html#card"><h2>Виставка в Мистецькому арсеналі</h2></a></article></li>
           <li data-with="cinema"><article><a href="variant.html"><h2>Мої думки тихі</h2></a></article></li>
           <li data-with="cinema"><article><a href="variant.html"><h2>Віднесені привидами</h2></a></article></li>
           <li data-with="cinema"><article><a href="variant.html"><h2>Амелі</h2></a></article></li>
@@ -100,7 +107,12 @@
         <button type="button" popovertarget="drawer-source" popovertargetaction="hide">Закрити</button>
       </header>
       <ul class="menu" aria-label="Звідки брати ідеї">
-        <li><button type="button" popovertarget="drawer-source" popovertargetaction="hide" data-without="cinema walk reading games" aria-current="true">усі дії</button><a href="#" data-with="cinema">усі дії</a><a href="#" data-with="walk">усі дії</a><a href="#" data-with="reading">усі дії</a><a href="#" data-with="games">усі дії</a></li>
+        <li><button type="button" popovertarget="drawer-source" popovertargetaction="hide" data-without="cinema walk reading games known try" aria-current="true">усі дії</button><a href="#" data-with="known">усі дії</a><a href="#" data-with="try">усі дії</a><a href="#" data-with="cinema">усі дії</a><a href="#" data-with="walk">усі дії</a><a href="#" data-with="reading">усі дії</a><a href="#" data-with="games">усі дії</a></li>
+        <li><a href="#known" data-without="known">Перевірене</a><a href="#known" data-with="known" aria-current="true">Перевірене</a></li>
+        <li><a href="#try" data-without="try">Хочу спробувати</a><a href="#try" data-with="try" aria-current="true">Хочу спробувати</a></li>
+      </ul>
+      <h3 id="drawer-source-one">Лише одна дія</h3>
+      <ul class="menu" aria-labelledby="drawer-source-one">
         <li><a href="#cinema" data-without="cinema">Кіно</a><a href="#cinema" data-with="cinema" aria-current="true">Кіно</a></li>
         <li><a href="#walk" data-without="walk">Прогулянка</a><a href="#walk" data-with="walk" aria-current="true">Прогулянка</a></li>
         <li><a href="#reading" data-without="reading">Читання</a><a href="#reading" data-with="reading" aria-current="true">Читання</a></li>
@@ -128,10 +140,10 @@
     <h2>Зони й головна дія кожної</h2>
     <ol>
       <li><strong>Шапка</strong> Назва екрана. «Назад» є, лише коли людина прийшла з Дії, і веде туди. З глобальної навігації його немає. У вайрфреймі він видний у всіх випадках з «Кіно».</li>
-      <li><strong>Звідки</strong> Необов'язковий вибір у <a href="random.html#drawer-source">дровері</a>: усі дії або одна. Тап одразу показує ідеї звідти. З глобальної навігації завжди «усі дії», і ідеї видно одразу. З Дії вже стоїть вона. У списку лише дії, які мають варіанти. Поруч увімкнений тег, якщо він є.</li>
-      <li><strong>Ідеї</strong> Головна дія екрана: тап по ідеї відкриває її картку, там вибір закінчується. Ідея — дія без варіантів або один варіант з дії, яка їх має, тоді під назвою видно, з якої. Усі три з різних дій, з обох груп, рівноцінні. Якщо вибрано одну дію, це три випадкові її варіанти. У вайрфреймі варіанти ведуть на один приклад, «Амелі», а дії — на «Акварель».</li>
+      <li><strong>Звідки</strong> Необов'язковий вибір у <a href="random.html#drawer-source">дровері</a>: усі дії, одна з груп («Перевірене» чи «Хочу спробувати») або одна дія. Тап одразу показує ідеї звідти. З глобальної навігації завжди «усі дії», і ідеї видно одразу. З Дії вже стоїть вона. У списку лише групи, у яких є дії, і лише дії, які мають варіанти. Поруч увімкнений тег, якщо він є.</li>
+      <li><strong>Ідеї</strong> Головна дія екрана: тап по ідеї відкриває її картку, там вибір закінчується. Ідея — дія без варіантів або один варіант з дії, яка їх має, тоді під назвою видно, з якої. Поруч — група: «Перевірене» чи «Хочу спробувати» (рішення PM 02.01.2027). Якщо «Звідки» вже звузило вибір до групи чи дії, групу на картках не повторюємо. Усі три з різних дій, з обох груп, рівноцінні. Якщо вибрано одну дію, це три випадкові її варіанти. У вайрфреймі варіанти ведуть на один приклад, «Амелі», а дії — на «Акварель».</li>
       <li><strong>Інші три</strong> Збирає три нові ідеї. Є, лише коли є з чого міняти: дій під тегом, а для однієї дії — її варіантів більше трьох. Інакше на екрані все, що є.</li>
-      <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання. Повторний тап повертає «усі дії», якщо вибрано одну. Якщо вже «усі дії», нічого не міняє: нові ідеї збирає лише «Інші три».</li>
+      <li><strong>Глобальна навігація</strong> Поточний розділ — Навмання. Повторний тап повертає «усі дії», якщо вибрано групу чи одну дію. Якщо вже «усі дії», нічого не міняє: нові ідеї збирає лише «Інші три».</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
@@ -146,6 +158,7 @@
     <nav aria-label="Інші випадки">
       <h2>Інші випадки</h2>
       <ul>
+        <li>Вибрано групу: <a href="random.html#known">«Перевірене»</a> або <a href="random.html#try">«Хочу спробувати»</a>. Ідеї так само з різних дій, але лише з неї.</li>
         <li>Вибрано одну дію: <a href="random.html#cinema">«Кіно»</a>, 5 варіантів, тому три й «Інші три». <a href="random.html#walk">«Прогулянка»</a>, <a href="random.html#reading">«Читання»</a> і <a href="random.html#games">«Настільні ігри»</a> мають три або менше, тому видно всі. Тег діє і тут. Разом з однією дією вайрфрейм його не показує.</li>
         <li>Увімкнено тег: ідеї лише з дій з ним. <a href="random.html#tag-home">«Вдома»</a> — 4 дії, тому три ідеї й «Інші три». <a href="random.html#tag-tired">«Мало сил»</a> і <a href="random.html#tag-kids">«з дітьми»</a> — по 2 дії, тому дві ідеї без «Інші три». Тап по тегу знімає його, на Дошці він теж зникає. Змінити тег можна на Дошці.</li>
         <li>Дій ще немає або немає під тегом: <a href="random-empty.html">Навмання · порожній</a></li>

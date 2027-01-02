@@ -79,7 +79,9 @@
     <!-- Власна панель Дії на місці глобальної навігації -->
     <footer data-zone="7">
       <ul aria-label="Панель дії">
-        <li><a href="capture.html#variant">Додати варіант</a></li>
+        <li data-with="tag" class="main"><a href="capture.html#variant">Додати варіант</a></li>
+        <li data-without="tag"><a href="capture.html#variant">Додати варіант</a></li>
+        <li data-without="tag"><a href="board.html#picked">Вибрати</a></li>
       </ul>
     </footer>
 
@@ -110,7 +112,7 @@
           </details>
         </li>
         <li><a href="action-loading.html">Повернути в «хочу спробувати»</a></li>
-        <li><a href="action-loading.html#archive">Виключити зі списку</a></li>
+        <li><a href="action-loading.html#archive">В архів</a></li>
       </ul>
     </div>
   </div>
@@ -125,14 +127,14 @@
       <li><strong>Посилання</strong> Без змін.</li>
       <li><strong>Теги</strong> Без змін.</li>
       <li><strong>Дії з дією</strong> Відкрито дровер «Перемістити», крок «Перенести…». На місці списку дій — пояснення, чому вибрати нема з чого. «Назад» повертає до решти варіантів, «Закрити» — до картки. Записати ще щось не пропонуємо.</li>
-      <li><strong>Панель дії</strong> Варіантів немає, тому тут лише «Додати варіант», веде в Запис.</li>
+      <li><strong>Панель дії</strong> Варіантів немає, тому тут «Додати варіант» і головна кнопка «Вибрати». Під тегом у дії з варіантами — лише «Додати варіант».</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
       <ul>
         <li>«Закрити», далі «Назад» у шапці: <a href="board.html">Дошка</a>. Дія лишається окремою, це нормальний кінець. У вайрфреймі відкриється Дошка з усіма прикладами.</li>
         <li>«Повернути в «хочу спробувати»»: <a href="action-loading.html">Дія · завантаження</a></li>
-        <li>«Виключити зі списку»: <a href="action-loading.html#archive">Дія · завантаження, в архів</a></li>
+        <li>«В архів»: <a href="action-loading.html#archive">Дія · завантаження, в архів</a></li>
       </ul>
     </nav>
     <nav aria-label="Інші випадки">

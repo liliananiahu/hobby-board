@@ -47,16 +47,7 @@
           <input id="link" type="url" aria-describedby="enough" value="https://www.instagram.com/p/DKw7sQ…">
         </div>
 
-        <div class="save" data-zone="3">
-          <div role="alert">
-            <p><strong>Не вдалося зберегти</strong></p>
-            <p>На телефоні закінчилось місце. Текст лишився в полях.</p>
-          </div>
-          <a href="capture-loading.html">Спробувати ще раз</a>
-          <button type="button">Скопіювати текст</button>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="more">
+        <section class="fields" data-zone="3" aria-labelledby="more">
           <h2 id="more">За бажанням</h2>
           <label for="note">Нотатка</label>
           <textarea id="note" rows="3"></textarea>
@@ -85,11 +76,7 @@
           <p id="empty-error" role="alert"><strong>Додай назву або посилання</strong></p>
         </div>
 
-        <div class="save" data-zone="3">
-          <a href="capture-loading.html">Зберегти</a>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="empty-more">
+        <section class="fields" data-zone="3" aria-labelledby="empty-more">
           <h2 id="empty-more">За бажанням</h2>
           <label for="empty-note">Нотатка</label>
           <textarea id="empty-note" rows="3"></textarea>
@@ -121,11 +108,7 @@
           </div>
         </div>
 
-        <div class="save" data-zone="3">
-          <a href="capture-loading.html">Зберегти</a>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="title-more">
+        <section class="fields" data-zone="3" aria-labelledby="title-more">
           <h2 id="title-more">За бажанням</h2>
           <label for="title-note">Нотатка</label>
           <textarea id="title-note" rows="3"></textarea>
@@ -153,11 +136,7 @@
           <input id="tag-link" type="url" aria-describedby="tag-enough" value="https://www.instagram.com/p/DKw7sQ…">
         </div>
 
-        <div class="save" data-zone="3">
-          <a href="capture-loading.html">Зберегти</a>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="tag-more">
+        <section class="fields" data-zone="3" aria-labelledby="tag-more">
           <h2 id="tag-more">За бажанням</h2>
           <label for="tag-note">Нотатка</label>
           <textarea id="tag-note" rows="3"></textarea>
@@ -185,11 +164,7 @@
           <input id="photo-link" type="url" aria-describedby="photo-enough" value="https://www.instagram.com/p/DKw7sQ…">
         </div>
 
-        <div class="save" data-zone="3">
-          <a href="capture-loading.html">Зберегти</a>
-        </div>
-
-        <section class="fields" data-zone="4" aria-labelledby="photo-more">
+        <section class="fields" data-zone="3" aria-labelledby="photo-more">
           <h2 id="photo-more">За бажанням</h2>
           <label for="photo-note">Нотатка</label>
           <textarea id="photo-note" rows="3"></textarea>
@@ -211,6 +186,18 @@
         </section>
       </form>
     </main>
+
+    <footer data-zone="4">
+      <div class="base" role="alert">
+        <p><strong>На телефоні немає вільного місця</strong></p>
+        <p>Запис не зберігся, але введене лишилось у полях. Звільни трохи місця й спробуй ще раз.</p>
+      </div>
+      <ul aria-label="Збереження">
+        <li data-with="view" class="main"><a href="capture-loading.html">Зберегти</a></li>
+        <li class="base"><button type="button">Скопіювати текст</button></li>
+        <li class="base"><a href="capture-loading.html">Спробувати ще раз</a></li>
+      </ul>
+    </footer>
 
     <!-- Дровери: відкриваються кнопкою, за адресою #id або за data-open -->
     <div popover id="drawer-new-tag" class="drawer" role="dialog" aria-labelledby="drawer-new-tag-title">
@@ -251,8 +238,8 @@
     <ol>
       <li><strong>Шапка</strong> «Скасувати» виходить на Дошку без збереження.</li>
       <li><strong>Назва й посилання</strong> Усе введене на місці, його можна змінити.</li>
-      <li><strong>Збереження</strong> Головна дія стану: «Спробувати ще раз», без ліміту спроб. Запасна: «Скопіювати текст», щоб вставити ідею деінде. Копіює на місці, сторінку не змінює.</li>
       <li><strong>За бажанням</strong> Без змін.</li>
+      <li><strong>Збереження</strong> Закріплене внизу, повідомлення стоїть над кнопками. Причина — у пам'яті телефона немає місця, тому браузер не дає записати нове. Таке буває рідко, найімовірніше з фото. Головна дія стану: «Спробувати ще раз», без ліміту спроб. Запасна: «Скопіювати текст», щоб вставити ідею деінде. Копіює на місці, сторінку не змінює.</li>
     </ol>
     <nav aria-label="Далі за flow">
       <h2>Далі за flow</h2>
