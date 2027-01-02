@@ -1,0 +1,204 @@
+/* Клікабельний прототип: лише те, чим він відрізняється від поекранних сторінок. Решта — _frame.css */
+
+/* Телефон сталої висоти: гортається вміст, шапка й панель стоять на місці */
+.proto {
+  --h: min(844px, calc(100dvh - 64px));
+}
+
+.proto .device {
+  height: var(--h);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.proto .device > :is(header, footer) {
+  position: relative;
+  flex: none;
+}
+
+.proto .device > main {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.proto .device .drawer {
+  max-height: calc(var(--h) * 0.8);
+  overscroll-behavior: contain;
+}
+
+.proto .device .photo {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  border: 1px solid var(--w-line);
+  background: var(--w-fill);
+  color: var(--w-mute);
+  font-size: 14px;
+}
+
+/* Посилання й назви бувають довгі */
+.proto .device :is(.card p, .card section > a, .message p, .state p, .menu a) {
+  overflow-wrap: anywhere;
+}
+
+.proto .device .card p {
+  white-space: pre-line;
+}
+
+.proto .device .card section > a {
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.proto .device .chips label:has(:focus-visible) {
+  outline-offset: -4px;
+}
+
+/* Те, що в продукті сталося б поза застосунком */
+#outside {
+  position: fixed;
+  z-index: 5;
+  top: 44px;
+  left: 50%;
+  max-width: 340px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 1px dashed var(--w-ink);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font: 14px/1.4 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+}
+
+/* Керування */
+.panel summary {
+  display: none;
+}
+
+.panel :is(h2, h3) {
+  color: var(--w-ink);
+  font-size: 15px;
+}
+
+.panel h3 {
+  margin: 24px 0 8px;
+  font-size: 13px;
+}
+
+.panel p {
+  margin: 0 0 12px;
+}
+
+.panel li {
+  margin-bottom: 6px;
+}
+
+.panel ul {
+  margin-bottom: 12px;
+}
+
+.panel button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 8px;
+  padding: 0 14px;
+  border: 1px solid var(--w-mute);
+  background: var(--w-paper);
+  color: var(--w-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.panel label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--w-ink);
+  cursor: pointer;
+}
+
+.panel input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.panel :is(button, input, summary, a):focus-visible {
+  outline: 2px solid var(--w-ink);
+  outline-offset: 2px;
+}
+
+.panel .home {
+  display: none;
+}
+
+/* На телефоні прототип займає весь екран, керування сховане за рядком угорі */
+@media (max-width: 720px) {
+  .proto {
+    --h: calc(100dvh - 44px);
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .proto .hbnav {
+    display: none;
+  }
+
+  .proto .panel {
+    position: relative;
+    z-index: 4;
+    flex: none;
+    order: -1;
+    padding: 0;
+  }
+
+  .panel summary {
+    display: grid;
+    place-items: center;
+    height: 44px;
+    border-bottom: 1px solid var(--w-ink);
+    background: #f6f6f6;
+    color: var(--w-ink);
+    cursor: pointer;
+  }
+
+  .panel details > div {
+    position: absolute;
+    inset: 44px 0 auto;
+    max-height: calc(100dvh - 44px);
+    padding: 16px 16px 32px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--w-ink);
+    background: #f6f6f6;
+  }
+
+  .panel .home {
+    display: block;
+  }
+
+  .proto .device {
+    flex: none;
+    max-width: none;
+    outline: 0;
+  }
+
+  .proto .device .drawer {
+    max-width: none;
+  }
+
+  #outside {
+    top: 56px;
+    width: calc(100% - 32px);
+  }
+}

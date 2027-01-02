@@ -25,6 +25,9 @@ window.NAV_TREE = [
   { branch: "Структура", pages: [
     { title: "Карта, flows і трасування", path: "ia.html" }
   ] },
+  { branch: "Прототип", pages: [
+    { title: "Клікабельний прототип", path: "wireframes/prototype.html" }
+  ] },
   { branch: "Екрани", pages: [
     { section: "Вибір", pages: [
       { title: "Дошка", path: "wireframes/board.html", pages: [
